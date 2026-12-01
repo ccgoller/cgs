@@ -11,19 +11,48 @@ permalink: /protocols
 
 {% include download_links.html markdown_url="/downloads/common-protocols.md" pdf_url="/downloads/common-protocols.pdf" %}
 
+<!--
+  =====================================================================
+  HOW TO ADD OR UPDATE A PROTOCOL
+  =====================================================================
+  1. Click "Edit on GitHub" (or open COMMON_PROTOCOLS.md in the repo).
+  2. Copy the template below and paste it under the matching category.
+     The Protocol Navigator, category filters, and search index update
+     automatically from numbered ## / ### headings!
+
+  ## 11. Protocol Title
+  {: data-category="Microbiology & Media" }
+
+  **Purpose:** ...
+  **Materials:** ...
+  **Procedure:**
+  1. ...
+  =====================================================================
+-->
+
 ---
 
 ## Table of Contents
 
 <nav id="protocol-navigator" class="protocol-navigator" aria-label="Protocol navigator">
-  <p><strong>Find a protocol quickly:</strong> filter by protocol title keywords.</p>
-  <form aria-label="Protocol title filter">
+  <div class="protocol-nav-header">
+    <p><strong>Find a protocol quickly:</strong> filter by category or search titles, reagents, and steps.</p>
+    <a class="protocol-edit-link" href="https://github.com/ccgoller/cgs/edit/main/COMMON_PROTOCOLS.md" target="_blank" rel="noopener">Edit protocols on GitHub</a>
+  </div>
+  <form aria-label="Protocol filter">
     <label for="protocol-search"><strong>Search protocols</strong></label><br>
-    <input id="protocol-search" type="search" placeholder="e.g., PCR, agar, transformation, staining" autocomplete="off" aria-describedby="protocol-search-status">
+    <input id="protocol-search" type="search" placeholder="e.g., PCR, agar, transformation, staining, ampicillin" autocomplete="off" aria-describedby="protocol-search-status">
     <button id="protocol-search-submit" type="submit">Search</button>
     <button id="protocol-search-clear" type="button">Clear</button>
   </form>
-  <p id="protocol-search-status" role="status" aria-live="polite">Loading protocol links…</p>
+  <div id="protocol-category-filters" class="protocol-category-filters" role="group" aria-label="Filter protocols by category"></div>
+  <div class="protocol-view-controls">
+    <p id="protocol-search-status" role="status" aria-live="polite">Loading protocol links…</p>
+    <div class="protocol-expand-actions">
+      <button id="protocol-expand-all" type="button">Expand all</button>
+      <button id="protocol-collapse-all" type="button">Collapse all</button>
+    </div>
+  </div>
   <ul id="protocol-search-results">
     <li><a href="#1-aseptic-technique">1. Aseptic Technique</a></li>
     <li><a href="#2-preparing-liquid-media">2. Preparing Liquid Media</a></li>
@@ -43,6 +72,7 @@ permalink: /protocols
 ---
 
 ## 1. Aseptic Technique
+{: data-category="Core Lab Skills" }
 
 **Purpose:** Prevent contamination of cultures and reagents.
 
@@ -58,6 +88,7 @@ permalink: /protocols
 ---
 
 ## 2. Preparing Liquid Media
+{: data-category="Microbiology & Media" }
 
 **Example:** LB broth (1 L)
 
@@ -68,8 +99,7 @@ permalink: /protocols
 | NaCl | 10 g |
 | dH₂O | to 1 L |
 
-> [!IMPORTANT]
-> We often use pre-mixed powders that have agar for plates or without it for broth. Please get help from one of your peers before autoclaving. 
+> **Important:** We often use pre-mixed powders that have agar for plates or without it for broth. Please get help from one of your peers before autoclaving.
 
 1. Combine ingredients in a 2 L flask. Please note that we often use premixed media: all components in a single powder.
 2. Stir to dissolve.
@@ -80,6 +110,7 @@ permalink: /protocols
 ---
 
 ## 3. Preparing Agar Plates
+{: data-category="Microbiology & Media" }
 
 1. Prepare LB broth as above; add **15 g agar** per liter before autoclaving.
 2. After autoclaving, cool in a 55 °C water bath until the flask is comfortable to hold.
@@ -98,6 +129,7 @@ permalink: /protocols
 ---
 
 ## 4. Bacterial Transformation (Heat Shock)
+{: data-category="Molecular Biology" }
 
 **Materials:** Chemically competent *Escherichia coli*, plasmid DNA, SOC medium, LB+antibiotic plates.
 
@@ -114,6 +146,7 @@ permalink: /protocols
 ---
 
 ## 5. PCR Amplification
+{: data-category="Molecular Biology" }
 
 **Typical 25 µL reaction:**
 
@@ -148,6 +181,7 @@ permalink: /protocols
 
 ---
 ### 5a. 16S or ITS Colony PCR
+{: data-category="Molecular Biology" }
 
 **Purpose:** Amplify 16S (bacteria) or ITS (yeast/fungi) regions for identification of microbes.
 
@@ -177,6 +211,7 @@ permalink: /protocols
 ---
 
 ## 6. Agarose Gel Electrophoresis using E-Gel System
+{: data-category="Molecular Biology" }
 
 Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
 
@@ -191,6 +226,7 @@ Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
 ---
 
 ## 7. Restriction Enzyme Digest
+{: data-category="Molecular Biology" }
 
 **Typical 20 µL reaction:**
 
@@ -210,6 +246,7 @@ Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
 ---
 
 ## 8. Gram Staining
+{: data-category="Microbiology & Media" }
 
 1. Prepare a thin bacterial smear on a clean slide; air dry, then heat-fix.
 2. Flood with **crystal violet** — 1 min; rinse gently with water.
@@ -228,6 +265,7 @@ Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
 ---
 
 ## 9. Serial Dilution and Plate Counting
+{: data-category="Microbiology & Media" }
 
 1. Label tubes 10⁻¹ through 10⁻⁶ (or as needed).
 2. Add 900 µL sterile diluent (PBS or saline) to each tube.
@@ -240,6 +278,7 @@ Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
 ---
 
 ## 10. Micropipette Calibration and Usage
+{: data-category="Core Lab Skills" }
 
 **Calibration (gravimetric method):**
 1. Set pipette to target volume; weigh a tared tube on analytical balance.

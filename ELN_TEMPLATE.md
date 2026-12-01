@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Electronic Lab Notebook Template
-nav_order: 5
+nav_order: 6
 permalink: /eln
 ---
 # 📓 Electronic Lab Notebook (ELN) Template

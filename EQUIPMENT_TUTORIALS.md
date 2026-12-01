@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Equipment Tutorials
-nav_order: 6
+nav_order: 5
 permalink: /equipment-tutorials
 ---
 # 🧪 Equipment Tutorials
@@ -21,22 +21,26 @@ Simple, safety-first guides for undergraduate researchers and teaching assistant
   .main-content .audio-hero p { margin: 0; color: #fff !important; max-width: 34rem; }
   .audio-hero .hero-btns { display: flex; flex-wrap: wrap; gap: .5rem; }
   .audio-hero a.hero-btn { display: inline-block; padding: .55rem 1rem; border-radius: 999px; font-weight: 700;
-    text-decoration: none; background: #fff; color: #990000; }
-  .audio-hero a.hero-btn.ghost { background: transparent; color: #fff; border: 2px solid #fff; }
-  .guide-box { margin: 1rem 0 1.25rem; padding: 1rem 1.25rem; border: 1px solid #e3dfda; border-left: 6px solid #CC0000;
-    border-radius: 10px; background: #faf9f7; max-width: 48rem; }
-  .guide-box .guide-label { margin: 0 0 .5rem; font-weight: 700; }
+    text-decoration: none; background: #fff; color: #990000 !important; }
+  .audio-hero a.hero-btn.ghost { background: transparent; color: #fff !important; border: 2px solid #fff; }
+  .guide-box { margin: 1rem 0 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--border-sidebar, #e3dfda); border-left: 6px solid var(--brand-red, #CC0000);
+    border-radius: 10px; background: var(--surface-elevated, #faf9f7); max-width: 48rem; }
+  .guide-box .guide-label { margin: 0 0 .5rem; font-weight: 700; color: var(--text-main, #1b1b1b); }
   .guide-box .guide-time { margin-left: .35rem; padding: .1rem .55rem; border-radius: 999px; background: #1b1b1b;
     color: #fff; font-size: .8rem; }
+  [data-theme="dark"] .guide-box .guide-time { background: #3b3b44; color: #f4f4f4; }
   .guide-box audio { width: 100%; }
   .guide-box .guide-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 0; }
-  .guide-box .btn-primary { background: #CC0000; color: #fff; }
+  .guide-box .btn { color: var(--text-main, #1b1b1b) !important; background: var(--bg-page, #ffffff); border: 1px solid var(--border-sidebar, #d0d7de); }
+  .guide-box .btn-primary { background: #CC0000 !important; border-color: #CC0000 !important; color: #fff !important; }
   .warn-box { margin: 1rem 0; padding: .25rem 1.25rem .5rem; border: 2px solid #f2b8b8; border-radius: 10px;
     background: #fff3f3; max-width: 48rem; }
+  [data-theme="dark"] .warn-box { background: #2c1518; border-color: #a83238; }
   .main-content .warn-box h4 { color: #990000 !important; font-weight: 700; }
-  .main-content h3 { font-size: 1.45rem !important; font-weight: 700; margin-top: 2rem; padding-left: .75rem; border-left: 5px solid #CC0000; }
-  .main-content h4 { color: #1b1b1b; font-weight: 700; }
-  .source-note { font-size: .85rem; color: #555; }
+  [data-theme="dark"] .main-content .warn-box h4 { color: #ff8f93 !important; }
+  .main-content h3 { font-size: 1.45rem !important; font-weight: 700; margin-top: 2rem; padding-left: .75rem; border-left: 5px solid var(--brand-red, #CC0000); }
+  .main-content h4 { color: var(--text-main, #1b1b1b) !important; font-weight: 700; }
+  .source-note { font-size: .85rem; color: var(--text-muted, #555) !important; }
 </style>
 
 <div class="audio-hero">

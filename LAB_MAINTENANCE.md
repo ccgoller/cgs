@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Lab Maintenance
-nav_order: 6
+nav_order: 8
 permalink: /maintenance
 ---
 # 🧹 Lab Maintenance

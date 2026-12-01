@@ -1,7 +1,7 @@
 ---
 layout: default
 title: About This Hub
-nav_order: 7
+nav_order: 11
 permalink: /about
 ---
 # <img src="assets/favicon.svg" alt="CGs logo" width="28" height="28"> CGs Lab — Onboarding Hub

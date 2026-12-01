@@ -4,20 +4,34 @@
     z-index: 10000;
     bottom: 0.75rem;
     right: 0.75rem;
-    padding: 0.55rem 0.8rem;
+    padding: 0.55rem 0.9rem;
     min-height: 2.75rem;
-    border: 1px solid var(--focus-ring);
+    border: 2px solid var(--brand-red, #CC0000);
     border-radius: 999px;
-    background: var(--bg-page);
-    color: var(--text);
+    background: var(--bg-page, #ffffff);
+    color: var(--text-main, var(--text, #1a1a1a));
     font: inherit;
     font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
   }
   .reading-focus-toggle:hover,
   .reading-focus-toggle[aria-pressed="true"] {
-    background: var(--focus-ring);
+    background: var(--brand-red, #CC0000);
+    border-color: var(--brand-red, #CC0000);
+    color: #ffffff;
+  }
+  [data-theme="dark"] .reading-focus-toggle {
+    background: #1f1f24;
+    border-color: #ff6b6f;
+    color: #f4f4f4;
+  }
+  [data-theme="dark"] .reading-focus-toggle:hover,
+  [data-theme="dark"] .reading-focus-toggle[aria-pressed="true"] {
+    background: #CC0000;
+    border-color: #ff6b6f;
     color: #ffffff;
   }
 
@@ -39,7 +53,9 @@
   html[data-reading-focus="true"] .main-content {
     max-width: 72ch !important;
     margin: 0 auto !important;
-    padding: 2rem 1.5rem !important;
+    padding: 2.25rem 1.5rem 4.5rem !important;
+    font-size: 1.06rem;
+    line-height: 1.75;
   }
   html[data-reading-focus="true"] #main-content {
     max-width: 72rem;
@@ -50,8 +66,13 @@
     .reading-focus-toggle {
       bottom: 0.5rem;
       right: 0.5rem;
-      padding: 0.45rem 0.65rem;
+      padding: 0.45rem 0.7rem;
       font-size: 0.8rem;
+    }
+  }
+  @media print {
+    .reading-focus-toggle {
+      display: none !important;
     }
   }
 </style>
@@ -75,16 +96,10 @@
         const enabled = isEnabled();
         button.setAttribute("aria-pressed", String(enabled));
         button.textContent = "Reading focus: " + (enabled ? "on" : "off");
-        button.title = enabled ? "Turn reading focus off" : "Turn reading focus on";
+        button.title = enabled ? "Turn reading focus off (Esc)" : "Turn reading focus on";
       };
 
-      if (localStorage.getItem(STORAGE_KEY) === "true") {
-        root.setAttribute("data-reading-focus", "true");
-      }
-      updateButton();
-
-      button.addEventListener("click", function () {
-        const enabled = !isEnabled();
+      const setEnabled = function (enabled) {
         if (enabled) {
           root.setAttribute("data-reading-focus", "true");
           localStorage.setItem(STORAGE_KEY, "true");
@@ -93,6 +108,21 @@
           localStorage.removeItem(STORAGE_KEY);
         }
         updateButton();
+      };
+
+      if (localStorage.getItem(STORAGE_KEY) === "true") {
+        root.setAttribute("data-reading-focus", "true");
+      }
+      updateButton();
+
+      button.addEventListener("click", function () {
+        setEnabled(!isEnabled());
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && isEnabled()) {
+          setEnabled(false);
+        }
       });
     });
   })();

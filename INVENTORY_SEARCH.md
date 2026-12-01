@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Inventory Search
-nav_order: 6
+nav_order: 7
 permalink: /inventory
 ---
 # 🔎 Inventory Search

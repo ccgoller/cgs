@@ -430,53 +430,287 @@
 
   #protocol-navigator {
     border: 1px solid var(--border-sidebar);
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 1rem;
+    border-left: 5px solid var(--brand-red);
+    border-radius: 10px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.5rem;
     background: var(--surface-elevated);
   }
-
+  .protocol-nav-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .protocol-nav-header p { margin: 0; }
+  .protocol-edit-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--brand-red);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+  .protocol-edit-link:hover {
+    background: var(--brand-red);
+    color: #ffffff !important;
+  }
   #protocol-navigator form {
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     gap: 0.5rem;
   }
-
-  #protocol-navigator form label {
-    flex-basis: 100%;
-  }
-
+  #protocol-navigator form label { flex-basis: 100%; }
   #protocol-search {
     flex: 1 1 18rem;
     min-width: 0;
     margin: 0;
     min-height: 2.75rem;
-    padding: 0.5rem 0.6rem;
+    padding: 0.5rem 0.7rem;
     border: 1px solid var(--toggle-border);
-    border-radius: 4px;
-    background-color: var(--surface-elevated);
+    border-radius: 6px;
+    background-color: var(--bg-page);
     color: var(--text-main);
   }
-
   #protocol-search-submit,
-  #protocol-search-clear {
+  #protocol-search-clear,
+  .protocol-expand-actions button {
     min-height: 2.75rem;
-    padding: 0.4rem 0.75rem;
+    padding: 0.4rem 0.85rem;
     border: 1px solid var(--toggle-border);
-    border-radius: 4px;
-    background-color: var(--surface-elevated);
+    border-radius: 6px;
+    background-color: var(--bg-page);
     color: var(--text-main);
+    font-weight: 600;
     cursor: pointer;
   }
-
+  #protocol-search-submit {
+    background-color: var(--brand-red);
+    border-color: var(--brand-red);
+    color: #ffffff;
+  }
+  .protocol-category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+  .protocol-cat-btn {
+    min-height: 40px;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-sidebar);
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .protocol-cat-btn[aria-pressed="true"] {
+    background: var(--brand-red);
+    border-color: var(--brand-red);
+    color: #ffffff;
+  }
+  .protocol-view-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  #protocol-search-status { margin: 0; font-size: 0.9rem; color: var(--text-muted) !important; }
+  .protocol-expand-actions { display: flex; gap: 0.4rem; }
   #protocol-search-results {
     margin-top: 0.75rem;
     margin-bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap: 0.35rem 1rem;
+    list-style: none;
+    padding-left: 0;
+  }
+  #protocol-search-results li { margin-bottom: 0; }
+  #protocol-search-results li::before { content: none !important; }
+  #protocol-search-results a {
+    display: block;
+    padding: 0.3rem 0.45rem;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  #protocol-search-results a:hover,
+  #protocol-search-results a[aria-current="location"] {
+    background: var(--nav-active-bg);
+    text-decoration: underline;
   }
 
-  #protocol-search-results li {
-    margin-bottom: 0.35rem;
+  .protocol-card {
+    border: 1px solid var(--border-sidebar);
+    border-left: 5px solid var(--brand-red);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin: 1.15rem 0;
+    background: var(--surface-elevated);
+  }
+  .protocol-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.85rem;
+  }
+  .protocol-card-head h2,
+  .protocol-card-head h3 {
+    margin: 0 !important;
+    flex: 1 1 16rem;
+  }
+  .protocol-card-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .protocol-cat-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--nav-active-bg);
+    color: var(--nav-active-text);
+    border: 1px solid var(--border-sidebar);
+  }
+  .protocol-toggle-btn {
+    min-height: 40px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--toggle-border);
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .protocol-card-body { margin-top: 0.85rem; }
+  .protocol-card-body[hidden] { display: none; }
+  .protocol-card-foot {
+    margin-top: 0.85rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-sidebar);
+    font-size: 0.82rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ─── Interactive Safety Training Checklist ─────────────────── */
+  .checklist-progress {
+    margin: 1.15rem 0 1.4rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border-sidebar);
+    border-left: 5px solid var(--brand-red);
+    border-radius: 10px;
+    background: var(--surface-elevated);
+  }
+  .checklist-progress:empty { display: none; }
+  .checklist-progress-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .checklist-count { font-weight: 700; font-size: 1rem; }
+  .checklist-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .checklist-actions button {
+    min-height: 40px;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid var(--toggle-border);
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .checklist-bar-track {
+    margin-top: 0.65rem;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--border-sidebar);
+    overflow: hidden;
+  }
+  .checklist-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--brand-red);
+    transition: width 0.2s ease;
+  }
+  .checklist-complete-note {
+    margin-top: 0.7rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    background: var(--nav-active-bg);
+    color: var(--nav-active-text);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .main-content ul.cgs-checklist {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin: 0.75rem 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .main-content ul.cgs-checklist li {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .main-content ul.cgs-checklist li::before { content: none !important; }
+  .cgs-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border-sidebar);
+    border-radius: 8px;
+    background: var(--surface-elevated);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .cgs-check-item:hover { border-color: var(--brand-red); }
+  .cgs-check-item input[type="checkbox"] {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    accent-color: var(--brand-red);
+    cursor: pointer;
+  }
+  .cgs-check-item.is-checked {
+    border-color: var(--border-sidebar);
+    opacity: 0.82;
+  }
+  .cgs-check-item.is-checked .cgs-check-text {
+    text-decoration: line-through;
+  }
+  .main-content blockquote {
+    border-left: 4px solid var(--brand-red) !important;
+    padding: 0.7rem 1rem !important;
+    border-radius: 0 8px 8px 0;
+  }
+  @media print {
+    #protocol-navigator, .protocol-toggle-btn, .protocol-card-foot, .checklist-actions { display: none !important; }
+    .protocol-card-body[hidden] { display: block !important; }
   }
 
   .delftia-project-card {
@@ -619,33 +853,105 @@
         const clearButton = document.getElementById("protocol-search-clear");
         const status = document.getElementById("protocol-search-status");
         const results = document.getElementById("protocol-search-results");
+        const catHost = document.getElementById("protocol-category-filters");
+        const expandAllBtn = document.getElementById("protocol-expand-all");
+        const collapseAllBtn = document.getElementById("protocol-collapse-all");
 
         if (searchInput && clearButton && status && results) {
-          // Numbered protocol headings (e.g., "5.", "5a.", "5.1.") are indexed automatically.
           const protocolHeadingPattern = /^\s*\d.*\.\s+/i;
-          const buildProtocolSections = function () {
-            return Array.from(mainContent.querySelectorAll("h2, h3"))
-              .filter(function (heading) {
-                return heading.id && protocolHeadingPattern.test(heading.textContent);
-              })
-              .map(function (heading) {
-                return {
-                  title: heading.textContent.trim(),
-                  id: heading.id,
-                  searchableText: (heading.textContent || "").toLowerCase()
-                };
-              });
-          };
+          const headings = Array.from(mainContent.querySelectorAll("h2, h3")).filter(function (h) {
+            return h.id && protocolHeadingPattern.test(h.textContent);
+          });
 
-          const protocolSections = buildProtocolSections();
+          const protocolSections = headings.map(function (heading) {
+            const category = heading.getAttribute("data-category") || "General";
+            const card = document.createElement("section");
+            card.className = "protocol-card";
+            card.setAttribute("aria-labelledby", heading.id);
+            card.setAttribute("data-category", category);
+
+            const head = document.createElement("div");
+            head.className = "protocol-card-head";
+
+            const body = document.createElement("div");
+            body.className = "protocol-card-body";
+            body.id = heading.id + "-body";
+
+            // Collect siblings belonging to this protocol until the next protocol heading, hr, or footer link
+            const siblings = [];
+            let cur = heading.nextElementSibling;
+            while (cur) {
+              if (cur.tagName === "HR") {
+                const toRemove = cur;
+                cur = cur.nextElementSibling;
+                toRemove.remove();
+                break;
+              }
+              if ((cur.tagName === "H2" || cur.tagName === "H3") && cur.id && protocolHeadingPattern.test(cur.textContent)) {
+                break;
+              }
+              if (cur.tagName === "P" && cur.querySelector('a[href="/cgs/"]')) {
+                break;
+              }
+              siblings.push(cur);
+              cur = cur.nextElementSibling;
+            }
+
+            heading.parentNode.insertBefore(card, heading);
+            head.appendChild(heading);
+
+            const meta = document.createElement("div");
+            meta.className = "protocol-card-meta";
+
+            const badge = document.createElement("span");
+            badge.className = "protocol-cat-badge";
+            badge.textContent = category;
+            meta.appendChild(badge);
+
+            const toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = "protocol-toggle-btn";
+            toggleBtn.setAttribute("aria-expanded", "true");
+            toggleBtn.setAttribute("aria-controls", body.id);
+            toggleBtn.textContent = "Collapse";
+            meta.appendChild(toggleBtn);
+            head.appendChild(meta);
+            card.appendChild(head);
+
+            siblings.forEach(function (node) { body.appendChild(node); });
+
+            const foot = document.createElement("div");
+            foot.className = "protocol-card-foot";
+            foot.innerHTML = '<a href="#protocol-navigator">&uarr; Back to protocol list</a><a href="https://github.com/ccgoller/cgs/edit/main/COMMON_PROTOCOLS.md" target="_blank" rel="noopener">Suggest an update on GitHub</a>';
+            body.appendChild(foot);
+            card.appendChild(body);
+
+            const setOpen = function (open) {
+              body.hidden = !open;
+              toggleBtn.setAttribute("aria-expanded", String(open));
+              toggleBtn.textContent = open ? "Collapse" : "Expand";
+            };
+            toggleBtn.addEventListener("click", function () {
+              setOpen(body.hidden);
+            });
+
+            return {
+              title: heading.textContent.trim(),
+              id: heading.id,
+              category: category,
+              card: card,
+              setOpen: setOpen,
+              searchableText: (heading.textContent + " " + category + " " + body.textContent).toLowerCase()
+            };
+          });
+
+          let activeCategory = "All";
+          const categories = ["All"].concat(Array.from(new Set(protocolSections.map(function (s) { return s.category; }))));
+
           const updateProtocolCurrentLink = function () {
             const hash = (window.location.hash || "").replace(/^#/, "");
             let activeId = hash;
-            try {
-              activeId = decodeURIComponent(hash);
-            } catch (error) {
-              activeId = hash;
-            }
+            try { activeId = decodeURIComponent(hash); } catch (e) { activeId = hash; }
             results.querySelectorAll("a").forEach(function (link) {
               const hrefId = (link.getAttribute("href") || "").replace(/^#/, "");
               if (activeId && hrefId === activeId) {
@@ -654,15 +960,27 @@
                 link.removeAttribute("aria-current");
               }
             });
+            if (activeId) {
+              const hit = protocolSections.find(function (s) { return s.id === activeId; });
+              if (hit) { hit.card.hidden = false; hit.setOpen(true); }
+            }
           };
 
           const renderResults = function (query) {
             const normalizedQuery = query.trim().toLowerCase();
-            const filtered = normalizedQuery
-              ? protocolSections.filter(function (section) {
-                  return section.searchableText.includes(normalizedQuery);
-                })
-              : protocolSections;
+            const filtered = protocolSections.filter(function (section) {
+              const catMatch = activeCategory === "All" || section.category === activeCategory;
+              const qMatch = !normalizedQuery || section.searchableText.includes(normalizedQuery);
+              return catMatch && qMatch;
+            });
+
+            const hitIds = new Set(filtered.map(function (s) { return s.id; }));
+            protocolSections.forEach(function (section) {
+              section.card.hidden = !hitIds.has(section.id);
+              if (normalizedQuery && hitIds.has(section.id)) {
+                section.setOpen(true);
+              }
+            });
 
             results.replaceChildren();
             filtered.forEach(function (section) {
@@ -670,6 +988,7 @@
               const link = document.createElement("a");
               link.href = "#" + section.id;
               link.textContent = section.title;
+              link.addEventListener("click", function () { section.setOpen(true); });
               li.appendChild(link);
               results.appendChild(li);
             });
@@ -680,27 +999,61 @@
               results.appendChild(li);
             }
 
+            const catNote = activeCategory === "All" ? "" : " in " + activeCategory;
             status.textContent =
               normalizedQuery.length > 0
-                ? filtered.length + " protocol" + (filtered.length === 1 ? "" : "s") + " matched."
-                : protocolSections.length + " protocol" + (protocolSections.length === 1 ? "" : "s") + " listed.";
+                ? filtered.length + " protocol" + (filtered.length === 1 ? "" : "s") + " matched" + catNote + "."
+                : filtered.length + " protocol" + (filtered.length === 1 ? "" : "s") + " listed" + catNote + ".";
 
             updateProtocolCurrentLink();
           };
 
+          if (catHost && categories.length > 2) {
+            categories.forEach(function (cat) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "protocol-cat-btn";
+              btn.textContent = cat;
+              btn.setAttribute("aria-pressed", String(cat === "All"));
+              btn.addEventListener("click", function () {
+                activeCategory = cat;
+                catHost.querySelectorAll(".protocol-cat-btn").forEach(function (b) {
+                  b.setAttribute("aria-pressed", String(b === btn));
+                });
+                renderResults(searchInput.value);
+              });
+              catHost.appendChild(btn);
+            });
+          }
+
+          if (expandAllBtn) {
+            expandAllBtn.addEventListener("click", function () {
+              protocolSections.forEach(function (s) { s.setOpen(true); });
+            });
+          }
+          if (collapseAllBtn) {
+            collapseAllBtn.addEventListener("click", function () {
+              protocolSections.forEach(function (s) { s.setOpen(false); });
+            });
+          }
+
           searchInput.addEventListener("input", function (event) {
             renderResults(event.target.value);
           });
-
           if (searchInput.form) {
             searchInput.form.addEventListener("submit", function (event) {
               event.preventDefault();
               renderResults(searchInput.value);
             });
           }
-
           clearButton.addEventListener("click", function () {
             searchInput.value = "";
+            activeCategory = "All";
+            if (catHost) {
+              catHost.querySelectorAll(".protocol-cat-btn").forEach(function (b) {
+                b.setAttribute("aria-pressed", String(b.textContent === "All"));
+              });
+            }
             searchInput.focus();
             renderResults("");
           });
@@ -708,13 +1061,121 @@
 
           if (protocolSections.length > 0) {
             renderResults("");
-          } else {
-            results.replaceChildren();
-            const li = document.createElement("li");
-            li.textContent = "No protocol headings were auto-indexed.";
-            results.appendChild(li);
-            status.textContent = "No auto-indexed protocols found.";
           }
+        }
+      }
+
+      // ─── Interactive Safety Training Checklist ───────────────────
+      const checklistProgress = document.getElementById("safety-checklist-progress");
+      if (checklistProgress && mainContent) {
+        const STORAGE_KEY = "cgs-safety-checklist-v1";
+        let savedState = {};
+        try { savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { savedState = {}; }
+
+        const taskLists = Array.from(mainContent.querySelectorAll("ul")).filter(function (ul) {
+          return ul.querySelector('input[type="checkbox"]') !== null;
+        });
+
+        const checkboxes = [];
+        taskLists.forEach(function (ul) {
+          ul.classList.add("cgs-checklist");
+          Array.from(ul.children).forEach(function (li) {
+            const box = li.querySelector('input[type="checkbox"]');
+            if (!box) return;
+            const idx = checkboxes.length;
+            const key = "item-" + idx;
+            box.disabled = false;
+            box.removeAttribute("disabled");
+            box.id = "safety-check-" + idx;
+            box.checked = Boolean(savedState[key]);
+
+            const label = document.createElement("label");
+            label.className = "cgs-check-item" + (box.checked ? " is-checked" : "");
+            label.setAttribute("for", box.id);
+
+            const textSpan = document.createElement("span");
+            textSpan.className = "cgs-check-text";
+            while (li.firstChild) {
+              if (li.firstChild === box) {
+                li.removeChild(box);
+              } else {
+                textSpan.appendChild(li.firstChild);
+              }
+            }
+            label.appendChild(box);
+            label.appendChild(textSpan);
+            li.appendChild(label);
+            checkboxes.push({ key: key, box: box, label: label });
+          });
+        });
+
+        if (checkboxes.length > 0) {
+          const top = document.createElement("div");
+          top.className = "checklist-progress-top";
+
+          const countEl = document.createElement("div");
+          countEl.className = "checklist-count";
+          top.appendChild(countEl);
+
+          const actions = document.createElement("div");
+          actions.className = "checklist-actions";
+
+          const printBtn = document.createElement("button");
+          printBtn.type = "button";
+          printBtn.textContent = "Print checklist";
+          printBtn.addEventListener("click", function () { window.print(); });
+
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.textContent = "Reset progress";
+
+          actions.appendChild(printBtn);
+          actions.appendChild(resetBtn);
+          top.appendChild(actions);
+
+          const track = document.createElement("div");
+          track.className = "checklist-bar-track";
+          track.setAttribute("role", "progressbar");
+          track.setAttribute("aria-label", "Safety training checklist completion");
+          track.setAttribute("aria-valuemin", "0");
+          track.setAttribute("aria-valuemax", String(checkboxes.length));
+
+          const fill = document.createElement("div");
+          fill.className = "checklist-bar-fill";
+          track.appendChild(fill);
+
+          const doneNote = document.createElement("div");
+          doneNote.className = "checklist-complete-note";
+          doneNote.hidden = true;
+          doneNote.innerHTML = 'All checklist items completed! Proceed to <a href="#-sign-off">Sign-Off</a> to submit your Lab Safety Sign-off form.';
+
+          checklistProgress.replaceChildren(top, track, doneNote);
+
+          const updateProgress = function () {
+            const checkedCount = checkboxes.filter(function (c) { return c.box.checked; }).length;
+            const total = checkboxes.length;
+            const pct = Math.round((checkedCount / total) * 100);
+            countEl.textContent = "Progress: " + checkedCount + " of " + total + " completed (" + pct + "%)";
+            fill.style.width = pct + "%";
+            track.setAttribute("aria-valuenow", String(checkedCount));
+            doneNote.hidden = checkedCount < total;
+            const nextState = {};
+            checkboxes.forEach(function (c) {
+              c.label.classList.toggle("is-checked", c.box.checked);
+              if (c.box.checked) nextState[c.key] = true;
+            });
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch (e) {}
+          };
+
+          checkboxes.forEach(function (c) {
+            c.box.addEventListener("change", updateProgress);
+          });
+          resetBtn.addEventListener("click", function () {
+            checkboxes.forEach(function (c) { c.box.checked = false; });
+            updateProgress();
+          });
+
+          updateProgress();
         }
       }
 

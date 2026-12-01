@@ -153,6 +153,45 @@ footer a{color:#fff;font-weight:700}
   .hero-in{padding:22px 18px 28px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* DARK MODE & READING FOCUS (synced with main site via cgs-theme / cgs-reading-focus) */
+[data-theme="dark"]{--ink:#F4F4F4;--muted:#C8C8C8;--line:#313138;--canvas:#121214;--card:#1C1C21}
+[data-theme="dark"] a{color:#FF8F93}
+[data-theme="dark"] .hbtn.solid{background:#FFFFFF;color:#990000}
+[data-theme="dark"] .hbtn.ghost{color:#FFFFFF;border-color:rgba(255,255,255,.85)}
+[data-theme="dark"] .jump{background:rgba(24,24,27,.95);border-bottom-color:#313138}
+[data-theme="dark"] .pill{background:#222228;color:#F4F4F4;border-color:#3A3A44}
+[data-theme="dark"] .pill.on{background:var(--red);border-color:var(--red);color:#FFFFFF}
+[data-theme="dark"] .search input{background:#222228;color:#F4F4F4;border-color:#3A3A44}
+[data-theme="dark"] .spec,[data-theme="dark"] .blk{background:#24242B;border-color:#353540;color:#F4F4F4}
+[data-theme="dark"] .spec dt,[data-theme="dark"] .ref{color:#C8C8C8}
+[data-theme="dark"] .time{background:#2C2C34;color:#F0F0F0}
+[data-theme="dark"] .cat{color:#FF8F93;filter:none}
+[data-theme="dark"] .icon{background:#2A2A32;color:#FF8F93}
+[data-theme="dark"] .btn{background:#24242B;border-color:#444452;color:#F4F4F4}
+[data-theme="dark"] .btn.primary{background:var(--red);border-color:var(--red);color:#FFFFFF}
+[data-theme="dark"] .steps{border-top-color:#313138}
+[data-theme="dark"] .steps summary{color:#FF8F93}
+[data-theme="dark"] .blk.prep h3{color:#F4F4F4}
+[data-theme="dark"] .blk.ops h3{color:#FF8F93}
+[data-theme="dark"] .blk.clean h3{color:#5EEAD4}
+[data-theme="dark"] .blk.maint h3{color:#7DD3FC}
+[data-theme="dark"] .blk.warn{background:#2C1518;border-color:#A83238}
+[data-theme="dark"] .blk.warn h3{color:#FF8F93}
+[data-theme="dark"] .player{background:#0E0E10;border:1px solid #313138}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-nav-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.18);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.theme-btn:hover{background:rgba(0,0,0,.32)}
+.rf-btn{position:fixed;z-index:99;bottom:12px;right:12px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--red);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.rf-btn[aria-pressed="true"],.rf-btn:hover{background:var(--red);color:#fff}
+[data-theme="dark"] .rf-btn{background:#1F1F24;border-color:#FF6B6F;color:#F4F4F4}
+[data-theme="dark"] .rf-btn[aria-pressed="true"],[data-theme="dark"] .rf-btn:hover{background:#CC0000;border-color:#FF6B6F;color:#fff}
+html[data-reading-focus="true"] .hero,html[data-reading-focus="true"] .jump,html[data-reading-focus="true"] footer{display:none!important}
+html[data-reading-focus="true"] main{max-width:780px;padding-top:28px;padding-bottom:72px}
+html[data-reading-focus="true"] .card-grid{grid-template-columns:minmax(0,1fr)}
+html[data-reading-focus="true"] .thumb{display:none}
+
 @media print{.jump,.player,.actions,.hero-actions{display:none}.steps-grid{display:grid}}
 </style>
 </head>
@@ -160,8 +199,7 @@ footer a{color:#fff;font-weight:700}
   <a class="skip" href="#guides">Skip to instrument guides</a>
   <header class="hero">
     <div class="hero-in">
-      <a class="back" href="/cgs/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Gordy&ndash;Goller Lab Hub</a>
-      <a class="back" href="/cgs/equipment-tutorials">Equipment Tutorials</a>
+      <div class="hero-top"><div class="hero-nav-links"><a class="back" href="/cgs/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Gordy&ndash;Goller Lab Hub</a><a class="back" href="/cgs/equipment-tutorials">Equipment Tutorials</a></div><button id="theme-btn" class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">Dark mode</button></div>
       <div class="eyebrow">Thomas Hall 1512 / 1503 &bull; NC State University</div>
       <h1>Lab Instrument Audio Guides</h1>
       <p class="lead">Scan, listen, and go. Manufacturer-verified 3-minute walkthroughs for power-on, operation, cleaning, and routine maintenance, with the printable benchtop placard for each instrument.</p>
@@ -645,6 +683,7 @@ footer a{color:#fff;font-weight:700}
       <div>Questions? <strong>Dr. Carlos C. Goller</strong><br /><a href="mailto:ccgoller@ncsu.edu">ccgoller@ncsu.edu</a> &bull; <a href="tel:+19195133311">919-513-3311</a></div>
     </div>
   </footer>
+  <button id="rf-btn" class="rf-btn" type="button" aria-pressed="false">Reading focus: off</button>
   <script>
 (function(){
   const cards=[...document.querySelectorAll('.card')];
@@ -695,6 +734,27 @@ footer a{color:#fff;font-weight:700}
     cards.forEach(c=>{const hit=!v||c.dataset.search.includes(v)||c.textContent.toLowerCase().includes(v);c.hidden=!hit;if(hit)n++;});
     empty.style.display=n?'none':'block';
   });
+
+  // Dark mode + Reading focus (shared keys with main site)
+  const root=document.documentElement,TKEY='cgs-theme',FKEY='cgs-reading-focus';
+  const prefDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const savedT=localStorage.getItem(TKEY);
+  const tBtn=document.getElementById('theme-btn'),rfBtn=document.getElementById('rf-btn');
+  function setTheme(t){
+    root.setAttribute('data-theme',t);try{localStorage.setItem(TKEY,t);}catch(e){}
+    if(tBtn){const d=t==='dark';tBtn.setAttribute('aria-checked',String(d));tBtn.textContent=d?'Light mode':'Dark mode';}
+  }
+  setTheme(savedT==='dark'||savedT==='light'?savedT:(prefDark?'dark':'light'));
+  if(tBtn)tBtn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+  function setRF(on){
+    if(on){root.setAttribute('data-reading-focus','true');try{localStorage.setItem(FKEY,'true');}catch(e){}}
+    else{root.removeAttribute('data-reading-focus');try{localStorage.removeItem(FKEY);}catch(e){}}
+    if(rfBtn){rfBtn.setAttribute('aria-pressed',String(on));rfBtn.textContent='Reading focus: '+(on?'on':'off');}
+  }
+  setRF(localStorage.getItem(FKEY)==='true');
+  if(rfBtn)rfBtn.addEventListener('click',()=>setRF(root.getAttribute('data-reading-focus')!=='true'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.getAttribute('data-reading-focus')==='true')setRF(false);});
+
 })();
 </script>
 </body>

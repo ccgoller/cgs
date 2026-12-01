@@ -1,0 +1,96 @@
+/* =====================================================================
+   Gordy–Goller Lab — Shared Design Tokens (NC State University Branding)
+   Single source of truth for light & dark themes across all pages.
+   ===================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* NC State Brand Palette */
+  --brand-red:          #CC0000; /* Wolfpack Red */
+  --brand-red-bright:   #E03A3E;
+  --brand-red-dark:     #990000; /* Reynolds Red */
+  --brand-gold:         #FAC800; /* Hunt Yellow */
+  --brand-aqua:         #008473; /* Carmichael Aqua */
+  --brand-blue:         #427E93; /* Innovation Blue */
+  --brand-dark:         #111111;
+  --brand-black:        #111111;
+  --brand-mid:          #2b2b2b;
+  --brand-light:        #f4f4f4;
+  --brand-lighter:      #fafafa;
+  --white:              #ffffff;
+
+  /* Light Theme Surfaces & Text (WCAG AA/AAA Verified) */
+  --bg-page:            #ffffff;
+  --bg-sidebar:         #f5f4f2;
+  --surface-elevated:   #faf9f7;
+  --border-sidebar:     #dcd9d4;
+  --text:               #1a1a1a;
+  --text-main:          #1a1a1a;
+  --muted:              #555555;
+  --text-muted:         #555555;
+
+  /* Links & Interactive States */
+  --site-title-red:     #CC0000;
+  --link-color:         #990000;
+  --link-hover:         #660000;
+  --focus-ring:         #CC0000;
+  --focus-ring-soft:    rgba(204, 0, 0, 0.18);
+
+  /* Sidebar & Navigation */
+  --nav-link:           #1f2328;
+  --nav-link-hover-bg:  #f6d9da;
+  --nav-active-text:    #7a0000;
+  --nav-active-bg:      #fbe9ea;
+  --nav-current-indicator: #cc0000;
+  --nav-title:          #424a53;
+
+  /* Controls */
+  --toggle-bg:          #ffffff;
+  --toggle-border:      #c5ccd3;
+  --toggle-track:       #6b7280;
+  --toggle-thumb:       #ffffff;
+
+  /* Radii & Shadows */
+  --radius-sm:          6px;
+  --radius-md:          10px;
+  --radius-lg:          14px;
+  --shadow-sm:          0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md:          0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+  --brand-red-bright:   #FF6B6F;
+  --brand-red-dark:     #B30000;
+  --brand-black:        #f4f4f4;
+  --site-title-red:     #ff8f93;
+  --brand-light:        #1f1f22;
+  --brand-lighter:      #121214;
+
+  --bg-page:            #121214;
+  --bg-sidebar:         #18181b;
+  --surface-elevated:   #1e1e24;
+  --border-sidebar:     #313138;
+  --text:               #f4f4f4;
+  --text-main:          #f4f4f4;
+  --muted:              #c8c8c8;
+  --text-muted:         #d1d5db;
+
+  --link-color:         #ff8f93;
+  --link-hover:         #ffc2c5;
+  --focus-ring:         #FF6B6F;
+  --focus-ring-soft:    rgba(255, 107, 111, 0.28);
+
+  --nav-link:           #ffffff;
+  --nav-link-hover-bg:  #4a2226;
+  --nav-active-text:    #ffffff;
+  --nav-active-bg:      #5c2025;
+  --nav-current-indicator: #ff8f93;
+  --nav-title:          #f3f4f6;
+
+  --toggle-bg:          #222228;
+  --toggle-border:      #52525b;
+  --toggle-track:       #FF6B6F;
+  --toggle-thumb:       #121214;
+}

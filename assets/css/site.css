@@ -730,7 +730,304 @@ nav.site-nav,
 }
 .delftia-project-action:hover { text-decoration: underline !important; }
 
-/* ─── 10. Responsive, Print & Reduced Motion ───────────────────────── */
+/* ─── 10. Inventory Search ──────────────────────────────────────────── */
+.inv-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.85rem 0 1rem;
+}
+.inventory-request-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 2px solid var(--brand-red);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: var(--brand-red);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: transform 0.15s, background-color 0.15s;
+}
+.inventory-request-button:hover {
+  transform: translateY(-1px);
+  background: var(--brand-red-dark);
+  border-color: var(--brand-red-dark);
+  color: #ffffff !important;
+}
+.inv-panel {
+  border: 1px solid var(--border-sidebar);
+  border-left: 5px solid var(--brand-red);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  margin: 1rem 0;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-sm);
+}
+.inventory-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 0.65rem;
+  align-items: end;
+}
+.inventory-control { display: grid; gap: 0.3rem; }
+.inventory-label { font-size: 0.88rem; font-weight: 700; color: var(--text-main); }
+.inventory-input,
+.inventory-select {
+  min-height: 2.75rem;
+  border: 1px solid var(--toggle-border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.95rem;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+.inventory-button {
+  min-height: 2.75rem;
+  border: 1.5px solid var(--brand-red);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--brand-red);
+  color: #ffffff;
+  cursor: pointer;
+}
+.inventory-button:hover:not([disabled]) {
+  background: var(--brand-red-dark);
+  border-color: var(--brand-red-dark);
+}
+.inventory-button.secondary {
+  background: var(--bg-page);
+  color: var(--text-main);
+  border-color: var(--toggle-border);
+}
+.inventory-button.secondary:hover:not([disabled]) {
+  border-color: var(--brand-red);
+  background: var(--nav-active-bg);
+  color: var(--nav-active-text);
+}
+.inventory-button[disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.inv-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+.inv-pill {
+  min-height: 36px;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-sidebar);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.inv-pill[aria-pressed="true"] {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: #ffffff;
+}
+.inv-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+.inv-stat {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-sidebar);
+  background: var(--surface-elevated);
+}
+.inv-stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.inv-stat-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.inv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin: 0.65rem 0;
+}
+.inventory-meta { margin: 0; color: var(--text-muted) !important; font-size: 0.9rem; }
+.inv-toolbar-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.inventory-table-wrap {
+  overflow-x: auto;
+  max-height: 68vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-sidebar);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  box-shadow: var(--shadow-sm);
+}
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.inventory-table th,
+.inventory-table td {
+  border-bottom: 1px solid var(--border-sidebar);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+.inventory-table th {
+  background: var(--surface-elevated) !important;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  white-space: nowrap;
+}
+[data-theme="dark"] .inventory-table th {
+  background: #2b1d20 !important;
+}
+.inv-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: 0;
+  padding: 0.15rem 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+.inv-sort-btn:hover { color: var(--link-color); }
+.inventory-table tbody tr { cursor: pointer; }
+.inventory-table tbody tr:hover td { background: var(--nav-active-bg) !important; }
+.inventory-table mark {
+  background: #fde047;
+  color: #111111;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+[data-theme="dark"] .inventory-table mark {
+  background: #facc15;
+  color: #111111;
+}
+.inventory-empty { padding: 1.1rem; color: var(--text-muted) !important; text-align: center; }
+
+.inv-details-panel {
+  margin: 0.85rem 0;
+  padding: 1rem 1.2rem;
+  border: 1.5px solid var(--brand-red);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+}
+.inv-details-panel[hidden] { display: none; }
+.inv-details-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.inv-details-head h3 { margin: 0 !important; }
+.inv-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.55rem 0.9rem;
+  margin: 0;
+}
+.inv-details-grid dt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted) !important;
+}
+.inv-details-grid dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.inventory-chart-details {
+  margin: 1.25rem 0;
+  border: 1px solid var(--border-sidebar);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  padding: 0.85rem 1.15rem;
+}
+.inventory-chart-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.25rem 0;
+  color: var(--text-main);
+}
+.inventory-chart-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.75rem;
+}
+.inventory-chart-export { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.inventory-chart-summary { margin: 0.65rem 0; font-weight: 600; }
+.inventory-chart-list { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.inventory-chart-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.inventory-chart-row:hover {
+  border-color: var(--brand-red);
+  background: var(--nav-active-bg);
+}
+.inventory-chart-name { font-weight: 600; overflow-wrap: anywhere; }
+.inventory-chart-track {
+  width: 100%;
+  height: 0.95rem;
+  border-radius: 999px;
+  background: var(--border-sidebar);
+  overflow: hidden;
+}
+.inventory-chart-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-red-dark));
+  border-radius: 999px;
+}
+.inventory-chart-total { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .inventory-request-button { width: 100%; }
+  .inventory-controls, .inventory-chart-controls { grid-template-columns: 1fr; }
+  .inventory-chart-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+/* ─── 11. Responsive, Print & Reduced Motion ───────────────────────── */
 @media (min-width: 50rem) {
   .side-bar .site-header { grid-template-columns: minmax(0, 1fr) auto; }
 }

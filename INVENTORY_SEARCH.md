@@ -6,199 +6,11 @@ permalink: /inventory
 ---
 # 🔎 Inventory Search
 
-Search the live inventory spreadsheet and filter items by any text value.
+Search the live inventory spreadsheet and filter items by any text value. Click any row to inspect all recorded fields, or click a column header to sort.
 
 > Source sheet: [Inventory spreadsheet](https://docs.google.com/spreadsheets/d/18TwnlgLCAB2be3Lkxc88MYYK7kQ2talrEXlg7IwrvVI/edit?usp=drivesdk)
 
-<style>
-  .inventory-request {
-    margin: 0.6rem 0 0.85rem 0;
-  }
-  .inventory-request-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    border: 2px solid var(--brand-red);
-    border-radius: 6px;
-    padding: 0.85rem 1.6rem;
-    font-size: 0.95rem;
-    font-weight: 800;
-    background: var(--brand-red);
-    color: #fff !important;
-    text-decoration: none;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .inventory-request-button:visited {
-    background: var(--brand-red);
-    border-color: var(--brand-red);
-    color: #fff;
-  }
-  .inventory-request-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-    text-decoration: none;
-    background: var(--brand-red-dark);
-    border-color: var(--brand-red-dark);
-    color: #fff;
-  }
-  .inventory-request-button:active {
-    background: var(--brand-red-dark);
-    border-color: var(--brand-red-dark);
-    color: #fff;
-  }
-  .inventory-request-button:focus-visible {
-    outline: 3px solid #ffffff;
-    outline-offset: 3px;
-    box-shadow: 0 0 0 6px rgba(204,0,0,0.6), 0 0 0 10px rgba(255,255,255,0.25);
-    color: #fff;
-  }
-  .inventory-controls {
-    display: grid;
-    grid-template-columns: 2fr 1fr auto;
-    gap: 0.6rem;
-    margin: 1rem 0 0.75rem 0;
-    align-items: end;
-  }
-  .inventory-control {
-    display: grid;
-    gap: 0.35rem;
-  }
-  .inventory-label {
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .inventory-input,
-  .inventory-select,
-  .inventory-button {
-    min-height: 2.75rem;
-    border: 1px solid #b9b9b9;
-    border-radius: 0.2rem;
-    padding: 0.45rem 0.6rem;
-    font-size: 0.95rem;
-  }
-  .inventory-button {
-    background: var(--brand-red);
-    color: #fff;
-    border-color: #7a0000;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  .inventory-button:hover {
-    background: #990000;
-  }
-  .inventory-meta {
-    margin: 0.45rem 0 0.65rem 0;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  .inventory-chart {
-    margin: 1.1rem 0 1rem 0;
-    padding: 0.9rem;
-    border: 1px solid #d8d8d8;
-    border-radius: 0.35rem;
-    background: rgba(255, 255, 255, 0.45);
-  }
-  .inventory-chart-title {
-    margin: 0 0 0.6rem 0;
-    font-size: 1.1rem;
-  }
-  .inventory-chart-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 0.4rem;
-  }
-  .inventory-chart-export {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-  }
-  .inventory-chart-export .inventory-button[disabled] {
-    cursor: not-allowed;
-    opacity: 0.6;
-    background: #b44;
-    border-color: #8f3434;
-  }
-  .inventory-chart-summary {
-    margin: 0.75rem 0 0.6rem 0;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .inventory-chart-list {
-    display: grid;
-    gap: 0.55rem;
-  }
-  .inventory-chart-row {
-    display: grid;
-    grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr) auto;
-    gap: 0.7rem;
-    align-items: center;
-  }
-  .inventory-chart-name {
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-  .inventory-chart-track {
-    width: 100%;
-    height: 1rem;
-    border-radius: 999px;
-    background: #ececec;
-    overflow: hidden;
-  }
-  .inventory-chart-fill {
-    height: 100%;
-    min-width: 0;
-    background: linear-gradient(90deg, var(--brand-red), var(--brand-red-dark));
-    border-radius: 999px;
-  }
-  .inventory-chart-total {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .inventory-table-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border: 1px solid #d8d8d8;
-    border-radius: 0.2rem;
-  }
-  .inventory-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 720px;
-  }
-  .inventory-table th,
-  .inventory-table td {
-    border-bottom: 1px solid #e2e2e2;
-    padding: 0.5rem 0.6rem;
-    text-align: left;
-    vertical-align: top;
-  }
-  .inventory-table th {
-    background: #f7f7f7;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-  }
-  .inventory-empty {
-    padding: 0.9rem;
-    color: var(--muted);
-  }
-  @media (max-width: 760px) {
-    .inventory-request-button {
-      display: flex;
-      width: 100%;
-    }
-    .inventory-controls {
-      grid-template-columns: 1fr;
-    }
-    .inventory-chart-row {
-      grid-template-columns: 1fr;
-      gap: 0.35rem;
-    }
-  }
-</style>
-
-<p class="inventory-request">
+<div class="inv-top-actions">
   <a
     class="inventory-request-button"
     href="https://docs.google.com/spreadsheets/d/1ND5yHu2dxlJKNNGT6ja19kb7lLZpjMubFtNuRZ90mW4/edit?gid=85868532#gid=85868532"
@@ -206,24 +18,59 @@ Search the live inventory spreadsheet and filter items by any text value.
     target="_blank"
     rel="noopener"
   >➕ Add Reagent Request</a>
-</p>
-
-<div class="inventory-controls" role="search" aria-label="Inventory search controls">
-  <div class="inventory-control">
-    <label class="inventory-label" for="inventorySearchInput">Search inventory</label>
-    <input id="inventorySearchInput" class="inventory-input" type="search" placeholder="Enter text to match">
-  </div>
-  <div class="inventory-control">
-    <label class="inventory-label" for="inventoryColumnSelect">Filter by column</label>
-    <select id="inventoryColumnSelect" class="inventory-select">
-      <option value="__all__">All columns</option>
-    </select>
-  </div>
-  <button id="inventoryClearButton" class="inventory-button" type="button">Clear search</button>
+  <button id="inventoryRefreshButton" class="inventory-button secondary" type="button">Refresh sheet</button>
+  <button id="inventoryExportFilteredButton" class="inventory-button secondary" type="button" disabled>Export filtered CSV</button>
 </div>
 
-<section class="inventory-chart" aria-labelledby="inventoryChartTitle">
-  <h2 id="inventoryChartTitle" class="inventory-chart-title">Inventory Totals Chart</h2>
+<section class="inv-panel" aria-label="Inventory search controls">
+  <div class="inventory-controls" role="search">
+    <div class="inventory-control">
+      <label class="inventory-label" for="inventorySearchInput">Search inventory (supports multiple keywords)</label>
+      <input id="inventorySearchInput" class="inventory-input" type="search" placeholder="e.g., NaOH, Room 1515, Cabinet 1, SDS" autocomplete="off">
+    </div>
+    <div class="inventory-control">
+      <label class="inventory-label" for="inventoryColumnSelect">Filter by column</label>
+      <select id="inventoryColumnSelect" class="inventory-select">
+        <option value="__all__">All columns</option>
+      </select>
+    </div>
+    <button id="inventoryClearButton" class="inventory-button secondary" type="button">Clear</button>
+  </div>
+  <div id="inventoryLocationPills" class="inv-pills" role="group" aria-label="Quick filter by storage location"></div>
+</section>
+
+<div class="inv-stats" aria-live="polite">
+  <div class="inv-stat"><div class="inv-stat-label">Matching Items</div><div id="statShown" class="inv-stat-val">—</div></div>
+  <div class="inv-stat"><div class="inv-stat-label">Total Inventory</div><div id="statTotal" class="inv-stat-val">—</div></div>
+  <div class="inv-stat"><div class="inv-stat-label">Storage Locations</div><div id="statLocations" class="inv-stat-val">—</div></div>
+</div>
+
+<section id="inventoryDetailPanel" class="inv-details-panel" hidden aria-live="polite" aria-label="Selected inventory item details">
+  <div class="inv-details-head">
+    <h3 id="inventoryDetailTitle">Item details</h3>
+    <button id="inventoryDetailClose" class="inventory-button secondary" type="button">Close</button>
+  </div>
+  <dl id="inventoryDetailGrid" class="inv-details-grid"></dl>
+</section>
+
+<div class="inv-toolbar">
+  <p id="inventoryMeta" class="inventory-meta" aria-live="polite">Loading inventory…</p>
+  <div class="inv-toolbar-btns">
+    <button id="inventoryColumnsToggle" class="inventory-button secondary" type="button" aria-pressed="false" disabled>Show all populated columns</button>
+  </div>
+</div>
+
+<div class="inventory-table-wrap" role="region" tabindex="0" aria-label="Scrollable inventory results table">
+  <table id="inventoryTable" class="inventory-table" aria-label="Inventory results">
+    <thead></thead>
+    <tbody>
+      <tr><td class="inventory-empty">Loading inventory…</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<details class="inventory-chart-details">
+  <summary>📊 Inventory Totals Chart (click any bar to filter the table)</summary>
   <div class="inventory-controls inventory-chart-controls" role="group" aria-label="Inventory chart controls">
     <div class="inventory-control">
       <label class="inventory-label" for="inventoryChartGroupSelect">Group totals by</label>
@@ -238,35 +85,15 @@ Search the live inventory spreadsheet and filter items by any text value.
       </select>
     </div>
   </div>
-  <p id="inventoryChartSummary" class="inventory-chart-summary" aria-live="polite">
-    Loading chart…
-  </p>
+  <p id="inventoryChartSummary" class="inventory-chart-summary" aria-live="polite">Loading chart…</p>
   <div class="inventory-chart-export" role="group" aria-label="Inventory chart export options">
-    <button id="inventoryChartExportImageButton" class="inventory-button" type="button" disabled>
-      Export chart as image
-    </button>
-    <button id="inventoryChartExportCsvButton" class="inventory-button" type="button" disabled>
-      Export chart as CSV
-    </button>
+    <button id="inventoryChartExportImageButton" class="inventory-button secondary" type="button" disabled>Export chart PNG</button>
+    <button id="inventoryChartExportCsvButton" class="inventory-button secondary" type="button" disabled>Export chart CSV</button>
   </div>
   <div id="inventoryChartList" class="inventory-chart-list" role="list" aria-live="polite">
     <div class="inventory-empty" role="listitem">Loading chart…</div>
   </div>
-  <p class="inventory-meta">
-    Choose any column to see grouped totals, or switch to row count when a numeric total is not needed.
-  </p>
-</section>
-
-<p id="inventoryMeta" class="inventory-meta" aria-live="polite">Loading inventory…</p>
-
-<div class="inventory-table-wrap" role="region" tabindex="0" aria-label="Scrollable inventory results table">
-  <table id="inventoryTable" class="inventory-table" aria-label="Inventory results">
-    <thead></thead>
-    <tbody>
-      <tr><td class="inventory-empty">Loading inventory…</td></tr>
-    </tbody>
-  </table>
-</div>
+</details>
 
 <script>
   (() => {
@@ -274,453 +101,465 @@ Search the live inventory spreadsheet and filter items by any text value.
     const SHEET_GID = "0";
     const csvUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}`;
 
-    const searchInput = document.getElementById("inventorySearchInput");
-    const columnSelect = document.getElementById("inventoryColumnSelect");
-    const clearButton = document.getElementById("inventoryClearButton");
-    const table = document.getElementById("inventoryTable");
+    const ESSENTIAL_PATTERNS = [
+      /^chemical name$/i, /^item/i, /^reagent/i, /^name$/i,
+      /^storage location$/i, /^sub-storage location$/i, /^storage requirements$/i,
+      /^# of containers$/i, /^amount per container$/i, /^unit of measure$/i,
+      /^concentration$/i, /^vendor$/i, /^catalog/i, /^cas/i,
+      /^pi last name$/i, /^comments$/i, /^msds/i, /^expiration/i
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const searchInput = $("inventorySearchInput");
+    const columnSelect = $("inventoryColumnSelect");
+    const clearButton = $("inventoryClearButton");
+    const refreshButton = $("inventoryRefreshButton");
+    const exportFilteredButton = $("inventoryExportFilteredButton");
+    const columnsToggle = $("inventoryColumnsToggle");
+    const locationPills = $("inventoryLocationPills");
+    const statShown = $("statShown");
+    const statTotal = $("statTotal");
+    const statLocations = $("statLocations");
+    const detailPanel = $("inventoryDetailPanel");
+    const detailTitle = $("inventoryDetailTitle");
+    const detailGrid = $("inventoryDetailGrid");
+    const detailClose = $("inventoryDetailClose");
+    const table = $("inventoryTable");
     const thead = table.querySelector("thead");
     const tbody = table.querySelector("tbody");
-    const meta = document.getElementById("inventoryMeta");
-    const chartGroupSelect = document.getElementById("inventoryChartGroupSelect");
-    const chartValueSelect = document.getElementById("inventoryChartValueSelect");
-    const chartSummary = document.getElementById("inventoryChartSummary");
-    const chartList = document.getElementById("inventoryChartList");
-    const chartExportImageButton = document.getElementById("inventoryChartExportImageButton");
-    const chartExportCsvButton = document.getElementById("inventoryChartExportCsvButton");
+    const meta = $("inventoryMeta");
+    const chartGroupSelect = $("inventoryChartGroupSelect");
+    const chartValueSelect = $("inventoryChartValueSelect");
+    const chartSummary = $("inventoryChartSummary");
+    const chartList = $("inventoryChartList");
+    const chartExportImageButton = $("inventoryChartExportImageButton");
+    const chartExportCsvButton = $("inventoryChartExportCsvButton");
 
-    let headers = [];
+    let populatedHeaders = [];
+    let essentialHeaders = [];
     let records = [];
+    let filteredRecords = [];
     let currentChartSeries = [];
+    let showAllColumns = false;
+    let activeLocation = "__all__";
+    let locationHeader = "";
+    let sortState = { key: "", dir: "asc" };
 
     const parseCsv = (text) => {
       const rows = [];
-      let row = [];
-      let field = "";
-      let inQuotes = false;
-
+      let row = [], field = "", inQuotes = false;
       for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        const next = text[i + 1];
-
-        if (char === '"') {
-          if (inQuotes && next === '"') {
-            field += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (char === "," && !inQuotes) {
-          row.push(field);
-          field = "";
-        } else if ((char === "\n" || char === "\r") && !inQuotes) {
-          if (char === "\r" && next === "\n") i++;
+        const c = text[i], n = text[i + 1];
+        if (c === '"') {
+          if (inQuotes && n === '"') { field += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (c === "," && !inQuotes) {
+          row.push(field); field = "";
+        } else if ((c === "\n" || c === "\r") && !inQuotes) {
+          if (c === "\r" && n === "\n") i++;
           row.push(field);
           if (row.some((cell) => cell.trim() !== "")) rows.push(row);
-          row = [];
-          field = "";
+          row = []; field = "";
         } else {
-          field += char;
+          field += c;
         }
       }
-
       row.push(field);
       if (row.some((cell) => cell.trim() !== "")) rows.push(row);
       return rows;
     };
 
-    const updateMeta = (count, total) => {
-      meta.textContent = `${count} of ${total} row${total === 1 ? "" : "s"} shown`;
+    const visibleHeaders = () => (showAllColumns ? populatedHeaders : essentialHeaders);
+    const parseCount = (val) => {
+      const n = Number.parseFloat(String(val ?? "").replace(/[^0-9.-]/g, ""));
+      return Number.isFinite(n) ? Math.max(0, n) : NaN;
+    };
+    const findHeader = (pattern, list = populatedHeaders) =>
+      list.find((h) => pattern.test(h)) || "";
+
+    const csvEscape = (v) => {
+      const s = String(v ?? "");
+      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const downloadBlob = (blob, filename) => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
     };
 
-    const renderTable = (items) => {
-      thead.innerHTML = "";
-      tbody.innerHTML = "";
+    const appendHighlighted = (el, text, tokens) => {
+      const str = String(text ?? "");
+      if (/^https?:\/\/\S+$/i.test(str.trim())) {
+        const a = document.createElement("a");
+        a.href = str.trim(); a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Open link";
+        a.addEventListener("click", (e) => e.stopPropagation());
+        el.appendChild(a);
+        return;
+      }
+      if (!tokens.length || !str) { el.textContent = str; return; }
+      const escaped = tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const re = new RegExp(`(${escaped.join("|")})`, "gi");
+      const parts = str.split(re);
+      parts.forEach((part, idx) => {
+        if (idx % 2 === 1) {
+          const m = document.createElement("mark");
+          m.textContent = part;
+          el.appendChild(m);
+        } else if (part) {
+          el.appendChild(document.createTextNode(part));
+        }
+      });
+    };
 
-      if (!headers.length) {
-        tbody.innerHTML = `<tr><td class="inventory-empty">No headers found in sheet.</td></tr>`;
-        meta.textContent = "No inventory headers found.";
+    const showDetails = (record) => {
+      const nameKey = findHeader(/^chemical name$/i) || findHeader(/item|reagent/i) || populatedHeaders[0];
+      detailTitle.textContent = record[nameKey] || "Inventory item details";
+      detailGrid.replaceChildren();
+      populatedHeaders.forEach((h) => {
+        const v = record[h];
+        if (!v) return;
+        const dt = document.createElement("dt");
+        dt.textContent = h;
+        const dd = document.createElement("dd");
+        appendHighlighted(dd, v, []);
+        detailGrid.append(dt, dd);
+      });
+      detailPanel.hidden = false;
+      detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    const sortItems = (items) => {
+      if (!sortState.key) return items;
+      const { key, dir } = sortState;
+      const mult = dir === "asc" ? 1 : -1;
+      return [...items].sort((a, b) => {
+        const av = String(a[key] ?? ""), bv = String(b[key] ?? "");
+        const an = Number(av), bn = Number(bv);
+        if (av !== "" && bv !== "" && Number.isFinite(an) && Number.isFinite(bn)) {
+          return (an - bn) * mult;
+        }
+        return av.localeCompare(bv, undefined, { numeric: true, sensitivity: "base" }) * mult;
+      });
+    };
+
+    const renderTable = (items, tokens) => {
+      const cols = visibleHeaders();
+      thead.replaceChildren();
+      tbody.replaceChildren();
+
+      if (!cols.length) {
+        tbody.innerHTML = '<tr><td class="inventory-empty">No populated columns found in sheet.</td></tr>';
         return;
       }
 
-      const headerRow = document.createElement("tr");
-      headers.forEach((header) => {
+      const trHead = document.createElement("tr");
+      cols.forEach((col) => {
         const th = document.createElement("th");
         th.scope = "col";
-        th.textContent = header || "(Unnamed column)";
-        headerRow.appendChild(th);
+        const isSorted = sortState.key === col;
+        th.setAttribute("aria-sort", isSorted ? (sortState.dir === "asc" ? "ascending" : "descending") : "none");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "inv-sort-btn";
+        const arrow = isSorted ? (sortState.dir === "asc" ? " ▲" : " ▼") : " ↕";
+        btn.textContent = col + arrow;
+        btn.addEventListener("click", () => {
+          if (sortState.key === col) {
+            sortState.dir = sortState.dir === "asc" ? "desc" : "asc";
+          } else {
+            sortState = { key: col, dir: "asc" };
+          }
+          applyFilter();
+        });
+        th.appendChild(btn);
+        trHead.appendChild(th);
       });
-      thead.appendChild(headerRow);
+      thead.appendChild(trHead);
 
       if (!items.length) {
         const tr = document.createElement("tr");
         const td = document.createElement("td");
         td.className = "inventory-empty";
-        td.colSpan = headers.length;
-        td.textContent = "No matching inventory rows.";
+        td.colSpan = cols.length;
+        td.textContent = "No matching inventory items. Try fewer keywords or clear filters.";
         tr.appendChild(td);
         tbody.appendChild(tr);
-        updateMeta(0, records.length);
-        return;
+      } else {
+        const sorted = sortItems(items);
+        const frag = document.createDocumentFragment();
+        sorted.forEach((record) => {
+          const tr = document.createElement("tr");
+          tr.tabIndex = 0;
+          tr.title = "Click to view all fields for this item";
+          tr.addEventListener("click", () => showDetails(record));
+          tr.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showDetails(record); }
+          });
+          cols.forEach((col) => {
+            const td = document.createElement("td");
+            appendHighlighted(td, record[col] ?? "", tokens);
+            tr.appendChild(td);
+          });
+          frag.appendChild(tr);
+        });
+        tbody.appendChild(frag);
       }
 
-      const fragment = document.createDocumentFragment();
-      items.forEach((item) => {
-        const tr = document.createElement("tr");
-        headers.forEach((key) => {
-          const td = document.createElement("td");
-          td.textContent = item[key] ?? "";
-          tr.appendChild(td);
-        });
-        fragment.appendChild(tr);
-      });
-      tbody.appendChild(fragment);
-      updateMeta(items.length, records.length);
+      statShown.textContent = String(items.length);
+      statTotal.textContent = String(records.length);
+      exportFilteredButton.disabled = !items.length;
+      const locNote = activeLocation === "__all__" ? "" : ` in ${activeLocation}`;
+      meta.textContent = `Showing ${items.length} of ${records.length} items${locNote} (${cols.length} of ${populatedHeaders.length} populated columns visible).`;
     };
 
     const applyFilter = () => {
-      const term = searchInput.value.trim().toLowerCase();
-      const selected = columnSelect.value;
+      const raw = searchInput.value.trim().toLowerCase();
+      const tokens = raw ? raw.split(/\s+/).filter(Boolean) : [];
+      const col = columnSelect.value;
 
-      if (!term) {
-        renderTable(records);
-        return;
-      }
-
-      const filtered = records.filter((record) => {
-        if (selected !== "__all__") {
-          return String(record[selected] ?? "").toLowerCase().includes(term);
+      filteredRecords = records.filter((rec) => {
+        if (activeLocation !== "__all__" && locationHeader) {
+          const locVal = (rec[locationHeader] || "(Blank)").trim();
+          if (locVal !== activeLocation) return false;
         }
-        return headers.some((header) =>
-          String(record[header] ?? "").toLowerCase().includes(term)
-        );
+        if (!tokens.length) return true;
+        if (col !== "__all__") {
+          const hay = String(rec[col] ?? "").toLowerCase();
+          return tokens.every((t) => hay.includes(t));
+        }
+        const rowHay = populatedHeaders.map((h) => String(rec[h] ?? "")).join(" ").toLowerCase();
+        return tokens.every((t) => rowHay.includes(t));
       });
-      renderTable(filtered);
+
+      renderTable(filteredRecords, tokens);
+      renderInventoryChart();
     };
 
-    const populateColumnFilter = () => {
-      columnSelect.innerHTML = `<option value="__all__">All columns</option>`;
-      headers.forEach((header) => {
-        const option = document.createElement("option");
-        option.value = header;
-        option.textContent = header || "(Unnamed column)";
-        columnSelect.appendChild(option);
-      });
-    };
+    const buildLocationPills = () => {
+      locationPills.replaceChildren();
+      const primaryLoc = findHeader(/^storage location$/i) || findHeader(/location|room|lab/i);
+      const subLoc = findHeader(/^sub-storage location$/i);
+      const countValues = (hdr) => {
+        const m = new Map();
+        if (!hdr) return m;
+        records.forEach((r) => {
+          const v = (r[hdr] || "").trim() || "(Blank)";
+          m.set(v, (m.get(v) || 0) + 1);
+        });
+        return m;
+      };
+      let counts = countValues(primaryLoc);
+      locationHeader = primaryLoc;
+      if (subLoc && counts.size <= 2) {
+        const subCounts = countValues(subLoc);
+        if (subCounts.size > 2) {
+          counts = subCounts;
+          locationHeader = subLoc;
+        }
+      }
+      if (!locationHeader) { statLocations.textContent = "—"; return; }
 
-    const findHeader = (pattern, fallback = "") =>
-      headers.find((header) => pattern.test(String(header || ""))) || fallback;
+      const locs = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+      statLocations.textContent = String(locs.length);
 
-    const parseCount = (value) => {
-      const cleaned = String(value ?? "").replace(/[^0-9.-]/g, "");
-      const numeric = Number.parseFloat(cleaned);
-      return Number.isFinite(numeric) ? Math.max(0, numeric) : NaN;
+      const makePill = (label, value, count) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "inv-pill";
+        b.textContent = count != null ? `${label} (${count})` : label;
+        b.setAttribute("aria-pressed", String(activeLocation === value));
+        b.addEventListener("click", () => {
+          activeLocation = value;
+          locationPills.querySelectorAll(".inv-pill").forEach((el) => el.setAttribute("aria-pressed", "false"));
+          b.setAttribute("aria-pressed", "true");
+          applyFilter();
+        });
+        locationPills.appendChild(b);
+      };
+
+      makePill("All locations", "__all__", records.length);
+      locs.slice(0, 12).forEach(([loc, cnt]) => makePill(loc, loc, cnt));
     };
 
     const getNumericHeaders = () =>
-      headers.filter((header) =>
-        records.some((record) => Number.isFinite(parseCount(record[header])))
-      );
+      populatedHeaders.filter((h) => records.some((r) => Number.isFinite(parseCount(r[h]))));
 
-    const formatChartLabel = (value) => value || "(Blank)";
+    const populateControls = () => {
+      columnSelect.innerHTML = '<option value="__all__">All columns</option>';
+      populatedHeaders.forEach((h) => {
+        const opt = document.createElement("option");
+        opt.value = h; opt.textContent = h;
+        columnSelect.appendChild(opt);
+      });
 
-    const formatChartTotal = (value) =>
-      Number.isInteger(value) ? String(value) : value.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      const numericHeaders = getNumericHeaders();
+      const prefGroup = findHeader(/^storage location$/i) || findHeader(/sub-storage|location|category|vendor|pi last name/i) || populatedHeaders[0] || "";
+      const prefVal = findHeader(/^# of containers$|count|qty|quantity/i, numericHeaders) || "__rows__";
 
-    const sanitizeFilePart = (value) =>
-      String(value || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "") || "chart";
+      chartGroupSelect.innerHTML = "";
+      populatedHeaders.forEach((h) => {
+        const opt = document.createElement("option");
+        opt.value = h; opt.textContent = h;
+        chartGroupSelect.appendChild(opt);
+      });
+      chartValueSelect.innerHTML = '<option value="__rows__">Row count</option>';
+      numericHeaders.forEach((h) => {
+        const opt = document.createElement("option");
+        opt.value = h; opt.textContent = h;
+        chartValueSelect.appendChild(opt);
+      });
+      chartGroupSelect.disabled = !populatedHeaders.length;
+      chartValueSelect.disabled = !populatedHeaders.length;
+      if (prefGroup) chartGroupSelect.value = prefGroup;
+      chartValueSelect.value = prefVal;
 
-    const chartExportBaseName = () => {
-      const groupPart = sanitizeFilePart(chartGroupSelect.value || "group");
-      const valuePart = chartValueSelect.value === "__rows__"
-        ? "row-count"
-        : sanitizeFilePart(chartValueSelect.value || "value");
-      return `inventory-totals-${groupPart}-${valuePart}`;
+      const hasExtra = populatedHeaders.length > essentialHeaders.length;
+      columnsToggle.disabled = !hasExtra;
+      columnsToggle.hidden = !hasExtra;
+      columnsToggle.textContent = showAllColumns
+        ? `Show essential columns (${essentialHeaders.length})`
+        : `Show all populated columns (${populatedHeaders.length})`;
     };
 
-    const downloadBlob = (blob, filename) => {
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
+    const formatTotal = (v) => Number.isInteger(v) ? String(v) : v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+
+    const renderInventoryChart = () => {
+      const gKey = chartGroupSelect.value;
+      const vKey = chartValueSelect.value;
+      const source = filteredRecords.length ? filteredRecords : records;
+      const map = new Map();
+      source.forEach((r) => {
+        const name = (r[gKey] || "").trim() || "(Blank)";
+        const inc = vKey === "__rows__" ? 1 : parseCount(r[vKey]);
+        if (!Number.isFinite(inc) || inc <= 0) return;
+        map.set(name, (map.get(name) || 0) + inc);
+      });
+      currentChartSeries = Array.from(map.entries())
+        .map(([name, total]) => ({ name, total }))
+        .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+
+      chartList.replaceChildren();
+      const has = currentChartSeries.length > 0;
+      chartExportImageButton.disabled = !has;
+      chartExportCsvButton.disabled = !has;
+      if (!gKey || !has) {
+        chartSummary.textContent = "No grouped totals available for the current view.";
+        chartList.innerHTML = '<div class="inventory-empty" role="listitem">No grouped totals available.</div>';
+        return;
+      }
+
+      const maxVal = Math.max(...currentChartSeries.map((x) => x.total), 1);
+      const valLabel = vKey === "__rows__" ? "row count" : vKey;
+      chartSummary.textContent = `${currentChartSeries.length} groups by ${gKey} using ${valLabel} (click any bar to filter).`;
+
+      const frag = document.createDocumentFragment();
+      currentChartSeries.slice(0, 25).forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "inventory-chart-row";
+        btn.setAttribute("role", "listitem");
+        btn.title = `Filter inventory by ${gKey}: ${item.name}`;
+        btn.innerHTML = `<span class="inventory-chart-name"></span><span class="inventory-chart-track" aria-hidden="true"><span class="inventory-chart-fill" style="width:${(item.total / maxVal) * 100}%"></span></span><span class="inventory-chart-total">${formatTotal(item.total)}</span>`;
+        btn.querySelector(".inventory-chart-name").textContent = item.name;
+        btn.addEventListener("click", () => {
+          columnSelect.value = gKey;
+          searchInput.value = item.name === "(Blank)" ? "" : item.name;
+          applyFilter();
+          searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        frag.appendChild(btn);
+      });
+      chartList.appendChild(frag);
     };
 
-    const csvEscape = (value) => {
-      const text = String(value ?? "");
-      if (/[",\r\n]/.test(text)) return `"${text.replace(/"/g, "\"\"")}"`;
-      return text;
+    const exportFilteredCsv = () => {
+      if (!filteredRecords.length) return;
+      const cols = visibleHeaders();
+      const lines = [
+        cols.map(csvEscape).join(","),
+        ...sortItems(filteredRecords).map((r) => cols.map((c) => csvEscape(r[c] ?? "")).join(","))
+      ];
+      downloadBlob(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8;" }), "inventory-filtered.csv");
     };
 
     const exportChartCsv = () => {
       if (!currentChartSeries.length) return;
-      const groupLabel = chartGroupSelect.value || "Group";
-      const valueLabel = chartValueSelect.value === "__rows__" ? "Row count" : chartValueSelect.value;
-      const lines = [
-        [groupLabel, valueLabel].map(csvEscape).join(","),
-        ...currentChartSeries.map((item) => [item.name, item.total].map(csvEscape).join(","))
-      ];
-      const csvContent = `${lines.join("\r\n")}\r\n`;
-      const csvBlob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      downloadBlob(csvBlob, `${chartExportBaseName()}.csv`);
+      const g = chartGroupSelect.value || "Group";
+      const v = chartValueSelect.value === "__rows__" ? "Row count" : chartValueSelect.value;
+      const lines = [[g, v].map(csvEscape).join(","), ...currentChartSeries.map((i) => [i.name, i.total].map(csvEscape).join(","))];
+      downloadBlob(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8;" }), "inventory-chart.csv");
     };
 
-    const drawRoundedRect = (context, x, y, width, height, radius) => {
-      const r = Math.max(0, Math.min(radius, width / 2, height / 2));
-      context.beginPath();
-      context.moveTo(x + r, y);
-      context.lineTo(x + width - r, y);
-      context.arcTo(x + width, y, x + width, y + r, r);
-      context.lineTo(x + width, y + height - r);
-      context.arcTo(x + width, y + height, x + width - r, y + height, r);
-      context.lineTo(x + r, y + height);
-      context.arcTo(x, y + height, x, y + height - r, r);
-      context.lineTo(x, y + r);
-      context.arcTo(x, y, x + r, y, r);
-      context.closePath();
-    };
-
-    const clipText = (text, maxLength) => {
-      const value = String(text ?? "");
-      if (value.length <= maxLength) return value;
-      return `${value.slice(0, Math.max(0, maxLength - 1))}…`;
-    };
-
-    const exportChartImage = () => {
+    const exportChartPng = () => {
       if (!currentChartSeries.length) return;
-
-      const padding = 28;
-      const titleHeight = 34;
-      const summaryHeight = 20;
-      const rowHeight = 34;
-      const labelWidth = 280;
-      const barWidth = 460;
-      const totalWidth = 120;
-      const width = padding * 2 + labelWidth + barWidth + totalWidth + 32;
-      const height = padding * 2 + titleHeight + summaryHeight + currentChartSeries.length * rowHeight + 16;
+      const pad = 28, rowH = 32, lw = 260, bw = 420, tw = 90;
+      const rows = currentChartSeries.slice(0, 30);
+      const w = pad * 2 + lw + bw + tw + 30, h = pad * 2 + 64 + rows.length * rowH;
       const canvas = document.createElement("canvas");
-      const scale = Math.max(1, window.devicePixelRatio || 1);
-      canvas.width = Math.ceil(width * scale);
-      canvas.height = Math.ceil(height * scale);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-
-      const context = canvas.getContext("2d");
-      if (!context) return;
-      context.scale(scale, scale);
-
-      context.fillStyle = "#ffffff";
-      context.fillRect(0, 0, width, height);
-
-      context.fillStyle = "#1f2328";
-      context.font = "700 22px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif";
-      context.fillText("Inventory Totals Chart", padding, padding + 20);
-
-      context.fillStyle = "#4f5966";
-      context.font = "500 13px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif";
-      context.fillText(clipText(chartSummary.textContent || "", 130), padding, padding + titleHeight + 8);
-
-      const maxTotal = Math.max(...currentChartSeries.map((item) => item.total), 0);
-      const chartStartY = padding + titleHeight + summaryHeight + 10;
-      const barStartX = padding + labelWidth + 14;
-      const totalX = barStartX + barWidth + 16;
-      const gradient = context.createLinearGradient(barStartX, 0, barStartX + barWidth, 0);
-      gradient.addColorStop(0, "#cc0000");
-      gradient.addColorStop(1, "#7a0000");
-
-      currentChartSeries.forEach((item, index) => {
-        const rowY = chartStartY + index * rowHeight;
-        const centerY = rowY + rowHeight / 2;
-        const trackY = centerY - 7;
-        const fillWidth = maxTotal > 0 ? (item.total / maxTotal) * barWidth : 0;
-
-        context.fillStyle = "#1f2328";
-        context.font = "600 13px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif";
-        context.textBaseline = "middle";
-        context.fillText(clipText(item.name, 38), padding, centerY);
-
-        context.fillStyle = "#e7e7e7";
-        drawRoundedRect(context, barStartX, trackY, barWidth, 14, 7);
-        context.fill();
-
-        context.fillStyle = gradient;
-        drawRoundedRect(context, barStartX, trackY, fillWidth, 14, 7);
-        context.fill();
-
-        context.fillStyle = "#1f2328";
-        context.textAlign = "right";
-        context.fillText(formatChartTotal(item.total), totalX + totalWidth - 4, centerY);
-        context.textAlign = "left";
+      canvas.width = w * 2; canvas.height = h * 2;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#1a1a1a"; ctx.font = "700 20px Roboto, sans-serif";
+      ctx.fillText("Inventory Totals Chart", pad, pad + 18);
+      ctx.fillStyle = "#555555"; ctx.font = "400 13px Roboto, sans-serif";
+      ctx.fillText(chartSummary.textContent.slice(0, 110), pad, pad + 40);
+      const max = Math.max(...rows.map((r) => r.total), 1);
+      rows.forEach((item, i) => {
+        const y = pad + 62 + i * rowH;
+        ctx.fillStyle = "#1a1a1a"; ctx.font = "600 13px Roboto, sans-serif"; ctx.textBaseline = "middle";
+        ctx.fillText(item.name.slice(0, 34), pad, y + 8);
+        ctx.fillStyle = "#e5e5e5"; ctx.fillRect(pad + lw + 10, y + 1, bw, 14);
+        ctx.fillStyle = "#cc0000"; ctx.fillRect(pad + lw + 10, y + 1, (item.total / max) * bw, 14);
+        ctx.fillStyle = "#1a1a1a"; ctx.textAlign = "right";
+        ctx.fillText(formatTotal(item.total), w - pad, y + 8);
+        ctx.textAlign = "left";
       });
-
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        downloadBlob(blob, `${chartExportBaseName()}.png`);
-      }, "image/png");
-    };
-
-    const buildGroupedSeries = (groupHeader, valueHeader) => {
-      if (!groupHeader) return [];
-
-      const grouped = new Map();
-      records.forEach((record) => {
-        const groupName = formatChartLabel(String(record[groupHeader] ?? "").trim());
-        const increment = valueHeader === "__rows__"
-          ? 1
-          : parseCount(record[valueHeader]);
-
-        if (!Number.isFinite(increment) || increment <= 0) return;
-        grouped.set(groupName, (grouped.get(groupName) || 0) + increment);
-      });
-
-      return Array.from(grouped.entries())
-        .map(([name, total]) => ({ name, total }))
-        .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
-    };
-
-    const populateChartControls = () => {
-      const numericHeaders = getNumericHeaders();
-      const preferredGroupHeader =
-        chartGroupSelect.value ||
-        findHeader(/category|type|group|class|section|department/i, "") ||
-        findHeader(/item|reagent|name|material|product/i, "") ||
-        headers[0] ||
-        "";
-      const preferredValueHeader =
-        chartValueSelect.value ||
-        findHeader(/count|qty|quantity|stock|on\s*hand|amount|units?/i, "") ||
-        numericHeaders[0] ||
-        "__rows__";
-
-      chartGroupSelect.innerHTML = "";
-      headers.forEach((header) => {
-        const option = document.createElement("option");
-        option.value = header;
-        option.textContent = header || "(Unnamed column)";
-        chartGroupSelect.appendChild(option);
-      });
-
-      chartValueSelect.innerHTML = "";
-      const rowCountOption = document.createElement("option");
-      rowCountOption.value = "__rows__";
-      rowCountOption.textContent = "Row count";
-      chartValueSelect.appendChild(rowCountOption);
-
-      numericHeaders.forEach((header) => {
-        const option = document.createElement("option");
-        option.value = header;
-        option.textContent = header || "(Unnamed numeric column)";
-        chartValueSelect.appendChild(option);
-      });
-
-      chartGroupSelect.disabled = !headers.length;
-      chartValueSelect.disabled = !headers.length;
-
-      if (headers.includes(preferredGroupHeader)) {
-        chartGroupSelect.value = preferredGroupHeader;
-      } else if (headers.length) {
-        chartGroupSelect.value = headers[0];
-      }
-
-      if (preferredValueHeader === "__rows__" || numericHeaders.includes(preferredValueHeader)) {
-        chartValueSelect.value = preferredValueHeader;
-      } else {
-        chartValueSelect.value = "__rows__";
-      }
-    };
-
-    const renderInventoryChart = () => {
-      const groupHeader = chartGroupSelect.value;
-      const valueHeader = chartValueSelect.value;
-      const selectedSeries = buildGroupedSeries(groupHeader, valueHeader);
-
-      chartList.innerHTML = "";
-      currentChartSeries = selectedSeries;
-      const hasSeries = selectedSeries.length > 0;
-      chartExportImageButton.disabled = !hasSeries;
-      chartExportCsvButton.disabled = !hasSeries;
-
-      if (!groupHeader || !hasSeries) {
-        chartSummary.textContent = headers.length
-          ? "No totals are available for the selected chart settings."
-          : "Load inventory data to view totals.";
-        chartList.innerHTML = `<div class="inventory-empty" role="listitem">No grouped totals available.</div>`;
-        return;
-      }
-
-      const maxTotal = Math.max(...selectedSeries.map((item) => item.total), 0);
-      const valueLabel = valueHeader === "__rows__" ? "row count" : valueHeader;
-      chartSummary.textContent = `Showing ${selectedSeries.length} grouped total${selectedSeries.length === 1 ? "" : "s"} by ${groupHeader} using ${valueLabel}.`;
-
-      const fragment = document.createDocumentFragment();
-      selectedSeries.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "inventory-chart-row";
-        row.setAttribute("role", "listitem");
-
-        const name = document.createElement("div");
-        name.className = "inventory-chart-name";
-        name.textContent = item.name;
-
-        const track = document.createElement("div");
-        track.className = "inventory-chart-track";
-        track.setAttribute("aria-hidden", "true");
-
-        const fill = document.createElement("div");
-        fill.className = "inventory-chart-fill";
-        fill.style.width = `${maxTotal > 0 ? (item.total / maxTotal) * 100 : 0}%`;
-        track.appendChild(fill);
-
-        const total = document.createElement("div");
-        total.className = "inventory-chart-total";
-        total.textContent = formatChartTotal(item.total);
-
-        row.append(name, track, total);
-        fragment.appendChild(row);
-      });
-
-      chartList.appendChild(fragment);
+      canvas.toBlob((b) => b && downloadBlob(b, "inventory-totals-chart.png"), "image/png");
     };
 
     const loadSheet = async () => {
+      meta.textContent = "Loading live inventory…";
+      refreshButton.disabled = true;
       try {
-        const response = await fetch(csvUrl, { cache: "no-store" });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const csvText = await response.text();
-        const rows = parseCsv(csvText);
-        if (!rows.length) throw new Error("No rows returned.");
+        const res = await fetch(csvUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = parseCsv(await res.text());
+        if (!rows.length) throw new Error("Empty sheet");
 
-        headers = rows[0].map((h) => (h || "").trim());
-        records = rows.slice(1).map((cells) => {
-          const entry = {};
-          headers.forEach((key, index) => {
-            entry[key] = (cells[index] || "").trim();
+        const rawHeaders = rows[0].map((h) => (h || "").trim());
+        const rawRecords = rows.slice(1).map((cells) => {
+          const obj = {};
+          rawHeaders.forEach((h, i) => { if (h) obj[h] = (cells[i] || "").trim(); });
+          return obj;
+        }).filter((r) => Object.values(r).some((v) => v !== ""));
+
+        // Keep only named columns that have at least one non-empty value
+        populatedHeaders = rawHeaders.filter((h, idx) =>
+          h && rawHeaders.indexOf(h) === idx && rawRecords.some((r) => r[h])
+        );
+        const matchedEssential = [];
+        ESSENTIAL_PATTERNS.forEach((re) => {
+          populatedHeaders.forEach((h) => {
+            if (re.test(h) && !matchedEssential.includes(h)) matchedEssential.push(h);
           });
-          return entry;
         });
+        essentialHeaders = matchedEssential.length >= 3 ? matchedEssential : populatedHeaders.slice(0, 8);
+        records = rawRecords;
 
-        populateColumnFilter();
-        populateChartControls();
-        renderInventoryChart();
-        renderTable(records);
-      } catch (error) {
-        thead.innerHTML = "";
-        tbody.innerHTML = `<tr><td class="inventory-empty">Could not load sheet data. Ensure the sheet is published/shared for public viewing.</td></tr>`;
+        populateControls();
+        buildLocationPills();
+        applyFilter();
+      } catch (err) {
+        thead.replaceChildren();
+        tbody.innerHTML = '<tr><td class="inventory-empty">Could not load sheet data. Ensure the sheet is shared for public viewing.</td></tr>';
         meta.textContent = "Inventory load failed.";
-        chartGroupSelect.innerHTML = `<option value="">Inventory unavailable</option>`;
-        chartGroupSelect.disabled = true;
-        chartValueSelect.innerHTML = `<option value="__rows__">Row count</option>`;
-        chartValueSelect.disabled = true;
-        chartExportImageButton.disabled = true;
-        chartExportCsvButton.disabled = true;
-        chartSummary.textContent = "Inventory chart unavailable.";
-        chartList.innerHTML = `<div class="inventory-empty" role="listitem">Could not load chart data.</div>`;
-        console.error("Inventory load failed:", error);
+        console.error(err);
+      } finally {
+        refreshButton.disabled = false;
       }
     };
 
@@ -728,12 +567,27 @@ Search the live inventory spreadsheet and filter items by any text value.
     columnSelect.addEventListener("change", applyFilter);
     chartGroupSelect.addEventListener("change", renderInventoryChart);
     chartValueSelect.addEventListener("change", renderInventoryChart);
-    chartExportImageButton.addEventListener("click", exportChartImage);
+    exportFilteredButton.addEventListener("click", exportFilteredCsv);
     chartExportCsvButton.addEventListener("click", exportChartCsv);
+    chartExportImageButton.addEventListener("click", exportChartPng);
+    refreshButton.addEventListener("click", loadSheet);
+    detailClose.addEventListener("click", () => { detailPanel.hidden = true; });
+    columnsToggle.addEventListener("click", () => {
+      showAllColumns = !showAllColumns;
+      columnsToggle.setAttribute("aria-pressed", String(showAllColumns));
+      columnsToggle.textContent = showAllColumns
+        ? `Show essential columns (${essentialHeaders.length})`
+        : `Show all populated columns (${populatedHeaders.length})`;
+      applyFilter();
+    });
     clearButton.addEventListener("click", () => {
       searchInput.value = "";
       columnSelect.value = "__all__";
-      renderTable(records);
+      activeLocation = "__all__";
+      sortState = { key: "", dir: "asc" };
+      detailPanel.hidden = true;
+      locationPills.querySelectorAll(".inv-pill").forEach((b, i) => b.setAttribute("aria-pressed", String(i === 0)));
+      applyFilter();
       searchInput.focus();
     });
 

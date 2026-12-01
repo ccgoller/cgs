@@ -30,6 +30,7 @@ svg{width:18px;height:18px;flex:none}
 .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.06)}
 .hero-in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:34px 20px 38px}
 .back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:500;text-decoration:none;opacity:.92;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(0,0,0,.14)}
+.back+.back{margin-left:6px;padding-left:12px}
 .back:hover{background:rgba(0,0,0,.25)}
 .eyebrow{margin-top:22px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .hero h1{margin-top:8px;font-size:clamp(28px,4.6vw,44px);font-weight:900;line-height:1.08;letter-spacing:-.01em;max-width:760px}
@@ -160,15 +161,16 @@ footer a{color:#fff;font-weight:700}
   <header class="hero">
     <div class="hero-in">
       <a class="back" href="/cgs/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Gordy&ndash;Goller Lab Hub</a>
+      <a class="back" href="/cgs/equipment-tutorials">Equipment Tutorials</a>
       <div class="eyebrow">Thomas Hall 1512 / 1503 &bull; NC State University</div>
       <h1>Lab Instrument Audio Guides</h1>
       <p class="lead">Scan, listen, and go. Manufacturer-verified 3-minute walkthroughs for power-on, operation, cleaning, and routine maintenance, with the printable benchtop placard for each instrument.</p>
       <div class="hero-actions">
-        <a class="hbtn solid" href="placards/ThomasHall_Lab_Instrument_Placards_All.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View all 6 placards (PDF)</a>
+        <a class="hbtn solid" href="placards/ThomasHall_Lab_Instrument_Placards_All.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View all 9 placards (PDF)</a>
         <a class="hbtn ghost" href="placards/ThomasHall_Lab_Instrument_Placards_All.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download placard pack</a>
       </div>
       <div class="stats" aria-label="Collection summary">
-        <div><b>6</b>instruments</div>
+        <div><b>9</b>instruments</div>
         <div><b>~3 min</b>per audio guide</div>
         <div><b>8.5&times;11&Prime;</b>print &amp; laminate</div>
       </div>
@@ -177,7 +179,7 @@ footer a{color:#fff;font-weight:700}
 
   <nav class="jump" aria-label="Jump to instrument">
     <div class="jump-in">
-      <div class="pills"><a class="pill" href="#qubit4" style="--c:#4156A1"><i></i>Qubit 4</a><a class="pill" href="#logphase600" style="--c:#6F7D1C"><i></i>LogPhase 600</a><a class="pill" href="#quantabio-q" style="--c:#D14905"><i></i>Quantabio Q</a><a class="pill" href="#implen-np80" style="--c:#427E93"><i></i>Implen NP80</a><a class="pill" href="#spinpro-6r" style="--c:#008473"><i></i>SpinPro 6 R</a><a class="pill" href="#synergy-ht" style="--c:#990000"><i></i>Synergy HT</a></div>
+      <div class="pills"><a class="pill" href="#qubit4" style="--c:#4156A1"><i></i>Qubit 4</a><a class="pill" href="#logphase600" style="--c:#6F7D1C"><i></i>LogPhase 600</a><a class="pill" href="#quantabio-q" style="--c:#D14905"><i></i>Quantabio Q</a><a class="pill" href="#implen-np80" style="--c:#427E93"><i></i>Implen NP80</a><a class="pill" href="#spinpro-6r" style="--c:#008473"><i></i>SpinPro 6 R</a><a class="pill" href="#synergy-ht" style="--c:#990000"><i></i>Synergy HT</a><a class="pill" href="#cerillo-rayo" style="--c:#4156A1"><i></i>Cerillo Rayo</a><a class="pill" href="#disruptor-genie" style="--c:#D14905"><i></i>Disruptor Genie</a><a class="pill" href="#kreo-pourer" style="--c:#008473"><i></i>KREO Pourer</a></div>
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Filter instruments" aria-label="Filter instruments" /></label>
     </div>
   </nav>
@@ -216,6 +218,7 @@ footer a{color:#fff;font-weight:700}
             <a class="btn primary" href="placards/Qubit4_1X_dsDNA_HS_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
             <a class="btn" href="placards/Qubit4_1X_dsDNA_HS_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
             <a class="btn" href="audio/qubit4_1x_dsdna_hs.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#invitrogen-fluorometer-qubit-40"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
           </div>
 
           <details class="steps">
@@ -265,6 +268,7 @@ footer a{color:#fff;font-weight:700}
             <a class="btn primary" href="placards/LogPhase600_GrowthCurves_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
             <a class="btn" href="placards/LogPhase600_GrowthCurves_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
             <a class="btn" href="audio/logphase_600_growth_curves.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#logphase-600-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
           </div>
 
           <details class="steps">
@@ -314,6 +318,7 @@ footer a{color:#fff;font-weight:700}
             <a class="btn primary" href="placards/Quantabio_Q_qPCR_gDNA_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
             <a class="btn" href="placards/Quantabio_Q_qPCR_gDNA_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
             <a class="btn" href="audio/quantabio_q_qpcr_gdna.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#quantabio-q-qpcr-instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
           </div>
 
           <details class="steps">
@@ -363,6 +368,7 @@ footer a{color:#fff;font-weight:700}
             <a class="btn primary" href="placards/Implen_NP80_DNA_Quant_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
             <a class="btn" href="placards/Implen_NP80_DNA_Quant_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
             <a class="btn" href="audio/implen_np80_dna_quant.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#implen-np80-nano-spectrophotometer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
           </div>
 
           <details class="steps">
@@ -412,6 +418,7 @@ footer a{color:#fff;font-weight:700}
             <a class="btn primary" href="placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
             <a class="btn" href="placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
             <a class="btn" href="audio/eppendorf_spinpro_6r_cultures.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#eppendorf-spinpro-6-r-centrifuge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
           </div>
 
           <details class="steps">
@@ -461,6 +468,7 @@ footer a{color:#fff;font-weight:700}
             <a class="btn primary" href="placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
             <a class="btn" href="placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
             <a class="btn" href="audio/biotek_synergy_ht_biolog_a590.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#biotek-synergy-ht-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
           </div>
 
           <details class="steps">
@@ -473,6 +481,156 @@ footer a{color:#fff;font-weight:700}
               <section class="blk warn"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>Critical warnings &amp; do-not list</h3><ul><li><strong>CAUTION — BLEACH LIMIT:</strong> Never leave sodium hypochlorite in contact with surfaces for <strong>>30 minutes</strong>; rinse thoroughly with water to prevent corrosion.</li><li><strong>DO NOT</strong> spray liquid directly into the carrier bay or leave plates on the carrier when shutting down.</li></ul></section>
             </div>
             <p class="ref"><strong>Manufacturer reference:</strong> BioTek Synergy™ HT Operator's Manual, Gen5™ User's Guide & Biolog MicroPlate Guidelines</p>
+          </details>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="cerillo-rayo" style="--accent:#4156A1" data-search="cerillo rayo (alto) plate reader miniaturized microplate reader (formerly alto) — endpoint & kinetic od600 plate reader">
+      <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
+      <div class="card-grid">
+        <a class="thumb" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Cerillo Rayo (Alto) Plate Reader (PDF)">
+          <img src="placards/thumbs/cerillo-rayo.png" alt="Preview of the Cerillo Rayo (Alto) Plate Reader benchtop placard" loading="lazy" width="510" height="660" />
+          <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="10" rx="2"/><path d="M7 8V6h10v2"/><circle cx="12" cy="13" r="2"/><path d="M7 13h1M16 13h1"/></svg></span>
+            <div class="titles">
+              <div class="chips-top"><span class="cat">Plate Reader</span><span class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>3:23</span></div>
+              <h2>Cerillo™ Rayo (Alto) Plate Reader</h2>
+              <p class="subtitle">Miniaturized Microplate Reader (formerly Alto) — Endpoint & Kinetic OD600</p>
+            </div>
+          </div>
+
+          <dl class="specs"><div class="spec"><dt>Wavelength / Range</dt><dd>600 nm LED • 0.000–2.500 OD (≤2.0 lin.)</dd></div><div class="spec"><dt>Plate Formats</dt><dd>6-, 12-, 24-, 96-well & Co-Culture Duet</dd></div><div class="spec"><dt>Software / Storage</dt><dd>Labrador™ • microSD ≤32 GB (FAT32)</dd></div><div class="spec"><dt>Environment</dt><dd>0–50 °C • Incubator / anaerobic / shaker</dd></div></dl>
+
+          <div class="player" data-src="audio/cerillo_rayo_plate_reader.mp3">
+            <button class="play" type="button" aria-label="Play audio guide for Cerillo Rayo (Alto) Plate Reader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+            <div class="track">
+              <div class="track-top"><span class="track-label">3-minute audio walkthrough</span><span class="clock"><span class="cur">0:00</span> / <span class="dur">3:23</span></span></div>
+              <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek audio for Cerillo Rayo (Alto) Plate Reader" />
+            </div>
+            <button class="speed" type="button" aria-label="Playback speed">1&times;</button>
+            <audio preload="none" src="audio/cerillo_rayo_plate_reader.mp3"></audio>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
+            <a class="btn" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
+            <a class="btn" href="audio/cerillo_rayo_plate_reader.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#cerillo-bio-rayo-formerly-alto-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+          </div>
+
+          <details class="steps">
+            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <div class="steps-grid">
+              <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Verify microSD First:</strong> Confirm the supplied <strong>microSD card</strong> is inserted <em>before</em> plugging in USB power (PC, wall adapter, or battery pack)—a red LED means no card detected.</li><li><strong>Equilibrate to Environment:</strong> Place the Rayo in its target incubator, chamber, or benchtop and equilibrate <strong>plugged in ≥60 min</strong> (overnight ideal) to prevent temperature-drift baseline shifts.</li><li><strong>Prep Plate & Seal:</strong> Use flat-bottom plates; seal kinetic plates with a transparent breathable membrane (e.g., <strong>Breathe-Easy®</strong>) rather than a rigid lid to prevent condensation.</li></ul></section>
+              <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Connect or Run Standalone:</strong> Open <strong>Cerillo Labrador™</strong> via the provided USB data cable (or Canopy wireless) to set interval (default 5 min) and layout—or run standalone via front buttons.</li><li><strong>Endpoint Read (Calibrate Empty):</strong> Close lid on an <strong>empty</strong> reader and hold right <em>Stop/Calibrate</em> until LED flashes white (then <strong>cyan</strong>). Insert plate and tap left <em>Start</em>.</li><li><strong>Kinetic Run (Auto-Calibrate):</strong> Insert equilibrated plate, close lid, and <strong>hold Start</strong> until LED flashes white → <strong>cyan</strong> (auto-calibrating) → <strong>green</strong> (reading; yellow between reads).</li><li><strong>Optional Shaking:</strong> Fasten securely to a Cerillo Microplate Shaker (or adapter) with cable slack; max <strong>500 RPM</strong> on single-plate shakers (≤350 RPM on large incubators).</li><li><strong>Stop &amp; Export Data:</strong> Press <em>Stop</em> (red LED). Download <code>.csv</code> / <code>.xlsx</code> in Labrador (<em>Results → Download</em>) or unplug first and read <code>experiments/</code> on microSD.</li></ol></section>
+              <section class="blk clean"><h3>Cleaning &amp; shutdown</h3><ul><li><strong>Unplug power</strong> before cleaning or removing the microSD card.</li><li>Disinfect exterior and clear internal acrylic windows with a <strong>lint-free or microfiber cloth</strong> dampened with <strong>10% bleach or Cavicide</strong>, followed by <strong>70% ethanol</strong> to remove streaks.</li><li>If liquid enters the unit, unplug immediately, blot dry, and air-dry <strong>24–48 hours</strong> before powering on.</li></ul></section>
+              <section class="blk maint"><h3>Routine maintenance</h3><ul><li>Solid-state optics with <strong>no moving parts</strong> and no user-serviceable internals; keep clear acrylic windows spotless and debris-free.</li><li>Back up and periodically delete old <code>experiments/</code> folders directly on the microSD card (cannot delete inside Labrador).</li><li>If used in anaerobic chambers with H₂S-producing microbes, remove occasionally to fresh air to protect electronics.</li></ul></section>
+              <section class="blk warn"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>Critical warnings &amp; do-not list</h3><ul><li><strong>NEVER insert or remove the microSD card while powered on</strong>—corrupts the card and prevents data recording.</li><li><strong>DO NOT</strong> spray cleaners directly onto the reader (liquid enters perforations), move the unit mid-read, or autoclave any part.</li></ul></section>
+            </div>
+            <p class="ref"><strong>Manufacturer reference:</strong> Cerillo™ Rayo S600 / Alto Operating Manual & Labrador™ User Guide</p>
+          </details>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="disruptor-genie" style="--accent:#D14905" data-search="usa scientific digital disruptor genie high-speed cell disruptor — bead beating & microtube homogenization sample prep">
+      <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
+      <div class="card-grid">
+        <a class="thumb" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for USA Scientific Digital Disruptor Genie (PDF)">
+          <img src="placards/thumbs/disruptor-genie.png" alt="Preview of the USA Scientific Digital Disruptor Genie benchtop placard" loading="lazy" width="510" height="660" />
+          <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h12"/><path d="M8 20l1.5-8h5L16 20"/><rect x="7" y="7" width="10" height="5" rx="1.5"/><path d="M10 4v3M14 4v3"/></svg></span>
+            <div class="titles">
+              <div class="chips-top"><span class="cat">Sample Prep</span><span class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>3:13</span></div>
+              <h2>USA Scientific Digital Disruptor Genie®</h2>
+              <p class="subtitle">High-Speed Cell Disruptor — Bead Beating & Microtube Homogenization</p>
+            </div>
+          </div>
+
+          <dl class="specs"><div class="spec"><dt>Speed / Motion</dt><dd>1,000–3,000 RPM • Orbit + impact</dd></div><div class="spec"><dt>Capacity</dt><dd>Up to 12 × 1.5 mL or 2.0 mL microtubes</dd></div><div class="spec"><dt>Timer / Modes</dt><dd>1–99 min auto-off or Continuous ("- -")</dd></div><div class="spec"><dt>Beads / Temp</dt><dd>0.1 mm (bact.) / 0.5 mm (yeast) • 0–38 °C</dd></div></dl>
+
+          <div class="player" data-src="audio/usa_scientific_disruptor_genie.mp3">
+            <button class="play" type="button" aria-label="Play audio guide for USA Scientific Digital Disruptor Genie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+            <div class="track">
+              <div class="track-top"><span class="track-label">3-minute audio walkthrough</span><span class="clock"><span class="cur">0:00</span> / <span class="dur">3:13</span></span></div>
+              <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek audio for USA Scientific Digital Disruptor Genie" />
+            </div>
+            <button class="speed" type="button" aria-label="Playback speed">1&times;</button>
+            <audio preload="none" src="audio/usa_scientific_disruptor_genie.mp3"></audio>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
+            <a class="btn" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
+            <a class="btn" href="audio/usa_scientific_disruptor_genie.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#usa-scientific-digital-disruptor-genie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+          </div>
+
+          <details class="steps">
+            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <div class="steps-grid">
+              <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Sturdy Placement & Power:</strong> Place on a sturdy, level bench (or cold room/incubator, 0–38 °C) and plug into a grounded 3-prong outlet. Press <strong>START/STOP</strong> to wake from 10-min sleep mode.</li><li><strong>Prep Bead Tubes & Chill:</strong> Use tightly sealed <strong>1.5 or 2.0 mL</strong> snap- or screw-cap tubes with glass/zirconia-silica beads (≥1 part beads : 2 parts liquid). <strong>Pre-chill tubes, beads, and samples</strong> on ice—friction generates heat.</li><li><strong>Verify Holder:</strong> Confirm the <strong>Universal Microtube Holder</strong> is seated firmly (or swap in the supplied <strong>Pop-Off Cup</strong> for single-tube vortexing).</li></ul></section>
+              <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Load &amp; Balance Tubes:</strong> Insert up to 12 closed microtubes into the Upper Ring so bottoms project into the <strong>Floating Ring</strong> holes. <strong>Space tubes evenly</strong> if running fewer than 12.</li><li><strong>Seat Cover Stem:</strong> Close the cover firmly, ensuring the <strong>center stem of the tube holder seats into the cap</strong> inside the cover.</li><li><strong>Set Speed (RPM):</strong> Use <em>SPEED</em> Up/Down arrows (<strong>1,000–3,000 RPM</strong>; typically max speed for bead beating). Optional: set <em>Speed Alarm</em> ≥100 RPM below target speed.</li><li><strong>Set Timer:</strong> Use <em>TIME</em> Up/Down arrows for <strong>1–99 minutes</strong> (or hold Down to <code>"- -"</code> for Continuous). Keep room-temp runs <strong>≤3 min</strong> or chill on ice between cycles.</li><li><strong>Run &amp; Monitor:</strong> Press <em>START/STOP</em> and stay nearby to verify tubes stay sealed and the unit stays steady; press <em>START/STOP</em> anytime to pause/stop.</li><li><strong>Unload Safely:</strong> Wait for complete stop, open cover, inspect for leaks, and microcentrifuge briefly before opening caps.</li></ol></section>
+              <section class="blk clean"><h3>Cleaning &amp; shutdown</h3><ul><li><strong>Unplug from power</strong> before cleaning.</li><li>Blot spills immediately; wipe housing, cover, and microtube holder with a <strong>cloth or sponge dampened with water and mild soap/detergent</strong>, then dry completely.</li><li>Check the Floating Ring and holder recesses for stray glass beads or dried buffer before leaving the bench.</li></ul></section>
+              <section class="blk maint"><h3>Routine maintenance</h3><ul><li>Rugged metal housing requires no routine lubrication; periodically inspect the microtube holder, Floating Ring, and rubber "no-walking" feet for wear or cracks.</li><li>Keep unit dry and away from corrosive fumes; report unusual grinding noise, excessive vibration, or speed-alarm faults promptly.</li></ul></section>
+              <section class="blk warn"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>Critical warnings &amp; do-not list</h3><ul><li><strong>NEVER lift the Digital Disruptor Genie by its head/tube holder</strong>—always lift by the heavy metal base.</li><li><strong>DO NOT</strong> immerse the unit, run with unbalanced or unsealed tubes, or operate without the holder stem seated in the cover cap.</li></ul></section>
+            </div>
+            <p class="ref"><strong>Manufacturer reference:</strong> Scientific Industries / USA Scientific Digital Disruptor Genie® (SI-DD38 / 7403-3380) Operating Instructions</p>
+          </details>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="kreo-pourer" style="--accent:#008473" data-search="kreo universal plate pourer automated media dispenser — sterile agar plate pouring media prep">
+      <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
+      <div class="card-grid">
+        <a class="thumb" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for KREO Universal Plate Pourer (PDF)">
+          <img src="placards/thumbs/kreo-pourer.png" alt="Preview of the KREO Universal Plate Pourer benchtop placard" loading="lazy" width="510" height="660" />
+          <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15h8M8 12h8"/><path d="M12 7v3"/><path d="M10.5 10h3"/></svg></span>
+            <div class="titles">
+              <div class="chips-top"><span class="cat">Media Prep</span><span class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>3:20</span></div>
+              <h2>KREO Universal Plate Pourer</h2>
+              <p class="subtitle">Automated Media Dispenser — Sterile Agar Plate Pouring</p>
+            </div>
+          </div>
+
+          <dl class="specs"><div class="spec"><dt>Plate Formats</dt><dd>60, 90/100, 150 mm Petri; square; SBS</dd></div><div class="spec"><dt>Batch Capacity</dt><dd>Up to 54 plates (15 mm) • 415 mm stack</dd></div><div class="spec"><dt>Dispense Range</dt><dd>1–100 mL (0.5 mL steps) • ~1% accuracy</dd></div><div class="spec"><dt>Sterility Features</dt><dd>Enclosed cabinet • 8 W UV (254 nm) / HEPA</dd></div></dl>
+
+          <div class="player" data-src="audio/kreo_universal_plate_pourer.mp3">
+            <button class="play" type="button" aria-label="Play audio guide for KREO Universal Plate Pourer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+            <div class="track">
+              <div class="track-top"><span class="track-label">3-minute audio walkthrough</span><span class="clock"><span class="cur">0:00</span> / <span class="dur">3:20</span></span></div>
+              <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek audio for KREO Universal Plate Pourer" />
+            </div>
+            <button class="speed" type="button" aria-label="Playback speed">1&times;</button>
+            <audio preload="none" src="audio/kreo_universal_plate_pourer.mp3"></audio>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
+            <a class="btn" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
+            <a class="btn" href="audio/kreo_universal_plate_pourer.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
+            <a class="btn" href="/cgs/equipment-tutorials#kreo-universal-plate-pourer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+          </div>
+
+          <details class="steps">
+            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <div class="steps-grid">
+              <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Level & Tubing Kit:</strong> Verify cabinet <strong>level indicators</strong>, clean interior, and install an <strong>autoclaved KREO Media Tube Kit</strong> matched to your flask/bottle (e.g., 1–2 L Erlenmeyer or GL45 bottle).</li><li><strong>Cool Agar (50–55 °C):</strong> Equilibrate autoclaved agar in a <strong>50–55 °C</strong> water bath (swirl gently—no bubbles; add antibiotics only after cooling) to prevent condensation or gelling.</li><li><strong>Load Plate Racks:</strong> Power on and follow touchscreen prompts. Load clean, undamaged, closed sterile plate stacks onto the raised rack (≤415 mm) and <strong>close cabinet door</strong>.</li></ul></section>
+              <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Thread Tubing & Nozzle:</strong> Seat sterile silicone tubing in the <strong>peristaltic pump</strong> and liquid/bubble sensor, mount the angled nozzle, and place intake tube in the agar flask.</li><li><strong>Prime & Calibrate:</strong> Use the touchscreen to <strong>prime</strong> until bubble-free agar reaches the tip; calibrate pump after tubing swaps or to verify volume (e.g., <strong>25 mL</strong> for 100 mm plates).</li><li><strong>Auto-Detect & Start:</strong> Tap <em>Start</em>—optical/tactile sensors auto-detect plate format and set volume, flow rate (100–900 mL/min), and nozzle position. Adjust on-screen anytime.</li><li><strong>Monitor Early Plates:</strong> Watch the first 2–3 plates through the closed door for uniform, bubble-free fills. The liquid sensor pauses when low so you can swap flasks mid-run.</li><li><strong>Unload & Solidify:</strong> When alerted, unload filled stacks carefully (or let solidify on the leveled base) and transfer to the cooling/drying area.</li></ol></section>
+              <section class="blk clean"><h3>Cleaning &amp; shutdown</h3><ul><li><strong>Immediately flush tubing & nozzle with hot water</strong> right after the last plate—before residual agar cools and solidifies inside the line.</li><li>Remove the Media Tube Kit, rinse and dry thoroughly, and store in the <strong>Sterilization Box</strong> for autoclaving before next use.</li><li>Lift out the <strong>removable plate racks</strong> and wipe smooth cabinet walls, nozzle mount, and sensor areas with <strong>70% ethanol</strong> or approved disinfectant; power off.</li></ul></section>
+              <section class="blk maint"><h3>Routine maintenance</h3><ul><li>Inspect peristaltic pump tubing regularly for flattening, cloudiness, or cracks; replace worn tubing and recalibrate dosing volume.</li><li>Verify cabinet leveling feet, UV lamp (8 W G8T5), and HEPA blower (if equipped) per lab schedule, and log each pouring session.</li></ul></section>
+              <section class="blk warn"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>Critical warnings &amp; do-not list</h3><ul><li><strong>NEVER let agar solidify inside the tubing or nozzle</strong>—flush with hot water immediately upon finishing.</li><li><strong>DO NOT</strong> open the cabinet door during pouring or UV lamp operation, or load cracked/warped plates that can jam grippers.</li></ul></section>
+            </div>
+            <p class="ref"><strong>Manufacturer reference:</strong> KREO Technologies Universal Plate Pourer (PPC Series) Specifications & Lab SOP</p>
           </details>
         </div>
       </div>

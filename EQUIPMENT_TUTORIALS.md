@@ -42,11 +42,11 @@ Simple, safety-first guides for undergraduate researchers and teaching assistant
 <div class="audio-hero">
   <div>
     <h2>🎧 Audio guides and printable placards</h2>
-    <p>Six shared instruments have a manufacturer-verified 3-minute audio walkthrough and a laminated benchtop placard. Scan the QR code on the placard, or open the guide below.</p>
+    <p>All nine shared instruments have a manufacturer-verified 3-minute audio walkthrough and a laminated benchtop placard. Scan the QR code on the placard, or open the guide below.</p>
   </div>
   <div class="hero-btns">
     <a class="hero-btn" href="{{ '/assets/audio-guides/' | relative_url }}">Open audio guides</a>
-    <a class="hero-btn ghost" href="{{ '/assets/audio-guides/placards/ThomasHall_Lab_Instrument_Placards_All.pdf' | relative_url }}">All placards (PDF)</a>
+    <a class="hero-btn ghost" href="{{ '/assets/audio-guides/placards/ThomasHall_Lab_Instrument_Placards_All.pdf' | relative_url }}">All 9 placards (PDF)</a>
   </div>
 </div>
 
@@ -57,12 +57,12 @@ Simple, safety-first guides for undergraduate researchers and teaching assistant
 | [Implen NP80 NanoPhotometer](#implen-np80-nano-spectrophotometer) | Molecular measurement | [🎧 Listen (2:59)]({{ '/assets/audio-guides/' | relative_url }}#implen-np80) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Implen_NP80_DNA_Quant_Placard.pdf) |
 | [Invitrogen Qubit 4 Fluorometer](#invitrogen-fluorometer-qubit-40) | Molecular measurement | [🎧 Listen (3:06)]({{ '/assets/audio-guides/' | relative_url }}#qubit4) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Qubit4_1X_dsDNA_HS_Placard.pdf) |
 | [Quantabio Q qPCR](#quantabio-q-qpcr-instrument) | qPCR | [🎧 Listen (2:55)]({{ '/assets/audio-guides/' | relative_url }}#quantabio-q) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Quantabio_Q_qPCR_gDNA_Placard.pdf) |
-| [Cerillo Alto](#cerillo-bio-alto-plate-reader) | Plate reader | — | — |
+| [Cerillo Rayo (formerly Alto)](#cerillo-bio-rayo-formerly-alto-plate-reader) | Plate reader | [🎧 Listen (3:23)]({{ '/assets/audio-guides/' | relative_url }}#cerillo-rayo) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf) |
 | [BioTek Synergy HT](#biotek-synergy-ht-plate-reader) | Plate reader | [🎧 Listen (3:10)]({{ '/assets/audio-guides/' | relative_url }}#synergy-ht) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf) |
 | [BioTek LogPhase 600](#logphase-600-plate-reader) | Plate reader | [🎧 Listen (3:00)]({{ '/assets/audio-guides/' | relative_url }}#logphase600) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/LogPhase600_GrowthCurves_Placard.pdf) |
 | [Eppendorf SpinPro 6 R](#eppendorf-spinpro-6-r-centrifuge) | Sample preparation | [🎧 Listen (3:02)]({{ '/assets/audio-guides/' | relative_url }}#spinpro-6r) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf) |
-| [USA Scientific Digital Disruptor Genie](#usa-scientific-digital-disruptor-genie) | Sample preparation | — | — |
-| [KREO Universal Plate Pourer](#kreo-universal-plate-pourer) | Media preparation | — | — |
+| [USA Scientific Digital Disruptor Genie](#usa-scientific-digital-disruptor-genie) | Sample preparation | [🎧 Listen (3:13)]({{ '/assets/audio-guides/' | relative_url }}#disruptor-genie) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf) |
+| [KREO Universal Plate Pourer](#kreo-universal-plate-pourer) | Media preparation | [🎧 Listen (3:20)]({{ '/assets/audio-guides/' | relative_url }}#kreo-pourer) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/KREO_Universal_Plate_Pourer_Placard.pdf) |
 
 Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufacturer videos are supplementary. Always follow the lab instructions and ask your TA or instructor before operating an instrument.
 
@@ -286,40 +286,78 @@ Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufact
 
 Confirm the instrument model and software before selecting a protocol.
 
-### Cerillo Bio (Alto) Plate Reader
+<span id="cerillo-bio-alto-plate-reader"></span>
+### Cerillo Bio Rayo (formerly Alto) Plate Reader
 
-*Manufacturer reference:* [Alto Plate Reader (Cerillo)](https://cerillo.bio/alto)
+*Miniaturized Microplate Reader (formerly Alto) — Endpoint & Kinetic OD600* &nbsp;·&nbsp; *Manufacturer reference:* [Rayo / Alto Plate Reader (Cerillo)](https://cerillo.bio/alto)
+
+<div class="guide-box">
+  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:23</span></p>
+  <audio controls preload="none" aria-label="Audio guide for Cerillo Rayo (Alto) Plate Reader" src="{{ '/assets/audio-guides/' | relative_url }}audio/cerillo_rayo_plate_reader.mp3"></audio>
+  <p class="guide-links">
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf">View printable placard (PDF)</a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#cerillo-rayo">Open benchtop audio page</a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/cerillo_rayo_plate_reader.mp3" download>Download MP3</a>
+  </p>
+</div>
+
+| At a glance | Detail |
+|:--|:--|
+| Wavelength / Range | 600 nm LED • 0.000–2.500 OD (≤2.0 lin.) |
+| Plate Formats | 6-, 12-, 24-, 96-well & Co-Culture Duet |
+| Software / Storage | Labrador™ • microSD ≤32 GB (FAT32) |
+| Environment | 0–50 °C • Incubator / anaerobic / shaker |
 
 #### Manufacturer video
 
 <div class="video-embed">
   <iframe
     src="https://www.youtube-nocookie.com/embed/_UtEkia08BQ"
-    title="Cerillo Stratus and Alto plate reader demonstration"
+    title="Cerillo Stratus and Alto/Rayo plate reader demonstration"
     loading="lazy"
     referrerpolicy="strict-origin-when-cross-origin"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen></iframe>
 </div>
 
-<p><a href="https://www.youtube.com/watch?v=_UtEkia08BQ">Watch the Cerillo Alto demonstration on YouTube</a>.</p>
+<p><a href="https://www.youtube.com/watch?v=_UtEkia08BQ">Watch the Cerillo Alto / Rayo demonstration on YouTube</a>.</p>
 
-#### Safe use
-1. Only use sealed, clean plates with no liquid on the outside.
-2. Keep fingers away from moving tray parts.
-3. Do not move the reader while it is running.
+#### Before you start
 
-#### Quick steps
-1. Power on and open the Cerillo control software.
-2. Choose the correct protocol (OD, kinetics, endpoint, etc.).
-3. Check plate orientation (A1 corner matches software map).
-4. Insert plate gently and start run.
-5. Export data to the assigned lab folder.
+- <strong>Verify microSD First:</strong> Confirm the supplied <strong>microSD card</strong> is inserted <em>before</em> plugging in USB power (PC, wall adapter, or battery pack)—a red LED means no card detected.
+- <strong>Equilibrate to Environment:</strong> Place the Rayo in its target incubator, chamber, or benchtop and equilibrate <strong>plugged in ≥60 min</strong> (overnight ideal) to prevent temperature-drift baseline shifts.
+- <strong>Prep Plate & Seal:</strong> Use flat-bottom plates; seal kinetic plates with a transparent breathable membrane (e.g., <strong>Breathe-Easy®</strong>) rather than a rigid lid to prevent condensation.
 
-#### Care checklist
-- Wipe spills immediately with approved lab wipes.
-- Keep tray and plate path free of dust and tape residue.
-- Report unusual noise or tray movement right away.
+#### Step-by-step operation
+
+1. <strong>Connect or Run Standalone:</strong> Open <strong>Cerillo Labrador™</strong> via the provided USB data cable (or Canopy wireless) to set interval (default 5 min) and layout—or run standalone via front buttons.
+1. <strong>Endpoint Read (Calibrate Empty):</strong> Close lid on an <strong>empty</strong> reader and hold right <em>Stop/Calibrate</em> until LED flashes white (then <strong>cyan</strong>). Insert plate and tap left <em>Start</em>.
+1. <strong>Kinetic Run (Auto-Calibrate):</strong> Insert equilibrated plate, close lid, and <strong>hold Start</strong> until LED flashes white → <strong>cyan</strong> (auto-calibrating) → <strong>green</strong> (reading; yellow between reads).
+1. <strong>Optional Shaking:</strong> Fasten securely to a Cerillo Microplate Shaker (or adapter) with cable slack; max <strong>500 RPM</strong> on single-plate shakers (≤350 RPM on large incubators).
+1. <strong>Stop &amp; Export Data:</strong> Press <em>Stop</em> (red LED). Download <code>.csv</code> / <code>.xlsx</code> in Labrador (<em>Results → Download</em>) or unplug first and read <code>experiments/</code> on microSD.
+
+#### Cleaning and shutdown
+
+- <strong>Unplug power</strong> before cleaning or removing the microSD card.
+- Disinfect exterior and clear internal acrylic windows with a <strong>lint-free or microfiber cloth</strong> dampened with <strong>10% bleach or Cavicide</strong>, followed by <strong>70% ethanol</strong> to remove streaks.
+- If liquid enters the unit, unplug immediately, blot dry, and air-dry <strong>24–48 hours</strong> before powering on.
+
+#### Routine maintenance
+
+- Solid-state optics with <strong>no moving parts</strong> and no user-serviceable internals; keep clear acrylic windows spotless and debris-free.
+- Back up and periodically delete old <code>experiments/</code> folders directly on the microSD card (cannot delete inside Labrador).
+- If used in anaerobic chambers with H₂S-producing microbes, remove occasionally to fresh air to protect electronics.
+
+<div class="warn-box" markdown="1">
+
+#### ⚠️ Critical warnings
+
+- <strong>NEVER insert or remove the microSD card while powered on</strong>—corrupts the card and prevents data recording.
+- <strong>DO NOT</strong> spray cleaners directly onto the reader (liquid enters perforations), move the unit mid-read, or autoclave any part.
+
+</div>
+
+<p class="source-note">Source: Cerillo™ Rayo S600 / Alto Operating Manual & Labrador™ User Guide. This section matches the laminated benchtop placard.</p>
 
 ---
 
@@ -511,25 +549,61 @@ Confirm the instrument model and software before selecting a protocol.
 
 ### USA Scientific Digital Disruptor Genie
 
-*Manufacturer reference:* [Digital Disruptor Genie (USA Scientific)](https://www.usascientific.com/digital-disruptor-genie/p/7403-3380)
+*High-Speed Cell Disruptor — Bead Beating & Microtube Homogenization* &nbsp;·&nbsp; *Manufacturer reference:* [Digital Disruptor Genie (USA Scientific)](https://www.usascientific.com/digital-disruptor-genie/p/7403-3380)
 
-#### Safe use
-1. Use only properly closed 1.5 or 2.0 mL microtubes in the correct holder setup.
-2. Keep tube caps and holder locked before starting to avoid leaks or ejection during high-speed mixing.
-3. Wear eye and hand protection when disrupting samples with beads or hazardous material.
+<div class="guide-box">
+  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:13</span></p>
+  <audio controls preload="none" aria-label="Audio guide for USA Scientific Digital Disruptor Genie" src="{{ '/assets/audio-guides/' | relative_url }}audio/usa_scientific_disruptor_genie.mp3"></audio>
+  <p class="guide-links">
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf">View printable placard (PDF)</a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#disruptor-genie">Open benchtop audio page</a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/usa_scientific_disruptor_genie.mp3" download>Download MP3</a>
+  </p>
+</div>
 
-#### Quick steps
-1. Install the universal microtube holder and confirm it is seated securely.
-2. Load tubes in balanced positions and include blanks/balance tubes as needed.
-3. Set digital speed and timer according to your lab SOP.
-4. Start the run and monitor tube integrity and instrument stability.
-5. Allow samples to cool between cycles if your protocol requires temperature control.
-6. Remove tubes carefully and clean any spills immediately.
+| At a glance | Detail |
+|:--|:--|
+| Speed / Motion | 1,000–3,000 RPM • Orbit + impact |
+| Capacity | Up to 12 × 1.5 mL or 2.0 mL microtubes |
+| Timer / Modes | 1–99 min auto-off or Continuous ("- -") |
+| Beads / Temp | 0.1 mm (bact.) / 0.5 mm (yeast) • 0–38 °C |
 
-#### Care checklist
-- Wipe holder and cup surfaces after each use.
-- Do not run with unbalanced tube placement.
-- Report unusual vibration, noise, or speed instability before next use.
+#### Before you start
+
+- <strong>Sturdy Placement & Power:</strong> Place on a sturdy, level bench (or cold room/incubator, 0–38 °C) and plug into a grounded 3-prong outlet. Press <strong>START/STOP</strong> to wake from 10-min sleep mode.
+- <strong>Prep Bead Tubes & Chill:</strong> Use tightly sealed <strong>1.5 or 2.0 mL</strong> snap- or screw-cap tubes with glass/zirconia-silica beads (≥1 part beads : 2 parts liquid). <strong>Pre-chill tubes, beads, and samples</strong> on ice—friction generates heat.
+- <strong>Verify Holder:</strong> Confirm the <strong>Universal Microtube Holder</strong> is seated firmly (or swap in the supplied <strong>Pop-Off Cup</strong> for single-tube vortexing).
+
+#### Step-by-step operation
+
+1. <strong>Load &amp; Balance Tubes:</strong> Insert up to 12 closed microtubes into the Upper Ring so bottoms project into the <strong>Floating Ring</strong> holes. <strong>Space tubes evenly</strong> if running fewer than 12.
+1. <strong>Seat Cover Stem:</strong> Close the cover firmly, ensuring the <strong>center stem of the tube holder seats into the cap</strong> inside the cover.
+1. <strong>Set Speed (RPM):</strong> Use <em>SPEED</em> Up/Down arrows (<strong>1,000–3,000 RPM</strong>; typically max speed for bead beating). Optional: set <em>Speed Alarm</em> ≥100 RPM below target speed.
+1. <strong>Set Timer:</strong> Use <em>TIME</em> Up/Down arrows for <strong>1–99 minutes</strong> (or hold Down to <code>"- -"</code> for Continuous). Keep room-temp runs <strong>≤3 min</strong> or chill on ice between cycles.
+1. <strong>Run &amp; Monitor:</strong> Press <em>START/STOP</em> and stay nearby to verify tubes stay sealed and the unit stays steady; press <em>START/STOP</em> anytime to pause/stop.
+1. <strong>Unload Safely:</strong> Wait for complete stop, open cover, inspect for leaks, and microcentrifuge briefly before opening caps.
+
+#### Cleaning and shutdown
+
+- <strong>Unplug from power</strong> before cleaning.
+- Blot spills immediately; wipe housing, cover, and microtube holder with a <strong>cloth or sponge dampened with water and mild soap/detergent</strong>, then dry completely.
+- Check the Floating Ring and holder recesses for stray glass beads or dried buffer before leaving the bench.
+
+#### Routine maintenance
+
+- Rugged metal housing requires no routine lubrication; periodically inspect the microtube holder, Floating Ring, and rubber "no-walking" feet for wear or cracks.
+- Keep unit dry and away from corrosive fumes; report unusual grinding noise, excessive vibration, or speed-alarm faults promptly.
+
+<div class="warn-box" markdown="1">
+
+#### ⚠️ Critical warnings
+
+- <strong>NEVER lift the Digital Disruptor Genie by its head/tube holder</strong>—always lift by the heavy metal base.
+- <strong>DO NOT</strong> immerse the unit, run with unbalanced or unsealed tubes, or operate without the holder stem seated in the cover cap.
+
+</div>
+
+<p class="source-note">Source: Scientific Industries / USA Scientific Digital Disruptor Genie® (SI-DD38 / 7403-3380) Operating Instructions. This section matches the laminated benchtop placard.</p>
 
 ---
 
@@ -537,24 +611,60 @@ Confirm the instrument model and software before selecting a protocol.
 
 ### KREO Universal Plate Pourer
 
-*Manufacturer reference:* [KREO Technologies](https://kreotechnologies.com)
+*Automated Media Dispenser — Sterile Agar Plate Pouring* &nbsp;·&nbsp; *Manufacturer reference:* [Universal Plate Pourer (KREO Technologies)](https://kreotechnologies.com)
 
-#### Safe use
-1. Use sterile media pathways and confirm tubing/nozzle are properly installed before pouring.
-2. Keep the enclosure closed during operation to reduce contamination risk.
-3. Verify plate stacks are clean, undamaged, and correctly loaded before starting.
+<div class="guide-box">
+  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:20</span></p>
+  <audio controls preload="none" aria-label="Audio guide for KREO Universal Plate Pourer" src="{{ '/assets/audio-guides/' | relative_url }}audio/kreo_universal_plate_pourer.mp3"></audio>
+  <p class="guide-links">
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/KREO_Universal_Plate_Pourer_Placard.pdf">View printable placard (PDF)</a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#kreo-pourer">Open benchtop audio page</a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/kreo_universal_plate_pourer.mp3" download>Download MP3</a>
+  </p>
+</div>
 
-#### Quick steps
-1. Power on the unit and select the plate format/program.
-2. Prime the media line and confirm target dispense volume.
-3. Load plate stacks and start the automated pour cycle.
-4. Check early plates for fill consistency and adjust settings if needed.
-5. Unload poured plates carefully and transfer to the designated cooling/solidification area.
+| At a glance | Detail |
+|:--|:--|
+| Plate Formats | 60, 90/100, 150 mm Petri; square; SBS |
+| Batch Capacity | Up to 54 plates (15 mm) • 415 mm stack |
+| Dispense Range | 1–100 mL (0.5 mL steps) • ~1% accuracy |
+| Sterility Features | Enclosed cabinet • 8 W UV (254 nm) / HEPA |
 
-#### Care checklist
-- Flush or clean fluid-contact parts after each media session per lab SOP.
-- Wipe internal and external surfaces with approved disinfectant.
-- Document run settings and any errors in the equipment log.
+#### Before you start
+
+- <strong>Level & Tubing Kit:</strong> Verify cabinet <strong>level indicators</strong>, clean interior, and install an <strong>autoclaved KREO Media Tube Kit</strong> matched to your flask/bottle (e.g., 1–2 L Erlenmeyer or GL45 bottle).
+- <strong>Cool Agar (50–55 °C):</strong> Equilibrate autoclaved agar in a <strong>50–55 °C</strong> water bath (swirl gently—no bubbles; add antibiotics only after cooling) to prevent condensation or gelling.
+- <strong>Load Plate Racks:</strong> Power on and follow touchscreen prompts. Load clean, undamaged, closed sterile plate stacks onto the raised rack (≤415 mm) and <strong>close cabinet door</strong>.
+
+#### Step-by-step operation
+
+1. <strong>Thread Tubing & Nozzle:</strong> Seat sterile silicone tubing in the <strong>peristaltic pump</strong> and liquid/bubble sensor, mount the angled nozzle, and place intake tube in the agar flask.
+1. <strong>Prime & Calibrate:</strong> Use the touchscreen to <strong>prime</strong> until bubble-free agar reaches the tip; calibrate pump after tubing swaps or to verify volume (e.g., <strong>25 mL</strong> for 100 mm plates).
+1. <strong>Auto-Detect & Start:</strong> Tap <em>Start</em>—optical/tactile sensors auto-detect plate format and set volume, flow rate (100–900 mL/min), and nozzle position. Adjust on-screen anytime.
+1. <strong>Monitor Early Plates:</strong> Watch the first 2–3 plates through the closed door for uniform, bubble-free fills. The liquid sensor pauses when low so you can swap flasks mid-run.
+1. <strong>Unload & Solidify:</strong> When alerted, unload filled stacks carefully (or let solidify on the leveled base) and transfer to the cooling/drying area.
+
+#### Cleaning and shutdown
+
+- <strong>Immediately flush tubing & nozzle with hot water</strong> right after the last plate—before residual agar cools and solidifies inside the line.
+- Remove the Media Tube Kit, rinse and dry thoroughly, and store in the <strong>Sterilization Box</strong> for autoclaving before next use.
+- Lift out the <strong>removable plate racks</strong> and wipe smooth cabinet walls, nozzle mount, and sensor areas with <strong>70% ethanol</strong> or approved disinfectant; power off.
+
+#### Routine maintenance
+
+- Inspect peristaltic pump tubing regularly for flattening, cloudiness, or cracks; replace worn tubing and recalibrate dosing volume.
+- Verify cabinet leveling feet, UV lamp (8 W G8T5), and HEPA blower (if equipped) per lab schedule, and log each pouring session.
+
+<div class="warn-box" markdown="1">
+
+#### ⚠️ Critical warnings
+
+- <strong>NEVER let agar solidify inside the tubing or nozzle</strong>—flush with hot water immediately upon finishing.
+- <strong>DO NOT</strong> open the cabinet door during pouring or UV lamp operation, or load cracked/warped plates that can jam grippers.
+
+</div>
+
+<p class="source-note">Source: KREO Technologies Universal Plate Pourer (PPC Series) Specifications & Lab SOP. This section matches the laminated benchtop placard.</p>
 
 ---
 

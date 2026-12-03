@@ -287,42 +287,84 @@
       left: calc(100% - 1.05rem);
     }
 
-    /* ─── Engaging NC State Hero (Audio Guides Visual Language) ─ */
+    /* ─── Engaging Black Hero with Subtle Genetic Animation ── */
     .hero {
       position: relative;
       overflow: hidden;
       color: #ffffff;
-      background: linear-gradient(135deg, #CC0000 0%, #B30000 55%, #990000 100%);
+      background: linear-gradient(145deg, #08080A 0%, #111116 58%, #1A0A0D 100%);
+      border-bottom: 4px solid var(--brand-red);
     }
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(110deg, transparent 22%, #000 100%);
-      -webkit-mask-image: linear-gradient(110deg, transparent 22%, #000 100%);
+        radial-gradient(circle at 78% 28%, rgba(204, 0, 0, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 14% 82%, rgba(0, 132, 115, 0.14) 0%, transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, 32px 32px, 32px 32px;
       pointer-events: none;
     }
-    .hero::after {
-      content: "";
+    .hero-genetics {
       position: absolute;
-      right: -110px;
-      top: -110px;
-      width: 440px;
-      height: 440px;
-      border-radius: 50%;
-      border: 56px solid rgba(255, 255, 255, 0.07);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+    }
+    .gen-helix {
+      animation: heroHelixDrift 22s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    .gen-plasmid-a {
+      animation: heroSpinSlow 68s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .gen-plasmid-b {
+      animation: heroSpinReverse 84s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .gen-float-a {
+      animation: heroFloatA 18s ease-in-out infinite alternate;
+    }
+    .gen-float-b {
+      animation: heroFloatB 24s ease-in-out infinite alternate;
+    }
+    .hero.hero-motion-paused .hero-genetics * {
+      animation-play-state: paused !important;
+    }
+    @keyframes heroHelixDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(18px, -12px, 0); }
+    }
+    @keyframes heroSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes heroSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes heroFloatA {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-12px, -16px, 0); }
+    }
+    @keyframes heroFloatB {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(14px, 12px, 0); }
     }
     .hero-in {
       position: relative;
       z-index: 1;
       max-width: 1120px;
       margin: 0 auto;
-      padding: clamp(2.5rem, 5vw, 4rem) 1.25rem clamp(2.5rem, 5vw, 3.75rem);
+      padding: clamp(2.75rem, 5vw, 4.25rem) 1.25rem clamp(3.25rem, 5.5vw, 4.25rem);
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
       gap: 2rem;
@@ -333,7 +375,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.95);
+      color: #FF8F93;
     }
     .hero h1 {
       margin-top: 0.6rem;
@@ -347,7 +389,7 @@
       margin-top: 0.9rem;
       font-size: clamp(1rem, 1.7vw, 1.12rem);
       max-width: 38rem;
-      color: #ffffff;
+      color: #E5E7EB;
       line-height: 1.6;
     }
     .hero-actions {
@@ -366,46 +408,79 @@
       font-weight: 700;
       font-size: 0.94rem;
       text-decoration: none;
-      transition: transform 0.15s, background-color 0.15s, box-shadow 0.15s;
+      transition: transform 0.15s, background-color 0.15s, border-color 0.15s;
     }
     .hbtn.solid {
-      background: #ffffff;
-      color: #990000;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      background: var(--brand-red);
+      color: #ffffff;
+      border: 1.5px solid var(--brand-red);
+      box-shadow: 0 6px 18px rgba(204, 0, 0, 0.35);
     }
     .hbtn.solid:hover {
-      background: #FAF9F7;
-      color: #660000;
+      background: #990000;
+      border-color: #990000;
+      color: #ffffff;
       transform: translateY(-1px);
     }
     .hbtn.ghost {
       color: #ffffff;
-      background: rgba(0, 0, 0, 0.18);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
     }
     .hbtn.ghost:hover {
-      background: rgba(0, 0, 0, 0.34);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
       color: #ffffff;
       transform: translateY(-1px);
     }
-    .hero .hbtn:focus-visible {
+    .hero .hbtn:focus-visible,
+    .hero-motion-btn:focus-visible {
       outline-color: #ffffff;
-      box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 0 0 6px rgba(255, 143, 147, 0.4);
     }
     .stats {
       margin-top: 1.75rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 1.15rem 1.75rem;
+      gap: 1.15rem 1.85rem;
       font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.95);
+      color: #D1D5DB;
     }
     .stats div { display: flex; flex-direction: column; }
     .stats b {
       font-size: 1.35rem;
       font-weight: 900;
       line-height: 1.1;
+      color: #ffffff;
       font-family: var(--font-mono);
+    }
+    .hero-motion-bar {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: -1.75rem auto 0;
+      padding: 0 1.25rem 1rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .hero-motion-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 36px;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(17, 17, 22, 0.78);
+      color: #F3F4F6;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero-motion-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #ffffff;
     }
 
     /* Hero Right Benchtop Card */
@@ -799,22 +874,19 @@
     footer {
       background: #1B1B1B;
       color: #E8E8E8;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       border-top: 5px solid var(--brand-red);
+      text-align: center;
     }
     .foot-in {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 2.25rem;
+      padding: 1.5rem 1.25rem;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 1.25rem;
     }
-    footer strong { color: #ffffff; }
-    footer a { color: #ffffff; font-weight: 700; }
-    .foot-muted { color: #C4C4C4; font-size: 0.84rem; margin-top: 0.25rem; }
+    footer strong { color: #ffffff; letter-spacing: 0.01em; }
 
     /* ─── Responsive Navigation & Layout ────────────────────── */
     @media (max-width: 960px) {
@@ -951,8 +1023,71 @@
 
   <main id="main-content" tabindex="-1">
 
-    <!-- ── Engaging NC State Red Hero (Unified with Audio Guides) ── -->
-    <section class="hero" aria-labelledby="hero-heading">
+    <!-- ── Engaging Black Hero with Subtle Genetic Animation ── -->
+    <section id="hero-section" class="hero" aria-labelledby="hero-heading">
+      <svg class="hero-genetics" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <!-- Subtle DNA double helix sweeping across background -->
+        <g class="gen-helix" stroke-linecap="round">
+          <path d="M-40 420 C 120 340, 240 500, 400 410 C 560 320, 680 480, 840 390 C 1000 300, 1120 460, 1280 370 C 1360 325, 1420 360, 1500 330" stroke="#FF6B6F" stroke-opacity="0.24" stroke-width="2.2" />
+          <path d="M-40 360 C 120 440, 240 280, 400 370 C 560 460, 680 300, 840 390 C 1000 480, 1120 320, 1280 410 C 1360 455, 1420 420, 1500 450" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2.2" />
+          <!-- Base-pair rungs -->
+          <g stroke="#FFD6D8" stroke-opacity="0.18" stroke-width="1.4">
+            <line x1="60" y1="382" x2="60" y2="398" />
+            <line x1="150" y1="365" x2="150" y2="412" />
+            <line x1="250" y1="340" x2="250" y2="438" />
+            <line x1="340" y1="358" x2="340" y2="424" />
+            <line x1="480" y1="352" x2="480" y2="426" />
+            <line x1="575" y1="336" x2="575" y2="442" />
+            <line x1="670" y1="352" x2="670" y2="428" />
+            <line x1="920" y1="342" x2="920" y2="436" />
+            <line x1="1015" y1="332" x2="1015" y2="444" />
+            <line x1="1110" y1="355" x2="1110" y2="420" />
+            <line x1="1240" y1="362" x2="1240" y2="416" />
+            <line x1="1340" y1="345" x2="1340" y2="432" />
+          </g>
+        </g>
+
+        <!-- Circular bacterial plasmid 1 (top-right) -->
+        <g class="gen-plasmid-a" transform="translate(1240 120)">
+          <circle cx="0" cy="0" r="108" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.6" stroke-dasharray="10 8" />
+          <circle cx="0" cy="0" r="88" stroke="#FF6B6F" stroke-opacity="0.22" stroke-width="2" />
+          <path d="M 0 -88 A 88 88 0 0 1 82 -32" stroke="#FF8F93" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+          <path d="M 35 80 A 88 88 0 0 1 -74 48" stroke="#5EEAD4" stroke-opacity="0.30" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="0" y1="-96" x2="0" y2="-80" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+          <line x1="96" y1="0" x2="80" y2="0" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+          <line x1="-96" y1="0" x2="-80" y2="0" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+        </g>
+
+        <!-- Circular plasmid 2 (top-left subtle) -->
+        <g class="gen-plasmid-b" transform="translate(150 96)">
+          <circle cx="0" cy="0" r="64" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5" />
+          <path d="M -52 -36 A 64 64 0 0 1 44 -46" stroke="#FF6B6F" stroke-opacity="0.26" stroke-width="3" stroke-linecap="round" />
+          <path d="M 54 34 A 64 64 0 0 1 -18 61" stroke="#7DD3FC" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="0" cy="-64" r="3.5" fill="#FF8F93" fill-opacity="0.45" />
+          <circle cx="64" cy="0" r="3" fill="#FFFFFF" fill-opacity="0.25" />
+        </g>
+
+        <!-- Floating microbial cells & nucleotide nodes -->
+        <g class="gen-float-a">
+          <rect x="640" y="72" width="54" height="22" rx="11" transform="rotate(-18 640 72)" stroke="#5EEAD4" stroke-opacity="0.24" stroke-width="1.6" />
+          <circle cx="658" cy="79" r="3" fill="#5EEAD4" fill-opacity="0.32" />
+          <circle cx="520" cy="150" r="4" fill="#FF8F93" fill-opacity="0.35" />
+          <circle cx="554" cy="134" r="3" fill="#FFFFFF" fill-opacity="0.22" />
+          <line x1="520" y1="150" x2="554" y2="134" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" />
+          <circle cx="775" cy="245" r="24" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.4" />
+          <circle cx="775" cy="245" r="10" stroke="#FF6B6F" stroke-opacity="0.22" stroke-width="1.4" />
+        </g>
+
+        <g class="gen-float-b">
+          <rect x="960" y="78" width="44" height="18" rx="9" transform="rotate(24 960 78)" stroke="#FF8F93" stroke-opacity="0.24" stroke-width="1.5" />
+          <circle cx="320" cy="210" r="3.5" fill="#7DD3FC" fill-opacity="0.3" />
+          <circle cx="352" cy="232" r="3" fill="#FFFFFF" fill-opacity="0.2" />
+          <line x1="320" y1="210" x2="352" y2="232" stroke="#7DD3FC" stroke-opacity="0.16" stroke-width="1.1" />
+          <circle cx="1370" cy="310" r="18" stroke="#5EEAD4" stroke-opacity="0.18" stroke-width="1.5" />
+          <circle cx="1370" cy="310" r="5" fill="#5EEAD4" fill-opacity="0.26" />
+        </g>
+      </svg>
+
       <div class="hero-in">
         <div>
           <div class="eyebrow">Thomas Hall 1512 / 1503 &bull; NC State University</div>
@@ -976,7 +1111,7 @@
             <div><b>9</b>shared instruments</div>
             <div><b>11</b>core protocols</div>
             <div><b>3</b>research themes</div>
-            <div><b>BSL-1</b>teaching &amp; research</div>
+            <div><b>2</b>teaching labs</div>
           </div>
         </div>
 
@@ -1030,6 +1165,9 @@
             </li>
           </ul>
         </aside>
+      </div>
+      <div class="hero-motion-bar">
+        <button id="hero-motion-toggle" class="hero-motion-btn" type="button" aria-pressed="false">Pause animation</button>
       </div>
     </section>
 
@@ -1226,7 +1364,7 @@
         <div class="about-grid">
           <div class="about-card">
             <h3>Dr. Claire L. Gordy</h3>
-            <p>Associate Teaching Professor<br />Genetics &amp; Microbiology Lab<br /><a href="mailto:clgordy@ncsu.edu">clgordy@ncsu.edu</a></p>
+            <p>Associate Professor<br />Genetics &amp; Microbiology Lab<br /><a href="mailto:clgordy@ncsu.edu">clgordy@ncsu.edu</a></p>
           </div>
           <div class="about-card">
             <h3>Dr. Carlos C. Goller</h3>
@@ -1248,26 +1386,43 @@
 
   <footer role="contentinfo">
     <div class="foot-in">
-      <div>
-        <strong>Thomas Hall 1512 / 1503</strong> &bull; Gordy&ndash;Goller Lab &bull; NC State University
-        <div class="foot-muted">&copy; 2026 Gordy&ndash;Goller Lab. Educational use. Questions? Post in the course discussion board.</div>
-      </div>
-      <div>
-        <a href="{{ '/contact' | relative_url }}">Contact Us</a> &bull;
-        <a href="{{ '/assets/audio-guides/' | relative_url }}">Audio Guides</a> &bull;
-        <a href="https://github.com/ccgoller/cgs">GitHub Repository</a>
-      </div>
+      <p><strong>Gordy-Goller Labs</strong></p>
     </div>
   </footer>
 
   <script>
     (function () {
       const THEME_KEY = "cgs-theme";
+      const MOTION_KEY = "cgs-hero-motion-paused";
       const root = document.documentElement;
       const toggle = document.querySelector(".theme-toggle");
+      const heroSection = document.getElementById("hero-section");
+      const motionToggle = document.getElementById("hero-motion-toggle");
       const navToggle = document.getElementById("nav-mobile-toggle");
       const navPanel = document.getElementById("home-nav-panel");
       const menus = Array.from(document.querySelectorAll(".nav-menu"));
+
+      // Hero background animation pause/play (WCAG 2.2.2)
+      if (heroSection && motionToggle) {
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let savedPaused = null;
+        try { savedPaused = localStorage.getItem(MOTION_KEY); } catch (e) {}
+        function setMotionPaused(paused) {
+          heroSection.classList.toggle("hero-motion-paused", paused);
+          motionToggle.setAttribute("aria-pressed", String(paused));
+          motionToggle.textContent = paused ? "Play animation" : "Pause animation";
+          try { localStorage.setItem(MOTION_KEY, String(paused)); } catch (e) {}
+        }
+        if (prefersReduced) {
+          setMotionPaused(true);
+          motionToggle.hidden = true;
+        } else {
+          setMotionPaused(savedPaused === "true");
+          motionToggle.addEventListener("click", function () {
+            setMotionPaused(!heroSection.classList.contains("hero-motion-paused"));
+          });
+        }
+      }
 
       // Theme toggle (role="switch" with fixed accessible name)
       if (toggle) {

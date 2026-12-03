@@ -68,7 +68,7 @@ callouts:
     title: Tip
     color: green
 
-footer_content: "&copy; 2026 Gordy–Goller Lab, NC State University (Thomas Hall 1512 / 1503). Content on this site is for educational use."
+footer_content: "Gordy-Goller Labs"
 
 # ─── Defaults for New Pages ───────────────────────────────────────────
 defaults:

@@ -4,7 +4,7 @@ title: Professional Development
 nav_order: 9
 permalink: /professional-development
 ---
-# 🚀 Professional Development Planning
+# Professional Development Planning
 
 > Science is more than benchwork. This guide helps you build skills, expand your network, and plan your career while you are still in the lab.
 
@@ -169,7 +169,7 @@ Reach out to graduate students, postdocs, or industry scientists for a 20-min co
 | Industry internships | Company career pages, Handshake | Rolling |
 | NOAA, CDC, USDA programs | Agency websites | Varies |
 
-> ⭐ **Apply broadly and early.** Competition is high and deadlines can be in October.
+> **Tip:** **Apply broadly and early.** Competition is high and deadlines can be in October.
 
 ---
 
@@ -228,7 +228,7 @@ A biology degree opens many doors beyond academia.
 ### Online
 - [AAAS Science Careers](https://www.sciencecareers.org/)
 - [Nature Careers](https://www.nature.com/naturecareers)
-- [PhD Comics](https://phdcomics.com/) — for stress relief 😄
+- [PhD Comics](https://phdcomics.com/) — for stress relief
 - [NC State Career Development Center](https://career.ncsu.edu/)
 
 ### On Campus
@@ -239,4 +239,4 @@ A biology degree opens many doors beyond academia.
 
 ---
 
-*Return to [Hub Home](/cgs/)*
+*Return to [Hub Home]({{ '/' | relative_url }})*

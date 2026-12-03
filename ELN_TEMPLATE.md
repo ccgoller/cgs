@@ -4,7 +4,7 @@ title: Electronic Lab Notebook Template
 nav_order: 6
 permalink: /eln
 ---
-# 📓 Electronic Lab Notebook (ELN) Template
+# Electronic Lab Notebook (ELN) Template
 
 > An ELN is a permanent, dated, and searchable record of your experimental work. It is a cornerstone of scientific reproducibility and professional practice.
 
@@ -23,7 +23,7 @@ permalink: /eln
 
 We recommend using **Benchling** (free for academics) or your institution's preferred ELN platform. Alternatively, a well-organised **Markdown workflow in a private GitHub repository** is acceptable for CGs lab undergraduate work.
 
-> 💡 Ask your TA which platform your lab section is using before Week 1.
+> **Tip:** Ask your TA which platform your lab section is using before Week 1.
 
 ---
 
@@ -133,13 +133,13 @@ END OF ENTRY
 
 Before submitting each entry to your TA, confirm:
 
-- ☐ All six sections are present and complete.
-- ☐ Entry is dated on the **day the experiment was performed** (not backdated).
-- ☐ Raw data is included — not just final calculated values.
-- ☐ Deviations from the published protocol are noted.
-- ☐ Any images/gels are labelled with your name, date, and lane/sample info.
-- ☐ Calculations show all steps and units.
-- ☐ No data has been erased — mistakes are crossed out with a single line and initialled.
+- All six sections are present and complete.
+- Entry is dated on the **day the experiment was performed** (not backdated).
+- Raw data is included — not just final calculated values.
+- Deviations from the published protocol are noted.
+- Any images/gels are labelled with your name, date, and lane/sample info.
+- Calculations show all steps and units.
+- No data has been erased — mistakes are crossed out with a single line and initialled.
 
 ---
 
@@ -167,4 +167,4 @@ LastName_FirstName_YYYYMMDD_ExperimentTitle.ext
 
 ---
 
-*Return to [Hub Home](/cgs/)*
+*Return to [Hub Home]({{ '/' | relative_url }})*

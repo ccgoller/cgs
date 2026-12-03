@@ -23,7 +23,7 @@ Investigate fungal diversity, genome-level variation, and the biological mechani
 <article class="delftia-project-card" aria-labelledby="delftia-project">
   <img src="{{ '/assets/delftia-project.svg' | relative_url }}" alt="Illustration of a Delftia bacterium with flagella">
   <div class="delftia-project-copy">
-    <h2 id="delftia-project">The <em>Delftia</em> Project</h2>
+    <h3 id="delftia-project">The <em>Delftia</em> Project</h3>
     <p>Explore the genomic potential of <em>Delftia</em> spp. through questions in microbial ecology, genetics, and functional traits, connecting genomic data with laboratory observations.</p>
     <p>Undergraduates interested in joining the project are welcome to get in touch.</p>
     <a class="delftia-project-action" href="mailto:ccgoller@ncsu.edu">Email Carlos</a>

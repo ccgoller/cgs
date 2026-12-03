@@ -4,7 +4,7 @@ title: Common Protocols
 nav_order: 4
 permalink: /protocols
 ---
-# 🔬 Common Protocols
+# Common Protocols
 
 > Standard operating procedures (SOPs) used in the Gordy–Goller teaching labs.  
 > Always confirm with your instructor/mentor if a protocol has been modified for your specific experiment.
@@ -18,7 +18,7 @@ permalink: /protocols
   1. Click "Edit on GitHub" (or open COMMON_PROTOCOLS.md in the repo).
   2. Copy the template below and paste it under the matching category.
      The Protocol Navigator, category filters, and search index update
-     automatically from numbered ## / ### headings!
+     automatically from numbered ## headings!
 
   ## 11. Protocol Title
   {: data-category="Microbiology & Media" }
@@ -37,10 +37,10 @@ permalink: /protocols
 <nav id="protocol-navigator" class="protocol-navigator" aria-label="Protocol navigator">
   <div class="protocol-nav-header">
     <p><strong>Find a protocol quickly:</strong> filter by category or search titles, reagents, and steps.</p>
-    <a class="protocol-edit-link" href="https://github.com/ccgoller/cgs/edit/main/COMMON_PROTOCOLS.md" target="_blank" rel="noopener">Edit protocols on GitHub</a>
+    <a class="protocol-edit-link" href="https://github.com/ccgoller/cgs/edit/main/COMMON_PROTOCOLS.md" target="_blank" rel="noopener">Edit protocols on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
   </div>
   <form aria-label="Protocol filter">
-    <label for="protocol-search"><strong>Search protocols</strong></label><br>
+    <label for="protocol-search">Search protocols</label>
     <input id="protocol-search" type="search" placeholder="e.g., PCR, agar, transformation, staining, ampicillin" autocomplete="off" aria-describedby="protocol-search-status">
     <button id="protocol-search-submit" type="submit">Search</button>
     <button id="protocol-search-clear" type="button">Clear</button>
@@ -103,8 +103,8 @@ permalink: /protocols
 
 1. Combine ingredients in a 2 L flask. Please note that we often use premixed media: all components in a single powder.
 2. Stir to dissolve.
-3. Autoclave at 121°C, 15 psi, 20 min (liquid cycle).
-4. Allow to cool to ~55°C before adding heat-sensitive supplements.
+3. Autoclave at 121 °C, 15 psi, 20 min (liquid cycle).
+4. Allow to cool to ~55 °C before adding heat-sensitive supplements.
 5. Store at 4 °C for up to 4 weeks.
 
 ---
@@ -112,10 +112,12 @@ permalink: /protocols
 ## 3. Preparing Agar Plates
 {: data-category="Microbiology & Media" }
 
+**Paired Instrument:** [KREO Universal Plate Pourer tutorial]({{ '/equipment-tutorials#kreo-universal-plate-pourer' | relative_url }}) · [3-min audio guide]({{ '/assets/audio-guides/#kreo-pourer' | relative_url }})
+
 1. Prepare LB broth as above; add **15 g agar** per liter before autoclaving.
 2. After autoclaving, cool in a 55 °C water bath until the flask is comfortable to hold.
 3. Add any antibiotics or supplements at this stage (see supplement table below).
-4. Pour ~25 mL per 100-mm plate in a laminar-flow hood. If available and using the correct flask, use the KREO plate pourer.
+4. Pour ~25 mL per 100-mm plate in a laminar-flow hood. If available and using the correct flask, use the [KREO plate pourer]({{ '/assets/audio-guides/#kreo-pourer' | relative_url }}).
 5. Allow to solidify at room temperature (~20 min), then invert and store at 4 °C.
 
 **Common Antibiotics (stock → working concentration):**
@@ -147,6 +149,8 @@ permalink: /protocols
 
 ## 5. PCR Amplification
 {: data-category="Molecular Biology" }
+
+**Paired Instruments:** Quantify DNA first with [Implen NP80]({{ '/assets/audio-guides/#implen-np80' | relative_url }}) or [Qubit 4]({{ '/assets/audio-guides/#qubit4' | relative_url }}); for rapid qPCR see [Quantabio Q]({{ '/assets/audio-guides/#quantabio-q' | relative_url }}).
 
 **Typical 25 µL reaction:**
 
@@ -180,24 +184,25 @@ permalink: /protocols
 | Hold | 4 °C | N/A | — |
 
 ---
-### 5a. 16S or ITS Colony PCR
+
+## 5a. 16S or ITS Colony PCR
 {: data-category="Molecular Biology" }
 
 **Purpose:** Amplify 16S (bacteria) or ITS (yeast/fungi) regions for identification of microbes.
 
-**Materials:** Plates with isolated colonies, unused plates containing the same medium as the plates with isolated colonies, sterile pipet tips, PCR tubes, 2x Phusion polymerase master mix, nuclease-free water, 10 uM primers (27F and 1492R for 16S; ITS1F and ITS4 for ITS).
+**Materials:** Plates with isolated colonies, unused plates containing the same medium as the plates with isolated colonies, sterile pipet tips, PCR tubes, 2× Phusion polymerase master mix, nuclease-free water, 10 µM primers (27F and 1492R for 16S; ITS1F and ITS4 for ITS).
 
 **Procedure:**
-1. Prepare 50 µL reaction master mix as described above in 5. Increase nuclease-free water by 2 µL, and omit template DNA.
-2. Select an isolated colony on plate. Circle the colony on the bottom of the plate. If selecting more than one colony, circle and number each colony.
+1. Prepare 50 µL reaction master mix as described above in Protocol 5. Increase nuclease-free water by 2 µL, and omit template DNA.
+2. Select an isolated colony on the plate. Circle the colony on the bottom of the plate. If selecting more than one colony, circle and number each colony.
 3. Gently touch the selected colony with a sterile pipet tip. Do not "scoop" the entire colony off the plate.
 4. Gently touch the pipet tip to the unused plate.
 5. Place the pipet tip into the PCR tube containing the 50 µL master mix and gently swirl.
-6. Dispose of pipet tip.
+6. Dispose of the pipet tip.
 7. Using another sterile pipet tip or sterile loop, streak the microbes transferred to the new plate following standard T-streaking technique.
-8. Incubate new plate at 30-37C.
-   
- **Cycling conditions (adjust annealing Tm as directed):**
+8. Incubate the new plate at 30–37 °C.
+
+**Cycling conditions (adjust annealing Tm as directed):**
 
 | Step | Temp | Time | Cycles |
 |---|---|---|---|
@@ -213,15 +218,14 @@ permalink: /protocols
 ## 6. Agarose Gel Electrophoresis using E-Gel System
 {: data-category="Molecular Biology" }
 
-Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
+Review the [E-Gel walkthrough video on YouTube](https://youtu.be/6_TtIGAm45w).
 
-
-1. Prepare E-Gel system by obtaining an E-Gel base and appropriate E-Gel.
-2. Place E-Gel in the base until it clicks.
-3. Load 5-20 µL ladder + x µL loading dye) for a total of 20 µL per well.
-3. Load 5-20 µL sample buffer + 5 µL sample (mixed with 6× loading dye) per well.
-6. Run at **100 V for 30–45 min** in 1× TAE.
-7. Image on UV transilluminator — **wear a UV-blocking face shield**.
+1. Prepare the E-Gel system by obtaining an E-Gel base and an appropriate E-Gel.
+2. Place the E-Gel in the base until it clicks into position.
+3. Load 5–20 µL DNA ladder (with loading dye as required) for a total of 20 µL per ladder well.
+4. Load 5–20 µL sample buffer + 5 µL sample (mixed with 6× loading dye) per sample well.
+5. Run at **100 V for 30–45 min** in 1× TAE (or run the preset E-Gel program as directed by your instructor).
+6. Image on the transilluminator — **wear a UV-blocking face shield** if using UV imaging.
 
 ---
 
@@ -241,7 +245,7 @@ Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
 1. Assemble on ice; add enzyme last.
 2. Incubate at **37 °C for 1 h** (or as recommended by manufacturer).
 3. Heat-inactivate at **65 °C for 20 min** (check enzyme datasheet — not all enzymes are inactivatable).
-4. Analyse by gel electrophoresis.
+4. Analyze by gel electrophoresis.
 
 ---
 
@@ -251,7 +255,7 @@ Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
 1. Prepare a thin bacterial smear on a clean slide; air dry, then heat-fix.
 2. Flood with **crystal violet** — 1 min; rinse gently with water.
 3. Flood with **Gram's iodine** — 1 min; rinse gently with water.
-4. **Decolourise** with 95% ethanol — 10–15 s; rinse immediately with water. *(This step is critical — do not over-decolourise.)*
+4. **Decolorize** with 95% ethanol — 10–15 s; rinse immediately with water. *(This step is critical — do not over-decolorize.)*
 5. Flood with **safranin** — 1 min; rinse gently with water.
 6. Blot dry (do not wipe); observe under 100× oil-immersion lens.
 
@@ -293,4 +297,4 @@ Review the [E-Gel video](https://youtu.be/6_TtIGAm45w).
 
 ---
 
-*Return to [Hub Home](/cgs/)*
+*Return to [Hub Home]({{ '/' | relative_url }})*

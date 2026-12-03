@@ -4,20 +4,20 @@ title: Safety Training Checklist
 nav_order: 2
 permalink: /safety
 ---
-# 🔒 Safety Training Checklist
+# Safety Training Checklist
 
 > **Complete every item on this list before your first wet-lab session.**  
-> Keep a copy of each completion certificate — emailed to your @ncsu.edu address.
+> Keep a copy of each completion certificate — emailed to your `@ncsu.edu` address.
 
 {% include download_links.html markdown_url="/downloads/safety-training-checklist.md" pdf_url="/downloads/safety-training-checklist.pdf" %}
 
-<div id="safety-checklist-progress" class="checklist-progress" aria-live="polite"></div>
+<div id="safety-checklist-progress" class="checklist-progress"></div>
 
 ---
 
 ## 1. University-Required Online Trainings
 
-Complete these modules through the NC State **Reporter → Training**. Check the box once you have a completion certificate. Upload your certificates of completion with your last name first to [this shared folder](https://drive.google.com/drive/u/0/folders/1QLg76o-gnmOYm92n2DCP7YJ-ln1nss6D).
+Complete these modules through NC State **Reporter → Training**. Check the box once you have a completion certificate. Upload your certificates of completion with your last name first to [this shared folder](https://drive.google.com/drive/u/0/folders/1QLg76o-gnmOYm92n2DCP7YJ-ln1nss6D).
 
 ### Priority Training
 - [ ] **[Laboratory Safety Training](https://reporter.ncsu.edu/link/courseview?courseID=EHPS-BS201-LAB&deptName=EHPS)** *(EHPS-BS201-LAB)* — **Must complete before working in the lab**
@@ -54,7 +54,7 @@ Complete with your instructor, TA, or peer mentor during the first lab meeting.
 | Gel electrophoresis (EtBr-free stains) | Lab coat, gloves, safety glasses |
 | Autoclave operation | Insulated gloves, eye protection |
 
-> ⚠️ **No open-toe shoes, no shorts, no loose hair** in the lab — ever.
+> **Important:** **No open-toe shoes, no shorts, no loose hair** in the lab — ever.
 
 ---
 
@@ -72,17 +72,18 @@ All organisms used in this course are **BSL-1** unless otherwise noted.
 
 | Role | Name | Contact |
 |---|---|---|
-| Professor | Dr. Claire L. Gordy | clgordy@ncsu.edu |
-| Professor | Dr. Carlos C. Goller | ccgoller@ncsu.edu |
-| Campus EHS | NC State EHS | (919) 515-7915 |
-| Campus Police / Emergency | | 911 or (919) 515-3000 |
+| Professor | Dr. Claire L. Gordy | [clgordy@ncsu.edu](mailto:clgordy@ncsu.edu) |
+| Professor | Dr. Carlos C. Goller | [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu) · [919-513-3311](tel:+19195133311) |
+| Campus EHS | NC State EHS | [(919) 515-7915](tel:+19195157915) |
+| Campus Police / Emergency | NC State Police | [911](tel:911) or [(919) 515-3000](tel:+19195153000) |
 
 ---
 
-## ✅ Sign-Off
+## Sign-Off
+{: #sign-off }
 
 > Once you have completed **all items above**, complete the [**Lab Safety Sign-off form**](https://docs.google.com/forms/d/e/1FAIpQLSfYQsm58NnJiEQ5jbLfDK9gtujE9YZRuh9KvkkJkDqDYdGumw/viewform?usp=sharing&ouid=105826871227022710667).
 
 ---
 
-*Return to [Hub Home](/cgs/)*
+*Return to [Hub Home]({{ '/' | relative_url }})*

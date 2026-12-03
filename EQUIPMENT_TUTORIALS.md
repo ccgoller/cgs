@@ -4,7 +4,7 @@ title: Equipment Tutorials
 nav_order: 5
 permalink: /equipment-tutorials
 ---
-# 🧪 Equipment Tutorials
+# Equipment Tutorials
 {: .no_toc }
 
 Simple, safety-first guides for undergraduate researchers and teaching assistants working in **Thomas Hall 1512 / 1503**.
@@ -13,7 +13,7 @@ Simple, safety-first guides for undergraduate researchers and teaching assistant
 
 <div class="audio-hero">
   <div>
-    <h2>🎧 Audio guides and printable placards</h2>
+    <h2>Audio guides and printable placards</h2>
     <p>All nine shared instruments have a manufacturer-verified 3-minute audio walkthrough and a laminated benchtop placard. Scan the QR code on the placard, or open the guide below.</p>
   </div>
   <div class="hero-btns">
@@ -26,15 +26,15 @@ Simple, safety-first guides for undergraduate researchers and teaching assistant
 
 | Instrument | Category | Audio guide | Placard |
 |:--|:--|:--|:--|
-| [Implen NP80 NanoPhotometer](#implen-np80-nano-spectrophotometer) | Molecular measurement | [🎧 Listen (2:59)]({{ '/assets/audio-guides/' | relative_url }}#implen-np80) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Implen_NP80_DNA_Quant_Placard.pdf) |
-| [Invitrogen Qubit 4 Fluorometer](#invitrogen-fluorometer-qubit-40) | Molecular measurement | [🎧 Listen (3:06)]({{ '/assets/audio-guides/' | relative_url }}#qubit4) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Qubit4_1X_dsDNA_HS_Placard.pdf) |
-| [Quantabio Q qPCR](#quantabio-q-qpcr-instrument) | qPCR | [🎧 Listen (2:55)]({{ '/assets/audio-guides/' | relative_url }}#quantabio-q) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Quantabio_Q_qPCR_gDNA_Placard.pdf) |
-| [Cerillo Rayo (formerly Alto)](#cerillo-bio-rayo-formerly-alto-plate-reader) | Plate reader | [🎧 Listen (3:23)]({{ '/assets/audio-guides/' | relative_url }}#cerillo-rayo) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf) |
-| [BioTek Synergy HT](#biotek-synergy-ht-plate-reader) | Plate reader | [🎧 Listen (3:10)]({{ '/assets/audio-guides/' | relative_url }}#synergy-ht) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf) |
-| [BioTek LogPhase 600](#logphase-600-plate-reader) | Plate reader | [🎧 Listen (3:00)]({{ '/assets/audio-guides/' | relative_url }}#logphase600) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/LogPhase600_GrowthCurves_Placard.pdf) |
-| [Eppendorf SpinPro 6 R](#eppendorf-spinpro-6-r-centrifuge) | Sample preparation | [🎧 Listen (3:02)]({{ '/assets/audio-guides/' | relative_url }}#spinpro-6r) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf) |
-| [USA Scientific Digital Disruptor Genie](#usa-scientific-digital-disruptor-genie) | Sample preparation | [🎧 Listen (3:13)]({{ '/assets/audio-guides/' | relative_url }}#disruptor-genie) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf) |
-| [KREO Universal Plate Pourer](#kreo-universal-plate-pourer) | Media preparation | [🎧 Listen (3:20)]({{ '/assets/audio-guides/' | relative_url }}#kreo-pourer) | [📄 PDF]({{ '/assets/audio-guides/' | relative_url }}placards/KREO_Universal_Plate_Pourer_Placard.pdf) |
+| [Implen NP80 NanoPhotometer](#implen-np80-nano-spectrophotometer) | Molecular measurement | [Listen (2:59)<span class="sr-only"> — Implen NP80 NanoPhotometer audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#implen-np80) | [PDF<span class="sr-only"> placard for Implen NP80 NanoPhotometer</span>]({{ '/assets/audio-guides/' | relative_url }}placards/Implen_NP80_DNA_Quant_Placard.pdf) |
+| [Invitrogen Qubit 4 Fluorometer](#invitrogen-fluorometer-qubit-40) | Molecular measurement | [Listen (3:06)<span class="sr-only"> — Invitrogen Qubit 4 Fluorometer audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#qubit4) | [PDF<span class="sr-only"> placard for Invitrogen Qubit 4 Fluorometer</span>]({{ '/assets/audio-guides/' | relative_url }}placards/Qubit4_1X_dsDNA_HS_Placard.pdf) |
+| [Quantabio Q qPCR](#quantabio-q-qpcr-instrument) | qPCR | [Listen (2:55)<span class="sr-only"> — Quantabio Q qPCR audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#quantabio-q) | [PDF<span class="sr-only"> placard for Quantabio Q qPCR</span>]({{ '/assets/audio-guides/' | relative_url }}placards/Quantabio_Q_qPCR_gDNA_Placard.pdf) |
+| [Cerillo Rayo (formerly Alto)](#cerillo-bio-rayo-formerly-alto-plate-reader) | Plate reader | [Listen (3:23)<span class="sr-only"> — Cerillo Rayo (formerly Alto) audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#cerillo-rayo) | [PDF<span class="sr-only"> placard for Cerillo Rayo (formerly Alto)</span>]({{ '/assets/audio-guides/' | relative_url }}placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf) |
+| [BioTek Synergy HT](#biotek-synergy-ht-plate-reader) | Plate reader | [Listen (3:10)<span class="sr-only"> — BioTek Synergy HT audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#synergy-ht) | [PDF<span class="sr-only"> placard for BioTek Synergy HT</span>]({{ '/assets/audio-guides/' | relative_url }}placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf) |
+| [BioTek LogPhase 600](#logphase-600-plate-reader) | Plate reader | [Listen (3:00)<span class="sr-only"> — BioTek LogPhase 600 audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#logphase600) | [PDF<span class="sr-only"> placard for BioTek LogPhase 600</span>]({{ '/assets/audio-guides/' | relative_url }}placards/LogPhase600_GrowthCurves_Placard.pdf) |
+| [Eppendorf SpinPro 6 R](#eppendorf-spinpro-6-r-centrifuge) | Sample preparation | [Listen (3:02)<span class="sr-only"> — Eppendorf SpinPro 6 R audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#spinpro-6r) | [PDF<span class="sr-only"> placard for Eppendorf SpinPro 6 R</span>]({{ '/assets/audio-guides/' | relative_url }}placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf) |
+| [USA Scientific Digital Disruptor Genie](#usa-scientific-digital-disruptor-genie) | Sample preparation | [Listen (3:13)<span class="sr-only"> — USA Scientific Digital Disruptor Genie audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#disruptor-genie) | [PDF<span class="sr-only"> placard for USA Scientific Digital Disruptor Genie</span>]({{ '/assets/audio-guides/' | relative_url }}placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf) |
+| [KREO Universal Plate Pourer](#kreo-universal-plate-pourer) | Media preparation | [Listen (3:20)<span class="sr-only"> — KREO Universal Plate Pourer audio guide</span>]({{ '/assets/audio-guides/' | relative_url }}#kreo-pourer) | [PDF<span class="sr-only"> placard for KREO Universal Plate Pourer</span>]({{ '/assets/audio-guides/' | relative_url }}placards/KREO_Universal_Plate_Pourer_Placard.pdf) |
 
 Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufacturer videos are supplementary. Always follow the lab instructions and ask your TA or instructor before operating an instrument.
 
@@ -47,12 +47,12 @@ Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufact
 *Microvolume UV-Vis Spectrophotometer — DNA Quantification* &nbsp;·&nbsp; *Manufacturer reference:* [NanoPhotometer® NP80 (Implen)](https://implen.com/products/nanophotometer/np80-microvolume-cuvette-spectrophotometer/)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">2:59</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">2:59</span></p>
   <audio controls preload="none" aria-label="Audio guide for Implen NanoPhotometer NP80" src="{{ '/assets/audio-guides/' | relative_url }}audio/implen_np80_dna_quant.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Implen_NP80_DNA_Quant_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#implen-np80">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/implen_np80_dna_quant.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Implen_NP80_DNA_Quant_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for Implen NanoPhotometer NP80</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#implen-np80">Open benchtop audio page<span class="sr-only"> for Implen NanoPhotometer NP80</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/implen_np80_dna_quant.mp3" download>Download MP3<span class="sr-only"> audio guide for Implen NanoPhotometer NP80</span></a>
   </p>
 </div>
 
@@ -105,7 +105,7 @@ Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufact
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>DO NOT</strong> use coarse paper towels, abrasive cleaners, or strong acids (e.g., HF) on the sample window or mirror.
 - <strong>DO NOT</strong> leave the sample arm propped open when idle or blank with the wrong buffer.
@@ -121,12 +121,12 @@ Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufact
 *1X dsDNA High Sensitivity (HS) Assay — DNA Quantification* &nbsp;·&nbsp; *Manufacturer reference:* [Invitrogen™ Qubit™ 4 Fluorometer (Thermo Fisher)](https://www.thermofisher.com/order/catalog/product/Q33226)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:06</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">3:06</span></p>
   <audio controls preload="none" aria-label="Audio guide for Invitrogen Qubit 4 Fluorometer" src="{{ '/assets/audio-guides/' | relative_url }}audio/qubit4_1x_dsdna_hs.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Qubit4_1X_dsDNA_HS_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#qubit4">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/qubit4_1x_dsdna_hs.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Qubit4_1X_dsDNA_HS_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for Invitrogen Qubit 4 Fluorometer</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#qubit4">Open benchtop audio page<span class="sr-only"> for Invitrogen Qubit 4 Fluorometer</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/qubit4_1x_dsdna_hs.mp3" download>Download MP3<span class="sr-only"> audio guide for Invitrogen Qubit 4 Fluorometer</span></a>
   </p>
 </div>
 
@@ -180,7 +180,7 @@ Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufact
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>DO NOT</strong> hold assay tubes in your hand or leave tubes inside the chamber—heat lowers fluorescence.
 - <strong>DO NOT</strong> label tube sides, operate in direct sunlight, or spray/pour liquid into the sample chamber.
@@ -198,12 +198,12 @@ Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufact
 *Magnetic Induction Cycler — Genomic DNA Detection* &nbsp;·&nbsp; *Manufacturer reference:* [Q qPCR Instrument (Quantabio)](https://www.quantabio.com/product/products-pcr-instrumentation-q/)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">2:55</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">2:55</span></p>
   <audio controls preload="none" aria-label="Audio guide for Quantabio Q qPCR Instrument" src="{{ '/assets/audio-guides/' | relative_url }}audio/quantabio_q_qpcr_gdna.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Quantabio_Q_qPCR_gDNA_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#quantabio-q">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/quantabio_q_qpcr_gdna.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Quantabio_Q_qPCR_gDNA_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for Quantabio Q qPCR Instrument</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#quantabio-q">Open benchtop audio page<span class="sr-only"> for Quantabio Q qPCR Instrument</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/quantabio_q_qpcr_gdna.mp3" download>Download MP3<span class="sr-only"> audio guide for Quantabio Q qPCR Instrument</span></a>
   </p>
 </div>
 
@@ -243,7 +243,7 @@ Also see [General Good Habits](#general-good-habits-for-all-equipment). Manufact
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>DO NOT</strong> leave old tubes in the rotor (causes weak gain scaling) or run with empty un-balanced rotor slots.
 - <strong>DO NOT</strong> pour liquids, condensation, or bleach into the aluminum rotor or optical chamber.
@@ -264,12 +264,12 @@ Confirm the instrument model and software before selecting a protocol.
 *Miniaturized Microplate Reader (formerly Alto) — Endpoint & Kinetic OD600* &nbsp;·&nbsp; *Manufacturer reference:* [Rayo / Alto Plate Reader (Cerillo)](https://cerillo.bio/alto)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:23</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">3:23</span></p>
   <audio controls preload="none" aria-label="Audio guide for Cerillo Rayo (Alto) Plate Reader" src="{{ '/assets/audio-guides/' | relative_url }}audio/cerillo_rayo_plate_reader.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#cerillo-rayo">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/cerillo_rayo_plate_reader.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for Cerillo Rayo (Alto) Plate Reader</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#cerillo-rayo">Open benchtop audio page<span class="sr-only"> for Cerillo Rayo (Alto) Plate Reader</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/cerillo_rayo_plate_reader.mp3" download>Download MP3<span class="sr-only"> audio guide for Cerillo Rayo (Alto) Plate Reader</span></a>
   </p>
 </div>
 
@@ -322,7 +322,7 @@ Confirm the instrument model and software before selecting a protocol.
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>NEVER insert or remove the microSD card while powered on</strong>—corrupts the card and prevents data recording.
 - <strong>DO NOT</strong> spray cleaners directly onto the reader (liquid enters perforations), move the unit mid-read, or autoclave any part.
@@ -338,12 +338,12 @@ Confirm the instrument model and software before selecting a protocol.
 *Multi-Mode Microplate Reader — Biolog Assay at A590* &nbsp;·&nbsp; *Manufacturer reference:* [Synergy Multi-Mode Readers (Agilent/BioTek)](https://www.agilent.com/en/product/microplate-readers-imagers/multimode-microplate-readers/synergy-multi-mode-readers)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:10</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">3:10</span></p>
   <audio controls preload="none" aria-label="Audio guide for BioTek Synergy HT Plate Reader" src="{{ '/assets/audio-guides/' | relative_url }}audio/biotek_synergy_ht_biolog_a590.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#synergy-ht">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/biotek_synergy_ht_biolog_a590.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for BioTek Synergy HT Plate Reader</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#synergy-ht">Open benchtop audio page<span class="sr-only"> for BioTek Synergy HT Plate Reader</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/biotek_synergy_ht_biolog_a590.mp3" download>Download MP3<span class="sr-only"> audio guide for BioTek Synergy HT Plate Reader</span></a>
   </p>
 </div>
 
@@ -383,7 +383,7 @@ Confirm the instrument model and software before selecting a protocol.
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>CAUTION — BLEACH LIMIT:</strong> Never leave sodium hypochlorite in contact with surfaces for <strong>>30 minutes</strong>; rinse thoroughly with water to prevent corrosion.
 - <strong>DO NOT</strong> spray liquid directly into the carrier bay or leave plates on the carrier when shutting down.
@@ -399,12 +399,12 @@ Confirm the instrument model and software before selecting a protocol.
 *Microbiology Reader — Automated Kinetic OD₆₀₀ Growth Curves* &nbsp;·&nbsp; *Manufacturer reference:* [BioTek LogPhase 600 Microbiology Reader (Agilent)](https://www.agilent.com/en/product/microplate-instrumentation/microplate-readers/multiplate-absorbance-reader/biotek-logphase-600-microbiology-reader-1623185)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:00</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">3:00</span></p>
   <audio controls preload="none" aria-label="Audio guide for Agilent BioTek LogPhase 600" src="{{ '/assets/audio-guides/' | relative_url }}audio/logphase_600_growth_curves.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/LogPhase600_GrowthCurves_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#logphase600">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/logphase_600_growth_curves.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/LogPhase600_GrowthCurves_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for Agilent BioTek LogPhase 600</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#logphase600">Open benchtop audio page<span class="sr-only"> for Agilent BioTek LogPhase 600</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/logphase_600_growth_curves.mp3" download>Download MP3<span class="sr-only"> audio guide for Agilent BioTek LogPhase 600</span></a>
   </p>
 </div>
 
@@ -445,7 +445,7 @@ Confirm the instrument model and software before selecting a protocol.
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>DO NOT</strong> exceed <strong>150 µL per well</strong>—splashing onto seals causes aberrant OD₆₀₀ spikes.
 - <strong>DO NOT</strong> spray disinfectants directly into the chamber or onto optical apertures; keep all optics dry.
@@ -463,12 +463,12 @@ Confirm the instrument model and software before selecting a protocol.
 *Refrigerated Multipurpose Centrifuge — Spinning 15–30 mL Cultures* &nbsp;·&nbsp; *Manufacturer reference:* [SpinPro® 6 R Multipurpose Centrifuge (Eppendorf)](https://www.eppendorf.com/us-en/Products/Centrifugation/Multipurpose-Centrifuges/SpinPro6R-p-PF-14012022)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:02</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">3:02</span></p>
   <audio controls preload="none" aria-label="Audio guide for Eppendorf SpinPro 6 R" src="{{ '/assets/audio-guides/' | relative_url }}audio/eppendorf_spinpro_6r_cultures.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#spinpro-6r">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/eppendorf_spinpro_6r_cultures.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for Eppendorf SpinPro 6 R</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#spinpro-6r">Open benchtop audio page<span class="sr-only"> for Eppendorf SpinPro 6 R</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/eppendorf_spinpro_6r_cultures.mp3" download>Download MP3<span class="sr-only"> audio guide for Eppendorf SpinPro 6 R</span></a>
   </p>
 </div>
 
@@ -508,7 +508,7 @@ Confirm the instrument model and software before selecting a protocol.
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>NEVER grease the motor shaft</strong> (explicit Eppendorf SpinPro 6 R warning).
 - <strong>NEVER use bleach, chlorine, or alkaline cleaners</strong> on aluminum rotors—causes pitting corrosion and rotor failure.
@@ -524,12 +524,12 @@ Confirm the instrument model and software before selecting a protocol.
 *High-Speed Cell Disruptor — Bead Beating & Microtube Homogenization* &nbsp;·&nbsp; *Manufacturer reference:* [Digital Disruptor Genie (USA Scientific)](https://www.usascientific.com/digital-disruptor-genie/p/7403-3380)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:13</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">3:13</span></p>
   <audio controls preload="none" aria-label="Audio guide for USA Scientific Digital Disruptor Genie" src="{{ '/assets/audio-guides/' | relative_url }}audio/usa_scientific_disruptor_genie.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#disruptor-genie">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/usa_scientific_disruptor_genie.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for USA Scientific Digital Disruptor Genie</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#disruptor-genie">Open benchtop audio page<span class="sr-only"> for USA Scientific Digital Disruptor Genie</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/usa_scientific_disruptor_genie.mp3" download>Download MP3<span class="sr-only"> audio guide for USA Scientific Digital Disruptor Genie</span></a>
   </p>
 </div>
 
@@ -568,7 +568,7 @@ Confirm the instrument model and software before selecting a protocol.
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>NEVER lift the Digital Disruptor Genie by its head/tube holder</strong>—always lift by the heavy metal base.
 - <strong>DO NOT</strong> immerse the unit, run with unbalanced or unsealed tubes, or operate without the holder stem seated in the cover cap.
@@ -586,12 +586,12 @@ Confirm the instrument model and software before selecting a protocol.
 *Automated Media Dispenser — Sterile Agar Plate Pouring* &nbsp;·&nbsp; *Manufacturer reference:* [Universal Plate Pourer (KREO Technologies)](https://kreotechnologies.com)
 
 <div class="guide-box">
-  <p class="guide-label">🎧 3-minute audio guide <span class="guide-time">3:20</span></p>
+  <p class="guide-label">3-minute audio guide <span class="guide-time">3:20</span></p>
   <audio controls preload="none" aria-label="Audio guide for KREO Universal Plate Pourer" src="{{ '/assets/audio-guides/' | relative_url }}audio/kreo_universal_plate_pourer.mp3"></audio>
   <p class="guide-links">
-    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/KREO_Universal_Plate_Pourer_Placard.pdf">View printable placard (PDF)</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#kreo-pourer">Open benchtop audio page</a>
-    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/kreo_universal_plate_pourer.mp3" download>Download MP3</a>
+    <a class="btn btn-primary" href="{{ '/assets/audio-guides/' | relative_url }}placards/KREO_Universal_Plate_Pourer_Placard.pdf">View printable placard (PDF)<span class="sr-only"> for KREO Universal Plate Pourer</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}#kreo-pourer">Open benchtop audio page<span class="sr-only"> for KREO Universal Plate Pourer</span></a>
+    <a class="btn" href="{{ '/assets/audio-guides/' | relative_url }}audio/kreo_universal_plate_pourer.mp3" download>Download MP3<span class="sr-only"> audio guide for KREO Universal Plate Pourer</span></a>
   </p>
 </div>
 
@@ -629,7 +629,7 @@ Confirm the instrument model and software before selecting a protocol.
 
 <div class="warn-box" markdown="1">
 
-#### ⚠️ Critical warnings
+#### Critical warnings
 
 - <strong>NEVER let agar solidify inside the tubing or nozzle</strong>—flush with hot water immediately upon finishing.
 - <strong>DO NOT</strong> open the cabinet door during pouring or UV lamp operation, or load cracked/warped plates that can jam grippers.
@@ -647,8 +647,8 @@ Confirm the instrument model and software before selecting a protocol.
 - Record instrument use and issues in the lab log.
 - If you are unsure, stop and ask your TA or instructor before continuing.
 
-**Questions about an instrument?** Contact Dr. Carlos C. Goller: [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu), 919-513-3311.
+**Questions about an instrument?** Contact Dr. Carlos C. Goller: [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu), [919-513-3311](tel:+19195133311).
 
 ---
 
-*Return to [Hub Home](/cgs/)*
+*Return to [Hub Home]({{ '/' | relative_url }})*

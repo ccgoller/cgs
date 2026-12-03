@@ -1,96 +1,141 @@
 /* =====================================================================
-   Gordy–Goller Lab — Shared Design Tokens (NC State University Branding)
+   Gordy–Goller Lab — Unified Design Tokens (Audio Guides Aesthetic)
    Single source of truth for light & dark themes across all pages.
+   All text pairs meet WCAG 2.1 AA/AAA; UI control borders meet >=3:1.
    ===================================================================== */
 
 :root {
   /* Typography */
-  --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* NC State Brand Palette */
-  --brand-red:          #CC0000; /* Wolfpack Red */
-  --brand-red-bright:   #E03A3E;
-  --brand-red-dark:     #990000; /* Reynolds Red */
+  /* NC State Brand & Scientific Discipline Palette */
+  --brand-red:          #CC0000; /* Wolfpack Red (5.89:1 w/ white) */
+  --brand-red-mid:      #B30000; /* Hero mid-stop */
+  --brand-red-dark:     #990000; /* Reynolds Red (8.92:1 w/ white) */
+  --brand-red-bright:   #CC0000; /* Accessible light-mode accent */
   --brand-gold:         #FAC800; /* Hunt Yellow */
-  --brand-aqua:         #008473; /* Carmichael Aqua */
-  --brand-blue:         #427E93; /* Innovation Blue */
-  --brand-dark:         #111111;
-  --brand-black:        #111111;
-  --brand-mid:          #2b2b2b;
-  --brand-light:        #f4f4f4;
-  --brand-lighter:      #fafafa;
-  --white:              #ffffff;
+  --brand-aqua:         #006E60; /* Carmichael Aqua darkened for AA (6.1:1 on white) */
+  --brand-aqua-accent:  #008473; /* Decorative bar accent */
+  --brand-blue:         #2B5F75; /* Innovation Blue darkened for AA (6.9:1 on white) */
+  --brand-blue-accent:  #427E93; /* Decorative bar accent */
+  --brand-indigo:       #344581; /* Deep Indigo (9.0:1 on white) */
+  --brand-indigo-accent:#4156A1;
+  --brand-orange:       #A73A04; /* Deep Burnt Orange (6.4:1 on white) */
+  --brand-orange-accent:#D14905;
+  --brand-olive:        #566114; /* Deep Olive (6.6:1 on white) */
+  --brand-olive-accent: #6F7D1C;
 
-  /* Light Theme Surfaces & Text (WCAG AA/AAA Verified) */
-  --bg-page:            #ffffff;
-  --bg-sidebar:         #f5f4f2;
-  --surface-elevated:   #faf9f7;
-  --border-sidebar:     #dcd9d4;
-  --text:               #1a1a1a;
-  --text-main:          #1a1a1a;
-  --muted:              #555555;
-  --text-muted:         #555555;
+  --brand-dark:         #1B1B1B;
+  --brand-black:        #1B1B1B;
+  --brand-mid:          #2B2B2B;
+  --brand-light:        #F6F4F1;
+  --brand-lighter:      #FAF9F7;
+  --white:              #FFFFFF;
+
+  /* Light Theme Surfaces & Text (Audio Guides Warm Canvas + White Cards) */
+  --bg-page:            #F6F4F1; /* Warm lab canvas */
+  --bg-sidebar:         #FFFFFF;
+  --surface-card:       #FFFFFF;
+  --surface-elevated:   #FAF9F7;
+  --surface-tint:       #F1EFEC;
+  --border-sidebar:     #E3DFDA; /* Subtle structural divider */
+  --border-subtle:      #E3DFDA;
+  --border-control:     #737373; /* 4.74:1 on white — WCAG 1.4.11 PASS */
+  --text:               #1B1B1B;
+  --text-main:          #1B1B1B;
+  --muted:              #525252; /* 7.8:1 on white — WCAG AAA */
+  --text-muted:         #525252;
 
   /* Links & Interactive States */
   --site-title-red:     #CC0000;
-  --link-color:         #990000;
+  --link-color:         #990000; /* 8.92:1 on white — WCAG AAA */
   --link-hover:         #660000;
   --focus-ring:         #CC0000;
-  --focus-ring-soft:    rgba(204, 0, 0, 0.18);
+  --focus-ring-soft:    rgba(204, 0, 0, 0.22);
 
   /* Sidebar & Navigation */
-  --nav-link:           #1f2328;
-  --nav-link-hover-bg:  #f6d9da;
-  --nav-active-text:    #7a0000;
-  --nav-active-bg:      #fbe9ea;
-  --nav-current-indicator: #cc0000;
-  --nav-title:          #424a53;
+  --nav-link:           #1B1B1B;
+  --nav-link-hover-bg:  #F8E6E7;
+  --nav-active-text:    #7A0000;
+  --nav-active-bg:      #FBE9EA;
+  --nav-current-indicator: #CC0000;
+  --nav-title:          #4A4A4A;
+
+  /* Tinted Status Surfaces */
+  --tint-red-bg:        #FFF3F3;
+  --tint-red-border:    #E59999;
+  --tint-aqua-bg:       #EBF7F5;
+  --tint-aqua-border:   #9AD5CC;
+  --tint-blue-bg:       #EDF4F7;
+  --tint-blue-border:   #A8CAD8;
 
   /* Controls */
-  --toggle-bg:          #ffffff;
-  --toggle-border:      #c5ccd3;
-  --toggle-track:       #6b7280;
-  --toggle-thumb:       #ffffff;
+  --toggle-bg:          #FFFFFF;
+  --toggle-border:      #737373; /* WCAG 1.4.11 >= 3:1 */
+  --toggle-track:       #595959;
+  --toggle-thumb:       #FFFFFF;
 
-  /* Radii & Shadows */
-  --radius-sm:          6px;
-  --radius-md:          10px;
-  --radius-lg:          14px;
-  --shadow-sm:          0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md:          0 6px 20px rgba(0, 0, 0, 0.08);
+  /* Radii & Shadows (Audio Guides Geometry) */
+  --radius-sm:          8px;
+  --radius-md:          12px;
+  --radius-lg:          16px;
+  --radius-pill:        999px;
+  --shadow-sm:          0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(0, 0, 0, 0.04);
+  --shadow-md:          0 2px 4px rgba(0, 0, 0, 0.05), 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
 [data-theme="dark"] {
   --brand-red-bright:   #FF6B6F;
   --brand-red-dark:     #B30000;
-  --brand-black:        #f4f4f4;
-  --site-title-red:     #ff8f93;
-  --brand-light:        #1f1f22;
+  --brand-black:        #F4F4F4;
+  --site-title-red:     #FF8F93;
+  --brand-light:        #1C1C21;
   --brand-lighter:      #121214;
 
+  --brand-aqua:         #5EEAD4;
+  --brand-blue:         #7DD3FC;
+  --brand-indigo:       #A5B4FC;
+  --brand-orange:       #FDBA74;
+  --brand-olive:        #D9F99D;
+
   --bg-page:            #121214;
-  --bg-sidebar:         #18181b;
-  --surface-elevated:   #1e1e24;
+  --bg-sidebar:         #18181B;
+  --surface-card:       #1C1C21;
+  --surface-elevated:   #24242B;
+  --surface-tint:       #2C2C34;
   --border-sidebar:     #313138;
-  --text:               #f4f4f4;
-  --text-main:          #f4f4f4;
-  --muted:              #c8c8c8;
-  --text-muted:         #d1d5db;
+  --border-subtle:      #313138;
+  --border-control:     #8E8E9E; /* >= 5.2:1 on #1C1C21 */
+  --text:               #F4F4F4;
+  --text-main:          #F4F4F4;
+  --muted:              #C8C8C8;
+  --text-muted:         #D1D5DB;
 
-  --link-color:         #ff8f93;
-  --link-hover:         #ffc2c5;
-  --focus-ring:         #FF6B6F;
-  --focus-ring-soft:    rgba(255, 107, 111, 0.28);
+  --link-color:         #FF8F93;
+  --link-hover:         #FFC2C5;
+  --focus-ring:         #FF8F93;
+  --focus-ring-soft:    rgba(255, 143, 147, 0.3);
 
-  --nav-link:           #ffffff;
-  --nav-link-hover-bg:  #4a2226;
-  --nav-active-text:    #ffffff;
-  --nav-active-bg:      #5c2025;
-  --nav-current-indicator: #ff8f93;
-  --nav-title:          #f3f4f6;
+  --nav-link:           #F4F4F4;
+  --nav-link-hover-bg:  #3D1E22;
+  --nav-active-text:    #FFFFFF;
+  --nav-active-bg:      #5C2025;
+  --nav-current-indicator: #FF8F93;
+  --nav-title:          #E5E7EB;
 
-  --toggle-bg:          #222228;
-  --toggle-border:      #52525b;
+  --tint-red-bg:        #2C1518;
+  --tint-red-border:    #A83238;
+  --tint-aqua-bg:       #122B27;
+  --tint-aqua-border:   #2D7A6E;
+  --tint-blue-bg:       #162733;
+  --tint-blue-border:   #3B7692;
+
+  --toggle-bg:          #24242B;
+  --toggle-border:      #8E8E9E;
   --toggle-track:       #FF6B6F;
   --toggle-thumb:       #121214;
+
+  --shadow-sm:          0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.22);
+  --shadow-md:          0 4px 16px rgba(0, 0, 0, 0.38);
 }

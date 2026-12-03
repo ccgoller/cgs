@@ -4,7 +4,7 @@ title: Lab Maintenance
 nav_order: 8
 permalink: /maintenance
 ---
-# 🧹 Lab Maintenance
+# Lab Maintenance
 
 > Keeping a safe, functional lab requires consistent upkeep. The tasks below are divided by **who is responsible** and **how often they must be completed**. Instructors, TAs, and students share responsibility — confirm your assignment with your TA or instructor at the start of each week.
 
@@ -36,7 +36,7 @@ permalink: /maintenance
 7. Record the date and your initials in the **Eye Wash Station Log** (hanging near each eye wash station).
 8. Report any malfunction immediately to the lab safety officer — do **not** use a malfunctioning station.
 
-> ⚠️ **Do not skip this check.** A faulty eye wash station during a chemical splash is a serious safety risk.
+> **Important:** **Do not skip this check.** A faulty eye wash station during a chemical splash is a serious safety risk.
 
 ---
 
@@ -89,7 +89,7 @@ permalink: /maintenance
 6. Autoclave on the **gravity cycle: 121 °C, 15 psi, 30 min** (solid/dry waste) or **liquid cycle: 121 °C, 15 psi, 45 min** (liquid waste).
 7. Allow bags to cool; verify the autoclave indicator tape has changed color, then dispose per institutional waste guidelines.
 
-> ♻️ **Never place sharps (needles, broken glass) in standard autoclave bags.** Use the dedicated sharps container.
+> **Safety reminder:** **Never place sharps (needles, broken glass) in standard autoclave bags.** Use the dedicated sharps container.
 
 ---
 
@@ -119,4 +119,4 @@ permalink: /maintenance
 
 ---
 
-*Return to [Hub Home](/cgs/)*
+*Return to [Hub Home]({{ '/' | relative_url }})*

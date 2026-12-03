@@ -314,34 +314,40 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.95;
+      opacity: 0.98;
     }
     .gen-helix {
-      animation: heroHelixDrift 22s ease-in-out infinite alternate;
-      transform-origin: center;
+      animation: heroHelixDrift 9s ease-in-out infinite alternate;
+      will-change: transform;
     }
     .gen-plasmid-a {
-      animation: heroSpinSlow 68s linear infinite;
-      transform-box: fill-box;
-      transform-origin: center;
+      animation: heroSpinSlow 22s linear infinite;
+      transform-origin: 0 0;
+      will-change: transform;
     }
     .gen-plasmid-b {
-      animation: heroSpinReverse 84s linear infinite;
-      transform-box: fill-box;
-      transform-origin: center;
+      animation: heroSpinReverse 28s linear infinite;
+      transform-origin: 0 0;
+      will-change: transform;
     }
     .gen-float-a {
-      animation: heroFloatA 18s ease-in-out infinite alternate;
+      animation: heroFloatA 7.5s ease-in-out infinite alternate;
+      will-change: transform;
     }
     .gen-float-b {
-      animation: heroFloatB 24s ease-in-out infinite alternate;
+      animation: heroFloatB 9.5s ease-in-out infinite alternate;
+      will-change: transform;
     }
-    .hero.hero-motion-paused .hero-genetics * {
+    .hero.hero-motion-paused .gen-helix,
+    .hero.hero-motion-paused .gen-plasmid-a,
+    .hero.hero-motion-paused .gen-plasmid-b,
+    .hero.hero-motion-paused .gen-float-a,
+    .hero.hero-motion-paused .gen-float-b {
       animation-play-state: paused !important;
     }
     @keyframes heroHelixDrift {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(18px, -12px, 0); }
+      0% { transform: translate3d(-14px, 8px, 0); }
+      100% { transform: translate3d(24px, -12px, 0); }
     }
     @keyframes heroSpinSlow {
       from { transform: rotate(0deg); }
@@ -353,18 +359,18 @@
     }
     @keyframes heroFloatA {
       0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-12px, -16px, 0); }
+      100% { transform: translate3d(-18px, -22px, 0); }
     }
     @keyframes heroFloatB {
       0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(14px, 12px, 0); }
+      100% { transform: translate3d(20px, 16px, 0); }
     }
     .hero-in {
       position: relative;
       z-index: 1;
       max-width: 1120px;
       margin: 0 auto;
-      padding: clamp(2.75rem, 5vw, 4.25rem) 1.25rem clamp(3.25rem, 5.5vw, 4.25rem);
+      padding: clamp(2.5rem, 4.5vw, 3.85rem) 1.25rem clamp(1.5rem, 3vw, 2rem);
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
       gap: 2rem;
@@ -484,30 +490,32 @@
     }
     .hero-motion-bar {
       position: relative;
-      z-index: 1;
+      z-index: 5;
       max-width: 1120px;
-      margin: -1.75rem auto 0;
-      padding: 0 1.25rem 1rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 1.25rem;
       display: flex;
       justify-content: flex-end;
     }
     .hero-motion-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      min-height: 36px;
-      padding: 0.3rem 0.85rem;
+      gap: 0.45rem;
+      min-height: 38px;
+      padding: 0.35rem 0.95rem;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      background: rgba(17, 17, 22, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(17, 17, 22, 0.78);
       color: #FFFFFF;
       font: inherit;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
+    .hero-motion-btn svg { width: 14px; height: 14px; }
     .hero-motion-btn:hover {
-      background: rgba(17, 17, 22, 0.92);
+      background: rgba(17, 17, 22, 0.96);
       border-color: #ffffff;
     }
 
@@ -968,7 +976,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
+      *, *::before, *::after { transition: none !important; }
+      .hero:not(.hero-motion-force-play) .hero-genetics * { animation-play-state: paused !important; }
     }
   </style>
   {% include reading_focus.html %}
@@ -1079,23 +1088,27 @@
         </g>
 
         <!-- Circular bacterial plasmid 1 (top-right) -->
-        <g class="gen-plasmid-a" transform="translate(1240 120)">
-          <circle cx="0" cy="0" r="108" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.6" stroke-dasharray="10 8" />
-          <circle cx="0" cy="0" r="88" stroke="#FF6B6F" stroke-opacity="0.22" stroke-width="2" />
-          <path d="M 0 -88 A 88 88 0 0 1 82 -32" stroke="#FF8F93" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
-          <path d="M 35 80 A 88 88 0 0 1 -74 48" stroke="#5EEAD4" stroke-opacity="0.30" stroke-width="3.5" stroke-linecap="round" />
-          <line x1="0" y1="-96" x2="0" y2="-80" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
-          <line x1="96" y1="0" x2="80" y2="0" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
-          <line x1="-96" y1="0" x2="-80" y2="0" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+        <g transform="translate(1240 120)">
+          <g class="gen-plasmid-a">
+            <circle cx="0" cy="0" r="108" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.6" stroke-dasharray="10 8" />
+            <circle cx="0" cy="0" r="88" stroke="#FF8F93" stroke-opacity="0.28" stroke-width="2" />
+            <path d="M 0 -88 A 88 88 0 0 1 82 -32" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="4" stroke-linecap="round" />
+            <path d="M 35 80 A 88 88 0 0 1 -74 48" stroke="#5EEAD4" stroke-opacity="0.38" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="0" y1="-96" x2="0" y2="-80" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5" />
+            <line x1="96" y1="0" x2="80" y2="0" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5" />
+            <line x1="-96" y1="0" x2="-80" y2="0" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5" />
+          </g>
         </g>
 
         <!-- Circular plasmid 2 (top-left subtle) -->
-        <g class="gen-plasmid-b" transform="translate(150 96)">
-          <circle cx="0" cy="0" r="64" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5" />
-          <path d="M -52 -36 A 64 64 0 0 1 44 -46" stroke="#FF6B6F" stroke-opacity="0.26" stroke-width="3" stroke-linecap="round" />
-          <path d="M 54 34 A 64 64 0 0 1 -18 61" stroke="#7DD3FC" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round" />
-          <circle cx="0" cy="-64" r="3.5" fill="#FF8F93" fill-opacity="0.45" />
-          <circle cx="64" cy="0" r="3" fill="#FFFFFF" fill-opacity="0.25" />
+        <g transform="translate(130 98)">
+          <g class="gen-plasmid-b">
+            <circle cx="0" cy="0" r="64" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" />
+            <path d="M -52 -36 A 64 64 0 0 1 44 -46" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round" />
+            <path d="M 54 34 A 64 64 0 0 1 -18 61" stroke="#7DD3FC" stroke-opacity="0.30" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="0" cy="-64" r="3.5" fill="#FFFFFF" fill-opacity="0.52" />
+            <circle cx="64" cy="0" r="3" fill="#FF8F93" fill-opacity="0.45" />
+          </g>
         </g>
 
         <!-- Floating microbial cells & nucleotide nodes -->
@@ -1436,23 +1449,33 @@
       // Hero background animation pause/play (WCAG 2.2.2)
       if (heroSection && motionToggle) {
         const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const animatedNodes = Array.from(heroSection.querySelectorAll(".gen-helix, .gen-plasmid-a, .gen-plasmid-b, .gen-float-a, .gen-float-b"));
+        const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+        const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
         let savedPaused = null;
         try { savedPaused = localStorage.getItem(MOTION_KEY); } catch (e) {}
-        function setMotionPaused(paused) {
+        function setMotionPaused(paused, userAction) {
           heroSection.classList.toggle("hero-motion-paused", paused);
-          motionToggle.setAttribute("aria-pressed", String(paused));
-          motionToggle.textContent = paused ? "Play animation" : "Pause animation";
-          try { localStorage.setItem(MOTION_KEY, String(paused)); } catch (e) {}
-        }
-        if (prefersReduced) {
-          setMotionPaused(true);
-          motionToggle.hidden = true;
-        } else {
-          setMotionPaused(savedPaused === "true");
-          motionToggle.addEventListener("click", function () {
-            setMotionPaused(!heroSection.classList.contains("hero-motion-paused"));
+          heroSection.classList.toggle("hero-motion-force-play", !paused);
+          animatedNodes.forEach(function (node) {
+            node.style.animationPlayState = paused ? "paused" : "running";
+            if (typeof node.getAnimations === "function") {
+              node.getAnimations().forEach(function (anim) {
+                if (paused) anim.pause(); else anim.play();
+              });
+            }
           });
+          motionToggle.setAttribute("aria-pressed", String(paused));
+          motionToggle.innerHTML = (paused ? ICON_PLAY : ICON_PAUSE) + "<span>" + (paused ? "Play animation" : "Pause animation") + "</span>";
+          if (userAction) {
+            try { localStorage.setItem(MOTION_KEY, String(paused)); } catch (e) {}
+          }
         }
+        const initialPaused = savedPaused === "true" || (savedPaused === null && prefersReduced);
+        setMotionPaused(initialPaused, false);
+        motionToggle.addEventListener("click", function () {
+          setMotionPaused(!heroSection.classList.contains("hero-motion-paused"), true);
+        });
       }
 
       // Theme toggle (role="switch" with fixed accessible name)

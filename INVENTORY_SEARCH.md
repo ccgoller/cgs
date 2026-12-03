@@ -4,9 +4,9 @@ title: Inventory Search
 nav_order: 7
 permalink: /inventory
 ---
-# 🔎 Inventory Search
+# Inventory Search
 
-Search the live inventory spreadsheet and filter items by any text value. Click any row to inspect all recorded fields, or click a column header to sort.
+Search the live inventory spreadsheet and filter items by any text value. Select any item name in the table to inspect all recorded fields, or select a column header to sort.
 
 > Source sheet: [Inventory spreadsheet](https://docs.google.com/spreadsheets/d/18TwnlgLCAB2be3Lkxc88MYYK7kQ2talrEXlg7IwrvVI/edit?usp=drivesdk)
 
@@ -17,7 +17,7 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
     aria-label="Add Reagent Request (opens in a new tab)"
     target="_blank"
     rel="noopener"
-  >➕ Add Reagent Request</a>
+  >+ Add Reagent Request</a>
   <button id="inventoryRefreshButton" class="inventory-button secondary" type="button">Refresh sheet</button>
   <button id="inventoryExportFilteredButton" class="inventory-button secondary" type="button" disabled>Export filtered CSV</button>
 </div>
@@ -39,22 +39,24 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
   <div id="inventoryLocationPills" class="inv-pills" role="group" aria-label="Quick filter by storage location"></div>
 </section>
 
-<div class="inv-stats" aria-live="polite">
+<div class="inv-stats">
   <div class="inv-stat"><div class="inv-stat-label">Matching Items</div><div id="statShown" class="inv-stat-val">—</div></div>
   <div class="inv-stat"><div class="inv-stat-label">Total Inventory</div><div id="statTotal" class="inv-stat-val">—</div></div>
   <div class="inv-stat"><div class="inv-stat-label">Storage Locations</div><div id="statLocations" class="inv-stat-val">—</div></div>
 </div>
 
-<section id="inventoryDetailPanel" class="inv-details-panel" hidden aria-live="polite" aria-label="Selected inventory item details">
+## Inventory Results
+
+<section id="inventoryDetailPanel" class="inv-details-panel" hidden aria-labelledby="inventoryDetailTitle">
   <div class="inv-details-head">
-    <h3 id="inventoryDetailTitle">Item details</h3>
+    <h3 id="inventoryDetailTitle" tabindex="-1">Item details</h3>
     <button id="inventoryDetailClose" class="inventory-button secondary" type="button">Close</button>
   </div>
   <dl id="inventoryDetailGrid" class="inv-details-grid"></dl>
 </section>
 
 <div class="inv-toolbar">
-  <p id="inventoryMeta" class="inventory-meta" aria-live="polite">Loading inventory…</p>
+  <p id="inventoryMeta" class="inventory-meta" role="status" aria-live="polite">Loading inventory…</p>
   <div class="inv-toolbar-btns">
     <button id="inventoryColumnsToggle" class="inventory-button secondary" type="button" aria-pressed="false" disabled>Show all populated columns</button>
   </div>
@@ -70,7 +72,7 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
 </div>
 
 <details class="inventory-chart-details">
-  <summary>📊 Inventory Totals Chart (click any bar to filter the table)</summary>
+  <summary>Inventory Totals Chart (select any bar to filter the table)</summary>
   <div class="inventory-controls inventory-chart-controls" role="group" aria-label="Inventory chart controls">
     <div class="inventory-control">
       <label class="inventory-label" for="inventoryChartGroupSelect">Group totals by</label>
@@ -85,14 +87,14 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
       </select>
     </div>
   </div>
-  <p id="inventoryChartSummary" class="inventory-chart-summary" aria-live="polite">Loading chart…</p>
+  <p id="inventoryChartSummary" class="inventory-chart-summary" role="status">Loading chart…</p>
   <div class="inventory-chart-export" role="group" aria-label="Inventory chart export options">
     <button id="inventoryChartExportImageButton" class="inventory-button secondary" type="button" disabled>Export chart PNG</button>
     <button id="inventoryChartExportCsvButton" class="inventory-button secondary" type="button" disabled>Export chart CSV</button>
   </div>
-  <div id="inventoryChartList" class="inventory-chart-list" role="list" aria-live="polite">
-    <div class="inventory-empty" role="listitem">Loading chart…</div>
-  </div>
+  <ul id="inventoryChartList" class="inventory-chart-list">
+    <li class="inventory-empty">Loading chart…</li>
+  </ul>
 </details>
 
 <script>
@@ -144,6 +146,7 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
     let activeLocation = "__all__";
     let locationHeader = "";
     let sortState = { key: "", dir: "asc" };
+    let lastDetailTrigger = null;
 
     const parseCsv = (text) => {
       const rows = [];
@@ -189,12 +192,21 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
       URL.revokeObjectURL(url);
     };
 
-    const appendHighlighted = (el, text, tokens) => {
+    const getRecordName = (record) => {
+      const nameKey = findHeader(/^chemical name$/i) || findHeader(/item|reagent/i) || populatedHeaders[0];
+      return (nameKey && record[nameKey]) ? record[nameKey] : "inventory item";
+    };
+
+    const appendHighlighted = (el, text, tokens, contextName, colName) => {
       const str = String(text ?? "");
       if (/^https?:\/\/\S+$/i.test(str.trim())) {
         const a = document.createElement("a");
         a.href = str.trim(); a.target = "_blank"; a.rel = "noopener";
-        a.textContent = "Open link";
+        a.textContent = colName ? `Open ${colName}` : "Open link";
+        const sr = document.createElement("span");
+        sr.className = "sr-only";
+        sr.textContent = ` for ${contextName || "item"} (opens in a new tab)`;
+        a.appendChild(sr);
         a.addEventListener("click", (e) => e.stopPropagation());
         el.appendChild(a);
         return;
@@ -214,9 +226,10 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
       });
     };
 
-    const showDetails = (record) => {
-      const nameKey = findHeader(/^chemical name$/i) || findHeader(/item|reagent/i) || populatedHeaders[0];
-      detailTitle.textContent = record[nameKey] || "Inventory item details";
+    const showDetails = (record, triggerEl) => {
+      lastDetailTrigger = triggerEl || document.activeElement;
+      const itemName = getRecordName(record);
+      detailTitle.textContent = itemName || "Inventory item details";
       detailGrid.replaceChildren();
       populatedHeaders.forEach((h) => {
         const v = record[h];
@@ -224,11 +237,19 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
         const dt = document.createElement("dt");
         dt.textContent = h;
         const dd = document.createElement("dd");
-        appendHighlighted(dd, v, []);
+        appendHighlighted(dd, v, [], itemName, h);
         detailGrid.append(dt, dd);
       });
       detailPanel.hidden = false;
       detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      detailTitle.focus();
+    };
+
+    const closeDetails = (restoreFocus) => {
+      detailPanel.hidden = true;
+      if (restoreFocus && lastDetailTrigger && typeof lastDetailTrigger.focus === "function") {
+        lastDetailTrigger.focus();
+      }
     };
 
     const sortItems = (items) => {
@@ -264,8 +285,12 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "inv-sort-btn";
-        const arrow = isSorted ? (sortState.dir === "asc" ? " ▲" : " ▼") : " ↕";
-        btn.textContent = col + arrow;
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = col;
+        const arrowSpan = document.createElement("span");
+        arrowSpan.setAttribute("aria-hidden", "true");
+        arrowSpan.textContent = isSorted ? (sortState.dir === "asc" ? "▲" : "▼") : "↕";
+        btn.append(labelSpan, arrowSpan);
         btn.addEventListener("click", () => {
           if (sortState.key === col) {
             sortState.dir = sortState.dir === "asc" ? "desc" : "asc";
@@ -291,16 +316,24 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
         const sorted = sortItems(items);
         const frag = document.createDocumentFragment();
         sorted.forEach((record) => {
+          const itemName = getRecordName(record);
           const tr = document.createElement("tr");
-          tr.tabIndex = 0;
-          tr.title = "Click to view all fields for this item";
-          tr.addEventListener("click", () => showDetails(record));
-          tr.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showDetails(record); }
-          });
-          cols.forEach((col) => {
+          cols.forEach((col, colIdx) => {
             const td = document.createElement("td");
-            appendHighlighted(td, record[col] ?? "", tokens);
+            if (colIdx === 0) {
+              const trigger = document.createElement("button");
+              trigger.type = "button";
+              trigger.className = "inv-row-trigger";
+              appendHighlighted(trigger, record[col] || "(Unnamed item)", tokens, itemName, col);
+              const srHint = document.createElement("span");
+              srHint.className = "sr-only";
+              srHint.textContent = " — inspect all recorded fields";
+              trigger.appendChild(srHint);
+              trigger.addEventListener("click", () => showDetails(record, trigger));
+              td.appendChild(trigger);
+            } else {
+              appendHighlighted(td, record[col] ?? "", tokens, itemName, col);
+            }
             tr.appendChild(td);
           });
           frag.appendChild(tr);
@@ -447,20 +480,20 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
       chartExportCsvButton.disabled = !has;
       if (!gKey || !has) {
         chartSummary.textContent = "No grouped totals available for the current view.";
-        chartList.innerHTML = '<div class="inventory-empty" role="listitem">No grouped totals available.</div>';
+        chartList.innerHTML = '<li class="inventory-empty">No grouped totals available.</li>';
         return;
       }
 
       const maxVal = Math.max(...currentChartSeries.map((x) => x.total), 1);
       const valLabel = vKey === "__rows__" ? "row count" : vKey;
-      chartSummary.textContent = `${currentChartSeries.length} groups by ${gKey} using ${valLabel} (click any bar to filter).`;
+      chartSummary.textContent = `${currentChartSeries.length} groups by ${gKey} using ${valLabel} (select any bar to filter).`;
 
       const frag = document.createDocumentFragment();
       currentChartSeries.slice(0, 25).forEach((item) => {
+        const li = document.createElement("li");
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "inventory-chart-row";
-        btn.setAttribute("role", "listitem");
         btn.title = `Filter inventory by ${gKey}: ${item.name}`;
         btn.innerHTML = `<span class="inventory-chart-name"></span><span class="inventory-chart-track" aria-hidden="true"><span class="inventory-chart-fill" style="width:${(item.total / maxVal) * 100}%"></span></span><span class="inventory-chart-total">${formatTotal(item.total)}</span>`;
         btn.querySelector(".inventory-chart-name").textContent = item.name;
@@ -469,8 +502,10 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
           searchInput.value = item.name === "(Blank)" ? "" : item.name;
           applyFilter();
           searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          searchInput.focus();
         });
-        frag.appendChild(btn);
+        li.appendChild(btn);
+        frag.appendChild(li);
       });
       chartList.appendChild(frag);
     };
@@ -503,18 +538,18 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
       const ctx = canvas.getContext("2d");
       ctx.scale(2, 2);
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#1a1a1a"; ctx.font = "700 20px Roboto, sans-serif";
+      ctx.fillStyle = "#1b1b1b"; ctx.font = "700 20px Roboto, sans-serif";
       ctx.fillText("Inventory Totals Chart", pad, pad + 18);
-      ctx.fillStyle = "#555555"; ctx.font = "400 13px Roboto, sans-serif";
+      ctx.fillStyle = "#525252"; ctx.font = "400 13px Roboto, sans-serif";
       ctx.fillText(chartSummary.textContent.slice(0, 110), pad, pad + 40);
       const max = Math.max(...rows.map((r) => r.total), 1);
       rows.forEach((item, i) => {
         const y = pad + 62 + i * rowH;
-        ctx.fillStyle = "#1a1a1a"; ctx.font = "600 13px Roboto, sans-serif"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#1b1b1b"; ctx.font = "600 13px Roboto, sans-serif"; ctx.textBaseline = "middle";
         ctx.fillText(item.name.slice(0, 34), pad, y + 8);
-        ctx.fillStyle = "#e5e5e5"; ctx.fillRect(pad + lw + 10, y + 1, bw, 14);
+        ctx.fillStyle = "#e3dfda"; ctx.fillRect(pad + lw + 10, y + 1, bw, 14);
         ctx.fillStyle = "#cc0000"; ctx.fillRect(pad + lw + 10, y + 1, (item.total / max) * bw, 14);
-        ctx.fillStyle = "#1a1a1a"; ctx.textAlign = "right";
+        ctx.fillStyle = "#1b1b1b"; ctx.textAlign = "right";
         ctx.fillText(formatTotal(item.total), w - pad, y + 8);
         ctx.textAlign = "left";
       });
@@ -537,7 +572,6 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
           return obj;
         }).filter((r) => Object.values(r).some((v) => v !== ""));
 
-        // Keep only named columns that have at least one non-empty value
         populatedHeaders = rawHeaders.filter((h, idx) =>
           h && rawHeaders.indexOf(h) === idx && rawRecords.some((r) => r[h])
         );
@@ -571,7 +605,10 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
     chartExportCsvButton.addEventListener("click", exportChartCsv);
     chartExportImageButton.addEventListener("click", exportChartPng);
     refreshButton.addEventListener("click", loadSheet);
-    detailClose.addEventListener("click", () => { detailPanel.hidden = true; });
+    detailClose.addEventListener("click", () => closeDetails(true));
+    detailPanel.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDetails(true);
+    });
     columnsToggle.addEventListener("click", () => {
       showAllColumns = !showAllColumns;
       columnsToggle.setAttribute("aria-pressed", String(showAllColumns));
@@ -585,7 +622,7 @@ Search the live inventory spreadsheet and filter items by any text value. Click 
       columnSelect.value = "__all__";
       activeLocation = "__all__";
       sortState = { key: "", dir: "asc" };
-      detailPanel.hidden = true;
+      closeDetails(false);
       locationPills.querySelectorAll(".inv-pill").forEach((b, i) => b.setAttribute("aria-pressed", String(i === 0)));
       applyFilter();
       searchInput.focus();

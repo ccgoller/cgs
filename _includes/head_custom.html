@@ -1,7 +1,7 @@
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="{{ '/assets/css/theme-tokens.css' | relative_url }}" />
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
 
@@ -10,13 +10,14 @@
     const THEME_KEY = "cgs-theme";
     const root = document.documentElement;
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const saved = localStorage.getItem(THEME_KEY);
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
     const initial = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
     root.setAttribute("data-theme", initial);
 
     function applyTheme(theme, button) {
       root.setAttribute("data-theme", theme);
-      localStorage.setItem(THEME_KEY, theme);
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
       if (!button) return;
       const isDark = theme === "dark";
       button.setAttribute("role", "switch");
@@ -27,7 +28,8 @@
 
     document.addEventListener("DOMContentLoaded", function () {
       const body = document.body;
-      if (body && !document.querySelector(".skip-link-global")) {
+      // Avoid duplicate skip links when Just the Docs already provides .skip-to-main
+      if (body && !document.querySelector(".skip-to-main, .skip-link-global, .skip-link")) {
         const skipLink = document.createElement("a");
         skipLink.className = "skip-link-global";
         skipLink.href = "#main-content";
@@ -46,13 +48,19 @@
       const siteTitle = document.querySelector(".site-title");
       const titleParts = siteTitle && siteTitle.textContent.trim().match(/^(Gordy[–-]Goller)(\s+)(Lab)$/);
       if (siteTitle && titleParts) {
+        const badge = document.createElement("span");
+        badge.className = "site-title-badge";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = "CGs";
+        const textWrap = document.createElement("span");
         const brandName = document.createElement("span");
         brandName.className = "site-title-brand";
         brandName.textContent = titleParts[1];
         const labName = document.createElement("span");
         labName.className = "site-title-lab";
         labName.textContent = titleParts[3];
-        siteTitle.replaceChildren(brandName, document.createTextNode(titleParts[2]), labName);
+        textWrap.append(brandName, document.createTextNode(titleParts[2]), labName);
+        siteTitle.replaceChildren(badge, textWrap);
       }
 
       const siteBaseUrl = "{{ site.baseurl | default: '' }}";
@@ -97,6 +105,7 @@
 
           const protocolSections = headings.map(function (heading) {
             const category = heading.getAttribute("data-category") || "General";
+            const titleText = heading.textContent.trim();
             const card = document.createElement("section");
             card.className = "protocol-card";
             card.setAttribute("aria-labelledby", heading.id);
@@ -122,7 +131,7 @@
               if ((cur.tagName === "H2" || cur.tagName === "H3") && cur.id && protocolHeadingPattern.test(cur.textContent)) {
                 break;
               }
-              if (cur.tagName === "P" && cur.querySelector('a[href="/cgs/"]')) {
+              if (cur.tagName === "P" && cur.querySelector('a[href$="/cgs/"], a[href="/"]')) {
                 break;
               }
               siblings.push(cur);
@@ -145,6 +154,7 @@
             toggleBtn.className = "protocol-toggle-btn";
             toggleBtn.setAttribute("aria-expanded", "true");
             toggleBtn.setAttribute("aria-controls", body.id);
+            toggleBtn.setAttribute("aria-label", "Collapse " + titleText);
             toggleBtn.textContent = "Collapse";
             meta.appendChild(toggleBtn);
             head.appendChild(meta);
@@ -154,13 +164,14 @@
 
             const foot = document.createElement("div");
             foot.className = "protocol-card-foot";
-            foot.innerHTML = '<a href="#protocol-navigator">&uarr; Back to protocol list</a><a href="https://github.com/ccgoller/cgs/edit/main/COMMON_PROTOCOLS.md" target="_blank" rel="noopener">Suggest an update on GitHub</a>';
+            foot.innerHTML = '<a href="#protocol-navigator">&uarr; Back to protocol list</a><a href="https://github.com/ccgoller/cgs/edit/main/COMMON_PROTOCOLS.md" target="_blank" rel="noopener">Suggest an update on GitHub<span class="sr-only"> for ' + titleText.replace(/</g, "&lt;") + ' (opens in a new tab)</span></a>';
             body.appendChild(foot);
             card.appendChild(body);
 
             const setOpen = function (open) {
               body.hidden = !open;
               toggleBtn.setAttribute("aria-expanded", String(open));
+              toggleBtn.setAttribute("aria-label", (open ? "Collapse " : "Expand ") + titleText);
               toggleBtn.textContent = open ? "Collapse" : "Expand";
             };
             toggleBtn.addEventListener("click", function () {
@@ -168,12 +179,12 @@
             });
 
             return {
-              title: heading.textContent.trim(),
+              title: titleText,
               id: heading.id,
               category: category,
               card: card,
               setOpen: setOpen,
-              searchableText: (heading.textContent + " " + category + " " + body.textContent).toLowerCase()
+              searchableText: (titleText + " " + category + " " + body.textContent).toLowerCase()
             };
           });
 
@@ -321,12 +332,10 @@
             box.id = "safety-check-" + idx;
             box.checked = Boolean(savedState[key]);
 
-            const label = document.createElement("label");
-            label.className = "cgs-check-item" + (box.checked ? " is-checked" : "");
-            label.setAttribute("for", box.id);
-
+            const hasLinks = li.querySelector("a") !== null;
             const textSpan = document.createElement("span");
             textSpan.className = "cgs-check-text";
+            textSpan.id = "safety-check-text-" + idx;
             while (li.firstChild) {
               if (li.firstChild === box) {
                 li.removeChild(box);
@@ -334,10 +343,30 @@
                 textSpan.appendChild(li.firstChild);
               }
             }
-            label.appendChild(box);
-            label.appendChild(textSpan);
-            li.appendChild(label);
-            checkboxes.push({ key: key, box: box, label: label });
+
+            // Avoid nesting interactive <a> links inside <label> (WCAG 4.1.2)
+            let container;
+            if (hasLinks) {
+              container = document.createElement("div");
+              container.className = "cgs-check-item" + (box.checked ? " is-checked" : "");
+              box.setAttribute("aria-labelledby", textSpan.id);
+              container.appendChild(box);
+              container.appendChild(textSpan);
+              container.addEventListener("click", function (event) {
+                if (event.target === box || event.target.closest("a")) return;
+                box.checked = !box.checked;
+                box.dispatchEvent(new Event("change", { bubbles: true }));
+              });
+            } else {
+              container = document.createElement("label");
+              container.className = "cgs-check-item" + (box.checked ? " is-checked" : "");
+              container.setAttribute("for", box.id);
+              container.appendChild(box);
+              container.appendChild(textSpan);
+            }
+
+            li.appendChild(container);
+            checkboxes.push({ key: key, box: box, container: container });
           });
         });
 
@@ -347,6 +376,8 @@
 
           const countEl = document.createElement("div");
           countEl.className = "checklist-count";
+          countEl.setAttribute("role", "status");
+          countEl.setAttribute("aria-live", "polite");
           top.appendChild(countEl);
 
           const actions = document.createElement("div");
@@ -379,7 +410,7 @@
           const doneNote = document.createElement("div");
           doneNote.className = "checklist-complete-note";
           doneNote.hidden = true;
-          doneNote.innerHTML = 'All checklist items completed! Proceed to <a href="#-sign-off">Sign-Off</a> to submit your Lab Safety Sign-off form.';
+          doneNote.innerHTML = 'All checklist items completed! Proceed to <a href="#sign-off">Sign-Off</a> to submit your Lab Safety Sign-off form.';
 
           checklistProgress.replaceChildren(top, track, doneNote);
 
@@ -393,7 +424,7 @@
             doneNote.hidden = checkedCount < total;
             const nextState = {};
             checkboxes.forEach(function (c) {
-              c.label.classList.toggle("is-checked", c.box.checked);
+              c.container.classList.toggle("is-checked", c.box.checked);
               if (c.box.checked) nextState[c.key] = true;
             });
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch (e) {}

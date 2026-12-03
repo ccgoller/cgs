@@ -1,40 +1,63 @@
 <style>
-  .reading-focus-toggle {
-    position: fixed;
-    z-index: 10000;
-    bottom: 0.75rem;
-    right: 0.75rem;
-    padding: 0.55rem 0.9rem;
-    min-height: 2.75rem;
-    border: 2px solid var(--brand-red, #CC0000);
+  .reading-focus-inline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.35rem 0.9rem;
     border-radius: 999px;
-    background: var(--bg-page, #ffffff);
-    color: var(--text-main, var(--text, #1a1a1a));
+    border: 1.5px solid var(--border-control, #737373);
+    background: var(--surface-card, #ffffff);
+    color: var(--text-main, var(--text, #1b1b1b));
     font: inherit;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-  .reading-focus-toggle:hover,
-  .reading-focus-toggle[aria-pressed="true"] {
+  .reading-focus-inline-btn:hover,
+  .reading-focus-inline-btn[aria-pressed="true"] {
     background: var(--brand-red, #CC0000);
     border-color: var(--brand-red, #CC0000);
     color: #ffffff;
   }
-  [data-theme="dark"] .reading-focus-toggle {
-    background: #1f1f24;
-    border-color: #ff6b6f;
-    color: #f4f4f4;
-  }
-  [data-theme="dark"] .reading-focus-toggle:hover,
-  [data-theme="dark"] .reading-focus-toggle[aria-pressed="true"] {
-    background: #CC0000;
-    border-color: #ff6b6f;
+
+  .rf-exit-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    padding: 0.65rem 1.25rem;
+    background: var(--brand-dark, #1b1b1b);
     color: #ffffff;
+    border-bottom: 3px solid var(--brand-red, #CC0000);
+    font-size: 0.9rem;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .rf-exit-bar button {
+    min-height: 40px;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid #ffffff;
+    background: var(--brand-red, #CC0000);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rf-exit-bar button:hover {
+    background: #990000;
   }
 
+  html[data-reading-focus="true"] .rf-exit-bar {
+    display: flex;
+  }
   html[data-reading-focus="true"] .side-bar,
   html[data-reading-focus="true"] .main-header,
   html[data-reading-focus="true"] .site-footer,
@@ -51,9 +74,9 @@
     margin-left: 0 !important;
   }
   html[data-reading-focus="true"] .main-content {
-    max-width: 72ch !important;
-    margin: 0 auto !important;
-    padding: 2.25rem 1.5rem 4.5rem !important;
+    max-width: 74ch !important;
+    margin: 1.5rem auto 3rem !important;
+    padding: 2rem 1.75rem !important;
     font-size: 1.06rem;
     line-height: 1.75;
   }
@@ -62,16 +85,9 @@
     margin: 0 auto;
   }
 
-  @media (max-width: 600px) {
-    .reading-focus-toggle {
-      bottom: 0.5rem;
-      right: 0.5rem;
-      padding: 0.45rem 0.7rem;
-      font-size: 0.8rem;
-    }
-  }
   @media print {
-    .reading-focus-toggle {
+    .reading-focus-inline-btn,
+    .rf-exit-bar {
       display: none !important;
     }
   }
@@ -86,42 +102,83 @@
     };
 
     document.addEventListener("DOMContentLoaded", function () {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "reading-focus-toggle";
-      button.setAttribute("aria-pressed", "false");
-      document.body.appendChild(button);
+      // Create sticky top exit bar so Reading Focus never traps keyboard/SR users
+      let exitBar = document.querySelector(".rf-exit-bar");
+      if (!exitBar) {
+        exitBar = document.createElement("div");
+        exitBar.className = "rf-exit-bar";
+        exitBar.setAttribute("role", "region");
+        exitBar.setAttribute("aria-label", "Reading focus mode controls");
+        exitBar.innerHTML = '<span>Reading focus is on — site navigation is temporarily hidden.</span><button type="button" class="rf-exit-btn">Exit reading focus (Esc)</button>';
+        document.body.insertBefore(exitBar, document.body.firstChild);
+      }
+      const exitBtn = exitBar.querySelector(".rf-exit-btn");
 
-      const updateButton = function () {
+      // Bind to an existing button (e.g. home header) or inject cleanly into Just the Docs top bar
+      let button = document.getElementById("reading-focus-btn");
+      if (!button) {
+        button = document.createElement("button");
+        button.type = "button";
+        button.id = "reading-focus-btn";
+        button.className = "reading-focus-inline-btn";
+        button.setAttribute("aria-pressed", "false");
+
+        const auxList = document.querySelector(".aux-nav-list");
+        const mainHeader = document.querySelector(".main-header");
+        if (auxList) {
+          const li = document.createElement("li");
+          li.className = "aux-nav-list-item";
+          li.appendChild(button);
+          auxList.appendChild(li);
+        } else if (mainHeader) {
+          mainHeader.appendChild(button);
+        }
+      }
+
+      const updateUI = function () {
         const enabled = isEnabled();
-        button.setAttribute("aria-pressed", String(enabled));
-        button.textContent = "Reading focus: " + (enabled ? "on" : "off");
-        button.title = enabled ? "Turn reading focus off (Esc)" : "Turn reading focus on";
+        if (button) {
+          button.setAttribute("aria-pressed", String(enabled));
+          button.textContent = "Reading focus: " + (enabled ? "on" : "off");
+          button.title = enabled ? "Turn reading focus off (Esc)" : "Hide navigation for distraction-free reading";
+        }
       };
 
-      const setEnabled = function (enabled) {
+      const setEnabled = function (enabled, restoreFocus) {
         if (enabled) {
           root.setAttribute("data-reading-focus", "true");
-          localStorage.setItem(STORAGE_KEY, "true");
+          try { localStorage.setItem(STORAGE_KEY, "true"); } catch (e) {}
         } else {
           root.removeAttribute("data-reading-focus");
-          localStorage.removeItem(STORAGE_KEY);
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         }
-        updateButton();
+        updateUI();
+        if (restoreFocus && button) {
+          button.focus();
+        }
       };
 
-      if (localStorage.getItem(STORAGE_KEY) === "true") {
-        root.setAttribute("data-reading-focus", "true");
-      }
-      updateButton();
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === "true") {
+          root.setAttribute("data-reading-focus", "true");
+        }
+      } catch (e) {}
+      updateUI();
 
-      button.addEventListener("click", function () {
-        setEnabled(!isEnabled());
-      });
+      if (button) {
+        button.addEventListener("click", function () {
+          setEnabled(!isEnabled(), false);
+        });
+      }
+      if (exitBtn) {
+        exitBtn.addEventListener("click", function () {
+          setEnabled(false, true);
+        });
+      }
 
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && isEnabled()) {
-          setEnabled(false);
+          setEnabled(false, true);
         }
       });
     });

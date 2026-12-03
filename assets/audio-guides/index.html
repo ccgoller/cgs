@@ -12,52 +12,60 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
   <style>
 :root{
-  --red:#CC0000;--red-dk:#990000;--ink:#1B1B1B;--muted:#555;--line:#E3DFDA;
+  --red:#CC0000;--red-dk:#990000;--ink:#1B1B1B;--muted:#525252;--line:#E3DFDA;--border-ctrl:#737373;
   --canvas:#F6F4F1;--card:#FFF;--aqua:#008473;--blue:#427E93;--indigo:#4156A1;
+  --focus:#CC0000;--focus-soft:rgba(204,0,0,.22);
   --radius:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:'Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--canvas);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--red-dk)}
 svg{width:18px;height:18px;flex:none}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--red-dk);padding:8px 12px;border-radius:8px;z-index:99}
-.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--red);color:#fff;font-weight:700;padding:12px 20px;border-radius:0 0 10px 10px;text-decoration:none;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 6px var(--focus-soft)}
+:focus:not(:focus-visible){outline:none;box-shadow:none}
+
+/* READING FOCUS TOP EXIT BAR */
+.rf-exit-bar{display:none;position:sticky;top:0;z-index:900;padding:10px 20px;background:#1B1B1B;color:#fff;border-bottom:3px solid var(--red);font-size:14px;font-weight:600;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rf-exit-bar button{min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid #fff;background:var(--red);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.rf-exit-bar button:hover{background:var(--red-dk)}
+html[data-reading-focus="true"] .rf-exit-bar{display:flex}
 
 /* HERO */
 .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#CC0000 0%,#B30000 55%,#990000 100%)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(110deg,transparent 35%,#000 100%);-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 100%)}
 .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.06)}
-.hero-in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:34px 20px 38px}
-.back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:500;text-decoration:none;opacity:.92;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(0,0,0,.14)}
-.back+.back{margin-left:6px;padding-left:12px}
-.back:hover{background:rgba(0,0,0,.25)}
-.eyebrow{margin-top:22px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero-in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:28px 20px 36px}
+.hero :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px rgba(0,0,0,.4)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.35)}
+.back:hover{background:rgba(0,0,0,.32)}
+.eyebrow{margin-top:20px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .hero h1{margin-top:8px;font-size:clamp(28px,4.6vw,44px);font-weight:900;line-height:1.08;letter-spacing:-.01em;max-width:760px}
 .hero p.lead{margin-top:12px;font-size:clamp(15px,1.8vw,17.5px);max-width:640px;color:#fff}
 .hero-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
-.hbtn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.hbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .hbtn.solid{background:#fff;color:var(--red-dk);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.hbtn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.hbtn.ghost{color:#fff;background:rgba(0,0,0,.16);border:1.5px solid rgba(255,255,255,.85)}
 .hbtn:hover{transform:translateY(-1px)}
-.stats{margin-top:26px;display:flex;flex-wrap:wrap;gap:22px;font-size:13.5px}
+.stats{margin-top:24px;display:flex;flex-wrap:wrap;gap:22px;font-size:13.5px}
 .stats div{display:flex;flex-direction:column}
 .stats b{font-size:22px;font-weight:900;line-height:1.1}
 
 /* NAV */
-.jump{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.6) blur(10px);-webkit-backdrop-filter:saturate(1.6) blur(10px);border-bottom:1px solid var(--line)}
-.jump-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center}
-.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;transition:all .15s}
+.jump{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.6) blur(10px);-webkit-backdrop-filter:saturate(1.6) blur(10px);border-bottom:1px solid var(--line)}
+.jump-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pills{display:flex;gap:8px;overflow-x:auto;flex:1 1 360px;min-width:0;padding:4px 2px}
+.pill{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--border-ctrl);background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:all .15s}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .pill:hover{border-color:var(--c)}
-.pill.on{background:var(--red);border-color:var(--red);color:#fff}
-.pill.on i{background:#fff}
-.search{flex:none;width:200px;position:relative}
-.search input{width:100%;padding:9px 12px 9px 34px;border-radius:999px;border:1.5px solid var(--line);font:inherit;font-size:14px;background:#fff}
-.search input:focus{outline:none;border-color:var(--red)}
-.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#777;width:16px;height:16px}
+.pill.on,.pill[aria-current="location"]{background:var(--red);border-color:var(--red);color:#fff}
+.pill.on i,.pill[aria-current="location"] i{background:#fff}
+.search{flex:0 1 220px;min-width:175px;position:relative}
+.search input{width:100%;min-height:42px;padding:9px 12px 9px 36px;border-radius:999px;border:1.5px solid var(--border-ctrl);font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#525252;width:16px;height:16px;pointer-events:none}
 
 /* CARDS */
 main{max-width:1080px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:22px}
@@ -71,7 +79,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-dir
 .card-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;padding:24px 26px 22px 30px}
 .thumb{position:relative;display:block;align-self:start;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fafafa;box-shadow:0 4px 14px rgba(0,0,0,.08);transition:transform .2s}
 .thumb img{display:block;width:100%;height:auto}
-.thumb-cta{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:center;align-items:center;gap:6px;padding:7px;border-radius:8px;background:rgba(27,27,27,.86);color:#fff;font-size:13px;font-weight:700}
+.thumb-cta{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:center;align-items:center;gap:6px;padding:7px;border-radius:8px;background:rgba(27,27,27,.88);color:#fff;font-size:13px;font-weight:700}
 .thumb:hover{transform:translateY(-2px) rotate(-.4deg)}
 .card-body{min-width:0}
 .card-head{display:flex;gap:14px;align-items:flex-start}
@@ -79,39 +87,44 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-dir
 .icon svg{width:28px;height:28px}
 .chips-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cat{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);filter:brightness(.8)}
-.time{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#444;background:#F1EFEC;padding:2px 9px 2px 7px;border-radius:999px}
+.time{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#333;background:#F1EFEC;padding:2px 9px 2px 7px;border-radius:999px}
 .time svg{width:13px;height:13px}
 .card h2{margin-top:3px;font-size:clamp(19px,2.3vw,23px);font-weight:900;line-height:1.2;letter-spacing:-.005em}
 .subtitle{margin-top:3px;color:var(--muted);font-size:14.5px}
 .specs{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 .spec{background:#FAF9F7;border:1px solid #EEEAE5;border-radius:10px;padding:8px 11px}
-.spec dt{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6A6A6A}
+.spec dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#525252}
 .spec dd{font-size:13.5px;font-weight:500;line-height:1.35;margin-top:1px}
 
-.player{margin-top:16px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#1F1F1F;color:#fff}
+.player{margin-top:16px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#1F1F1F;color:#fff}
+.player :focus-visible{outline-color:#fff;box-shadow:0 0 0 5px rgba(255,143,147,.4)}
 .play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
 .play:hover{background:#E00000;transform:scale(1.05)}
 .play svg{width:22px;height:22px}
 .track{flex:1;min-width:0}
 .track-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
 .track-label{font-weight:500;color:#E6E6E6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clock{font-variant-numeric:tabular-nums;color:#CFCFCF;white-space:nowrap}
-.seek{width:100%;margin-top:6px;-webkit-appearance:none;appearance:none;height:5px;border-radius:999px;background:linear-gradient(90deg,#fff var(--p,0%),#555 var(--p,0%));cursor:pointer}
-.seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:0}
-.seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:0}
-.speed{flex:none;min-width:52px;padding:7px 10px;border-radius:999px;border:1.5px solid #666;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.speed:hover{border-color:#fff}
+.clock{font-variant-numeric:tabular-nums;color:#DADADA;white-space:nowrap}
+.seek{width:100%;margin-top:4px;-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer}
+.seek::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#fff var(--p,0%),#666 var(--p,0%))}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:2px solid #1F1F1F;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.seek::-moz-range-track{height:6px;border-radius:999px;background:#666}
+.seek::-moz-range-progress{height:6px;border-radius:999px;background:#fff}
+.seek::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #1F1F1F}
+.speed{flex:none;min-width:56px;min-height:40px;padding:7px 11px;border-radius:999px;border:1.5px solid #9CA3AF;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.speed:hover{border-color:#fff;background:rgba(255,255,255,.12)}
 
 .actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:10px;border:1.5px solid #D9D4CE;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;transition:all .15s}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 15px;border-radius:10px;border:1.5px solid var(--border-ctrl);background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;transition:all .15s}
 .btn svg{width:17px;height:17px}
 .btn:hover{border-color:var(--red);color:var(--red-dk)}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 .btn.primary:hover{background:var(--red-dk);border-color:var(--red-dk);color:#fff}
 
 .steps{margin-top:16px;border-top:1px solid #EEE9E3;padding-top:4px}
-.steps summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 2px;font-weight:700;font-size:15px;color:var(--red-dk)}
+.steps summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:10px 2px;font-weight:700;font-size:15px;color:var(--red-dk)}
 .steps summary::-webkit-details-marker{display:none}
+.steps-note{font-size:13px;color:var(--muted);margin:0 0 10px}
 .chev{width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-right:6px}
 .steps[open] .chev{transform:rotate(-135deg)}
 .steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 6px}
@@ -124,51 +137,52 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-dir
 .blk.ops ol li::marker{font-weight:900;color:var(--red)}
 .blk.clean h3{color:#00695C}
 .blk.maint h3{color:#2F5F70}
-.blk.warn{grid-column:1/-1;background:#FFF3F3;border:1.5px solid #F2B8B8}
+.blk.warn{grid-column:1/-1;background:#FFF3F3;border:1.5px solid #E59999}
 .blk.warn h3{color:var(--red-dk)}
 .blk.warn svg{width:16px;height:16px}
-.ref{font-size:12.5px;color:#666;margin:6px 0 4px}
+.ref{font-size:12.5px;color:#525252;margin:6px 0 4px}
 
-.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px;font-weight:600}
 
 /* FOOTER */
 footer{background:#1B1B1B;color:#E8E8E8;font-size:14px;border-top:5px solid var(--red)}
 .foot-in{max-width:1080px;margin:0 auto;padding:30px 20px 34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
 footer strong{color:#fff}
 footer a{color:#fff;font-weight:700}
-.foot-in .muted{color:#BDBDBD;font-size:13px;margin-top:4px}
+.foot-in .muted{color:#C4C4C4;font-size:13px;margin-top:4px}
 
 @media (max-width:820px){
   .card-grid{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 18px 16px 22px}
   .thumb{display:none}
   .steps-grid{grid-template-columns:1fr}
   .blk.ops{grid-row:auto}
-  .search{display:none}
+  .search{flex:1 1 100%;width:100%}
   .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .track-label{display:none}
   .track-top{justify-content:flex-end}
   .card-head .icon{width:44px;height:44px}
-  .jump-in{padding:10px 14px}
+  .jump-in{padding:10px 14px;gap:8px}
   main{padding:20px 14px 44px;gap:18px}
   .hero-in{padding:22px 18px 28px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* DARK MODE & READING FOCUS (synced with main site via cgs-theme / cgs-reading-focus) */
-[data-theme="dark"]{--ink:#F4F4F4;--muted:#C8C8C8;--line:#313138;--canvas:#121214;--card:#1C1C21}
+[data-theme="dark"]{--ink:#F4F4F4;--muted:#C8C8C8;--line:#313138;--border-ctrl:#9CA3AF;--canvas:#121214;--card:#1C1C21;--focus:#FF8F93;--focus-soft:rgba(255,143,147,.3)}
 [data-theme="dark"] a{color:#FF8F93}
 [data-theme="dark"] .hbtn.solid{background:#FFFFFF;color:#990000}
 [data-theme="dark"] .hbtn.ghost{color:#FFFFFF;border-color:rgba(255,255,255,.85)}
 [data-theme="dark"] .jump{background:rgba(24,24,27,.95);border-bottom-color:#313138}
-[data-theme="dark"] .pill{background:#222228;color:#F4F4F4;border-color:#3A3A44}
-[data-theme="dark"] .pill.on{background:var(--red);border-color:var(--red);color:#FFFFFF}
-[data-theme="dark"] .search input{background:#222228;color:#F4F4F4;border-color:#3A3A44}
+[data-theme="dark"] .pill{background:#222228;color:#F4F4F4;border-color:var(--border-ctrl)}
+[data-theme="dark"] .pill.on,[data-theme="dark"] .pill[aria-current="location"]{background:var(--red);border-color:var(--red);color:#FFFFFF}
+[data-theme="dark"] .search input{background:#222228;color:#F4F4F4;border-color:var(--border-ctrl)}
+[data-theme="dark"] .search svg{color:#C8C8C8}
 [data-theme="dark"] .spec,[data-theme="dark"] .blk{background:#24242B;border-color:#353540;color:#F4F4F4}
 [data-theme="dark"] .spec dt,[data-theme="dark"] .ref{color:#C8C8C8}
 [data-theme="dark"] .time{background:#2C2C34;color:#F0F0F0}
 [data-theme="dark"] .cat{color:#FF8F93;filter:none}
 [data-theme="dark"] .icon{background:#2A2A32;color:#FF8F93}
-[data-theme="dark"] .btn{background:#24242B;border-color:#444452;color:#F4F4F4}
+[data-theme="dark"] .btn{background:#24242B;border-color:var(--border-ctrl);color:#F4F4F4}
 [data-theme="dark"] .btn.primary{background:var(--red);border-color:var(--red);color:#FFFFFF}
 [data-theme="dark"] .steps{border-top-color:#313138}
 [data-theme="dark"] .steps summary{color:#FF8F93}
@@ -181,30 +195,42 @@ footer a{color:#fff;font-weight:700}
 [data-theme="dark"] .player{background:#0E0E10;border:1px solid #313138}
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .hero-nav-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.theme-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.18);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.theme-btn:hover{background:rgba(0,0,0,.32)}
-.rf-btn{position:fixed;z-index:99;bottom:12px;right:12px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--red);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.rf-btn[aria-pressed="true"],.rf-btn:hover{background:var(--red);color:#fff}
-[data-theme="dark"] .rf-btn{background:#1F1F24;border-color:#FF6B6F;color:#F4F4F4}
-[data-theme="dark"] .rf-btn[aria-pressed="true"],[data-theme="dark"] .rf-btn:hover{background:#CC0000;border-color:#FF6B6F;color:#fff}
+.hero-utils{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.theme-btn,.rf-hero-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.theme-btn:hover,.rf-hero-btn:hover,.theme-btn[aria-checked="true"],.rf-hero-btn[aria-pressed="true"]{background:rgba(0,0,0,.42)}
 html[data-reading-focus="true"] .hero,html[data-reading-focus="true"] .jump,html[data-reading-focus="true"] footer{display:none!important}
 html[data-reading-focus="true"] main{max-width:780px;padding-top:28px;padding-bottom:72px}
 html[data-reading-focus="true"] .card-grid{grid-template-columns:minmax(0,1fr)}
 html[data-reading-focus="true"] .thumb{display:none}
 
-@media print{.jump,.player,.actions,.hero-actions{display:none}.steps-grid{display:grid}}
+@media print{.jump,.player,.actions,.hero-actions,.rf-exit-bar,.hero-utils{display:none}.steps-grid{display:grid}}
 </style>
 </head>
 <body>
+  <div id="rf-exit-bar" class="rf-exit-bar" role="region" aria-label="Reading focus mode controls">
+    <span>Reading focus is on — navigation is temporarily hidden.</span>
+    <button id="rf-exit-btn" type="button">Exit reading focus (Esc)</button>
+  </div>
   <a class="skip" href="#guides">Skip to instrument guides</a>
   <header class="hero">
     <div class="hero-in">
-      <div class="hero-top"><div class="hero-nav-links"><a class="back" href="/cgs/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Gordy&ndash;Goller Lab Hub</a><a class="back" href="/cgs/equipment-tutorials">Equipment Tutorials</a></div><button id="theme-btn" class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">Dark mode</button></div>
+      <div class="hero-top">
+        <nav class="hero-nav-links" aria-label="Site navigation">
+          <a class="back" href="/cgs/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Gordy&ndash;Goller Lab Hub</a>
+          <a class="back" href="/cgs/protocols">Protocols</a>
+          <a class="back" href="/cgs/equipment-tutorials">Equipment Tutorials</a>
+          <a class="back" href="/cgs/safety">Safety</a>
+        </nav>
+        <div class="hero-utils">
+          <button id="rf-btn" class="rf-hero-btn" type="button" aria-pressed="false">Reading focus: off</button>
+          <button id="theme-btn" class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Dark mode">Dark mode</button>
+        </div>
+      </div>
       <div class="eyebrow">Thomas Hall 1512 / 1503 &bull; NC State University</div>
       <h1>Lab Instrument Audio Guides</h1>
-      <p class="lead">Scan, listen, and go. Manufacturer-verified 3-minute walkthroughs for power-on, operation, cleaning, and routine maintenance, with the printable benchtop placard for each instrument.</p>
+      <p class="lead">Scan, listen, and go. Manufacturer-verified 3-minute walkthroughs for power-on, operation, cleaning, and routine maintenance, with the printable benchtop placard and written step-by-step guide for each instrument.</p>
       <div class="hero-actions">
-        <a class="hbtn solid" href="placards/ThomasHall_Lab_Instrument_Placards_All.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View all 9 placards (PDF)</a>
+        <a class="hbtn solid" href="placards/ThomasHall_Lab_Instrument_Placards_All.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View all 9 placards (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
         <a class="hbtn ghost" href="placards/ThomasHall_Lab_Instrument_Placards_All.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download placard pack</a>
       </div>
       <div class="stats" aria-label="Collection summary">
@@ -218,15 +244,20 @@ html[data-reading-focus="true"] .thumb{display:none}
   <nav class="jump" aria-label="Jump to instrument">
     <div class="jump-in">
       <div class="pills"><a class="pill" href="#qubit4" style="--c:#4156A1"><i></i>Qubit 4</a><a class="pill" href="#logphase600" style="--c:#6F7D1C"><i></i>LogPhase 600</a><a class="pill" href="#quantabio-q" style="--c:#D14905"><i></i>Quantabio Q</a><a class="pill" href="#implen-np80" style="--c:#427E93"><i></i>Implen NP80</a><a class="pill" href="#spinpro-6r" style="--c:#008473"><i></i>SpinPro 6 R</a><a class="pill" href="#synergy-ht" style="--c:#990000"><i></i>Synergy HT</a><a class="pill" href="#cerillo-rayo" style="--c:#4156A1"><i></i>Cerillo Rayo</a><a class="pill" href="#disruptor-genie" style="--c:#D14905"><i></i>Disruptor Genie</a><a class="pill" href="#kreo-pourer" style="--c:#008473"><i></i>KREO Pourer</a></div>
-      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Filter instruments" aria-label="Filter instruments" /></label>
+      <div class="search">
+        <label class="sr-only" for="q">Filter instruments by name, assay, or category</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Filter instruments" autocomplete="off" />
+      </div>
+      <p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
     </div>
   </nav>
 
-  <main id="guides">
+  <main id="guides" tabindex="-1">
     <article class="card" id="qubit4" style="--accent:#4156A1" data-search="invitrogen qubit 4 fluorometer 1x dsdna high sensitivity (hs) assay — dna quantification dna quant">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/Qubit4_1X_dsDNA_HS_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Invitrogen Qubit 4 Fluorometer (PDF)">
+        <a class="thumb" href="placards/Qubit4_1X_dsDNA_HS_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Invitrogen Qubit 4 Fluorometer (PDF) (opens in a new tab)">
           <img src="placards/thumbs/qubit4.png" alt="Preview of the Invitrogen Qubit 4 Fluorometer benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -253,14 +284,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/Qubit4_1X_dsDNA_HS_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/Qubit4_1X_dsDNA_HS_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/qubit4_1x_dsdna_hs.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#invitrogen-fluorometer-qubit-40"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/Qubit4_1X_dsDNA_HS_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for Invitrogen™ Qubit™ 4 Fluorometer (opens in a new tab)</span></a>
+            <a class="btn" href="placards/Qubit4_1X_dsDNA_HS_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for Invitrogen™ Qubit™ 4 Fluorometer</span></a>
+            <a class="btn" href="audio/qubit4_1x_dsdna_hs.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for Invitrogen™ Qubit™ 4 Fluorometer</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#invitrogen-fluorometer-qubit-40"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for Invitrogen™ Qubit™ 4 Fluorometer</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for Invitrogen™ Qubit™ 4 Fluorometer</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>No Power Switch:</strong> Plug in the supplied power adapter—boots automatically in <35 s. Tap screen to wake from 10-min sleep mode.</li><li><strong>Room-Temp Equilibration:</strong> Store 1X dsDNA HS kit at 2–8 °C (dark), but equilibrate the pre-mixed 1X Working Solution & Standards #1/#2 to <strong>room temperature</strong> before use.</li><li><strong>Label Lids Only:</strong> Use thin-wall clear 0.5 mL Qubit tubes (2 standards + samples). Label <strong>lids only</strong>—never the sides.</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Prepare Standards (200 µL):</strong> Add <strong>190 µL</strong> 1X Working Solution + <strong>10 µL</strong> Standard #1 (0 ng/µL) or Standard #2 (10 ng/µL).</li><li><strong>Prepare Samples (200 µL):</strong> Add <strong>180–199 µL</strong> 1X Working Solution + <strong>1–20 µL</strong> DNA (e.g., 198 µL + 2 µL sample).</li><li><strong>Mix & Incubate:</strong> Vortex <strong>2–3 sec</strong> without bubbles; incubate <strong>2 min at room temperature</strong> out of direct sunlight.</li><li><strong>Calibrate:</strong> On screen tap <em>dsDNA → 1X dsDNA High Sensitivity → Read standards</em>. Insert Std #1, close lid, read (~3 s), remove immediately; repeat for Std #2.</li><li><strong>Measure Samples:</strong> Tap <em>Run samples</em>, set exact sample volume (e.g., 2 µL) and units (ng/µL). Insert tube, close lid, tap <em>Read tube</em> (≤5 s), remove immediately.</li><li><strong>Export Data:</strong> Save CSV or PDF to a USB flash drive or via USB cable.</li></ol></section>
@@ -276,7 +307,7 @@ html[data-reading-focus="true"] .thumb{display:none}
     <article class="card" id="logphase600" style="--accent:#6F7D1C" data-search="agilent biotek logphase 600 microbiology reader — automated kinetic od₆₀₀ growth curves growth curves">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/LogPhase600_GrowthCurves_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Agilent BioTek LogPhase 600 (PDF)">
+        <a class="thumb" href="placards/LogPhase600_GrowthCurves_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Agilent BioTek LogPhase 600 (PDF) (opens in a new tab)">
           <img src="placards/thumbs/logphase600.png" alt="Preview of the Agilent BioTek LogPhase 600 benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -303,14 +334,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/LogPhase600_GrowthCurves_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/LogPhase600_GrowthCurves_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/logphase_600_growth_curves.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#logphase-600-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/LogPhase600_GrowthCurves_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for Agilent BioTek LogPhase 600 (opens in a new tab)</span></a>
+            <a class="btn" href="placards/LogPhase600_GrowthCurves_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for Agilent BioTek LogPhase 600</span></a>
+            <a class="btn" href="audio/logphase_600_growth_curves.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for Agilent BioTek LogPhase 600</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#logphase-600-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for Agilent BioTek LogPhase 600</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for Agilent BioTek LogPhase 600</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Power On & Connect:</strong> Flip the instrument power switch ON, confirm the USB cable connects to the host PC, and launch the <strong>LogPhase 600 App</strong>.</li><li><strong>Plate Selection:</strong> Use standard, clear, flat-bottom 96-well microplates and include <strong>media-only blank wells</strong> on every plate.</li><li><strong>Sealing Membranes:</strong> Apply an optically clear <strong>gas-permeable seal</strong> for aerobic/long-term runs, or optically clear impermeable seal for short/anaerobic runs.</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Dispense ≤150 µL/Well:</strong> Never exceed 150 µL per well—orbital shaking swirls liquid upward as microbial growth lowers surface tension.</li><li><strong>Load Plates (1–4):</strong> Open the top access lid, seat up to four plates firmly into carrier positions 1–4 with <strong>well A1 aligned</strong> as marked, and close lid.</li><li><strong>Set Temperature:</strong> In the LogPhase 600 App, select active plate slots and set temperature between <strong>30–45 °C</strong> (e.g., 37 °C bacteria, 30 °C yeast).</li><li><strong>Enable Condensation Control:</strong> Turn ON Condensation Control to apply a slight top-to-bottom thermal gradient that prevents lid/seal fogging.</li><li><strong>Set Shaking & Timing:</strong> Configure orbital shaking (typically <strong>500–800 rpm</strong>), read interval (e.g., every 10–20 min), and duration (e.g., 16–48 h).</li><li><strong>Run & Export:</strong> Click <em>Start</em> to track all 4 plates live; export growth curves, lag times, and max growth rates when done.</li></ol></section>
@@ -326,7 +357,7 @@ html[data-reading-focus="true"] .thumb{display:none}
     <article class="card" id="quantabio-q" style="--accent:#D14905" data-search="quantabio q qpcr instrument magnetic induction cycler — genomic dna detection qpcr">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/Quantabio_Q_qPCR_gDNA_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Quantabio Q qPCR Instrument (PDF)">
+        <a class="thumb" href="placards/Quantabio_Q_qPCR_gDNA_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Quantabio Q qPCR Instrument (PDF) (opens in a new tab)">
           <img src="placards/thumbs/quantabio-q.png" alt="Preview of the Quantabio Q qPCR Instrument benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -353,14 +384,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/Quantabio_Q_qPCR_gDNA_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/Quantabio_Q_qPCR_gDNA_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/quantabio_q_qpcr_gdna.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#quantabio-q-qpcr-instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/Quantabio_Q_qPCR_gDNA_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for Quantabio Q qPCR Instrument (opens in a new tab)</span></a>
+            <a class="btn" href="placards/Quantabio_Q_qPCR_gDNA_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for Quantabio Q qPCR Instrument</span></a>
+            <a class="btn" href="audio/quantabio_q_qpcr_gdna.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for Quantabio Q qPCR Instrument</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#quantabio-q-qpcr-instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for Quantabio Q qPCR Instrument</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for Quantabio Q qPCR Instrument</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Stable Power & Link:</strong> Plug power brick into a stable wall outlet (or pure sine-wave UPS), power ON, connect via <strong>USB or Bluetooth</strong>, and confirm online in Q software.</li><li><strong>Verify Empty Rotor:</strong> Lift the magnetic lid and confirm <strong>no leftover tubes</strong> remain—old fluorescent tubes skew automatic signal gain scaling.</li><li><strong>No ROX / No Heated Lid:</strong> Tubes come pre-loaded with silicone oil (no evaporation), and rotary optics read every tube at one fixed position (no ROX needed).</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Prep Reactions (5–30 µL):</strong> Pipette master mix, primers, probe/SYBR dye, and gDNA cleanly to the bottom of Quantabio Q <strong>0.1 mL 4-tube strips</strong> (include + control & NTC).</li><li><strong>Cap Flush:</strong> Press matching cap strips completely flush using the <strong>dedicated capping tool</strong> so caps cannot catch while spinning.</li><li><strong>Fill All 48 Positions:</strong> Load strips into the aluminum rotor (align Tube #1 tab). Place <strong>water-filled balance tubes</strong> (same volume) in all unused slots for uniform thermal mass.</li><li><strong>Close Magnetic Lid:</strong> Replace the magnetic lid securely. No external mini-centrifuge is needed—the Q spins samples down automatically at run start.</li><li><strong>Configure & Start:</strong> Select fluorescence channels, set gDNA thermal profile (add melt curve if using SYBR Green), map samples, and click <em>Start</em>.</li><li><strong>Prompt Unload:</strong> Remove all sample and balance strips immediately when the run ends.</li></ol></section>
@@ -376,7 +407,7 @@ html[data-reading-focus="true"] .thumb{display:none}
     <article class="card" id="implen-np80" style="--accent:#427E93" data-search="implen nanophotometer np80 microvolume uv-vis spectrophotometer — dna quantification dna quant">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/Implen_NP80_DNA_Quant_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Implen NanoPhotometer NP80 (PDF)">
+        <a class="thumb" href="placards/Implen_NP80_DNA_Quant_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Implen NanoPhotometer NP80 (PDF) (opens in a new tab)">
           <img src="placards/thumbs/implen-np80.png" alt="Preview of the Implen NanoPhotometer NP80 benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -403,14 +434,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/Implen_NP80_DNA_Quant_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/Implen_NP80_DNA_Quant_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/implen_np80_dna_quant.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#implen-np80-nano-spectrophotometer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/Implen_NP80_DNA_Quant_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for Implen NanoPhotometer® NP80 (opens in a new tab)</span></a>
+            <a class="btn" href="placards/Implen_NP80_DNA_Quant_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for Implen NanoPhotometer® NP80</span></a>
+            <a class="btn" href="audio/implen_np80_dna_quant.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for Implen NanoPhotometer® NP80</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#implen-np80-nano-spectrophotometer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for Implen NanoPhotometer® NP80</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for Implen NanoPhotometer® NP80</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Power On & Boot:</strong> Run on AC power or internal rechargeable battery. Press power button and wait <strong>30–45 s</strong> for self-test (gentle mechanical sounds are normal; zero lamp warm-up).</li><li><strong>Select dsDNA Mode:</strong> On touchscreen (or connected PC/tablet), tap <strong>Nucleic Acids</strong> and confirm <strong>dsDNA</strong> is selected.</li><li><strong>Pre-Clean Optics:</strong> Lift the sample arm and wipe both the illuminated <strong>sample window</strong> and the <strong>lid mirror</strong> with a dry, lint-free lab wipe (Kimwipe®).</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Load Blank (1–2 µL):</strong> Pipette 1–2 µL of the <strong>exact elution buffer</strong> your DNA is dissolved in (e.g., TE or nuclease-free water) onto the center of the sample window without touching glass.</li><li><strong>Compress & Blank:</strong> Smoothly lower the arm—Implen's <strong>Sample Compression Technology™</strong> flattens the drop to a fixed, evaporation-free pathlength. Tap <em>Blank</em>.</li><li><strong>Wipe Both Surfaces:</strong> Lift arm and wipe both the sample window and lid mirror cleanly with a fresh lint-free wipe.</li><li><strong>Measure DNA (1–2 µL):</strong> Pipette 1–2 µL of gently mixed DNA sample (no bubbles), lower the arm, and tap <em>Sample</em>.</li><li><strong>Evaluate Quality:</strong> Check <strong>ng/µL</strong>, <strong>A260/A280</strong> (~1.8 pure dsDNA; <1.8 protein/phenol; >2.0 RNA), <strong>A260/A230</strong> (2.0–2.2; lower = salts/organics), and <em>Sample Control</em> alerts.</li><li><strong>Clean & Export:</strong> Wipe both window and mirror between every sample; export data via USB or Wi-Fi.</li></ol></section>
@@ -426,7 +457,7 @@ html[data-reading-focus="true"] .thumb{display:none}
     <article class="card" id="spinpro-6r" style="--accent:#008473" data-search="eppendorf spinpro 6 r refrigerated multipurpose centrifuge — spinning 15–30 ml cultures centrifuge">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Eppendorf SpinPro 6 R (PDF)">
+        <a class="thumb" href="placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Eppendorf SpinPro 6 R (PDF) (opens in a new tab)">
           <img src="placards/thumbs/spinpro-6r.png" alt="Preview of the Eppendorf SpinPro 6 R benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -453,14 +484,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/eppendorf_spinpro_6r_cultures.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#eppendorf-spinpro-6-r-centrifuge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for Eppendorf SpinPro® 6 R (opens in a new tab)</span></a>
+            <a class="btn" href="placards/Eppendorf_SpinPro6R_Cultures_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for Eppendorf SpinPro® 6 R</span></a>
+            <a class="btn" href="audio/eppendorf_spinpro_6r_cultures.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for Eppendorf SpinPro® 6 R</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#eppendorf-spinpro-6-r-centrifuge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for Eppendorf SpinPro® 6 R</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for Eppendorf SpinPro® 6 R</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Power On & Login:</strong> Flip main power switch to boot the 7-inch VisioNize® touchscreen (tap RFID badge if enabled). Use the <strong>electric lid drive</strong> button—never force the lid manually.</li><li><strong>RFID Rotor Check:</strong> Verify automatic RFID rotor recognition on screen (e.g., <em>S-2xUniversal ID</em> or <em>FA-10x50 ID</em>) and inspect rotor, buckets, and tubes for damage.</li><li><strong>Pre-Cool (FastTemp):</strong> Close lid, set <strong>4 °C</strong>, and tap <strong>FastTemp</strong> to pre-cool the chamber before loading cultures.</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Use 50 mL Conicals:</strong> Transfer 15–30 mL cultures into 50 mL conical tubes rated for your target RCF (safe headspace prevents leaks). Tighten caps securely.</li><li><strong>Balance by Weight:</strong> Weigh opposing tubes on a <strong>scale</strong>—never by eye. Load symmetrically opposite each other (install all buckets with matching adapters on swing rotors).</li><li><strong>Seal Aerosol-Tight:</strong> Lock on the ergonomic one-hand quarter-turn <strong>Eppendorf QuickLock® Pro lid</strong> for live biological cultures.</li><li><strong>Program in RCF (× g):</strong> Close electric lid. Set <strong>RCF</strong> (not RPM)—typically <strong>3,200–4,000 × g, 5–10 min, 4 °C</strong> for bacteria/yeast—and choose a gentle brake for fragile pellets.</li><li><strong>Start & Monitor:</strong> Press <em>Start</em> and remain until full speed is reached. <strong>Stop immediately</strong> if you hear unusual noises.</li><li><strong>Safe Unload:</strong> Open electric lid, remove tubes (open QuickLock Pro lids in a biosafety cabinet if BSL-2), and check buckets for drips.</li></ol></section>
@@ -476,7 +507,7 @@ html[data-reading-focus="true"] .thumb{display:none}
     <article class="card" id="synergy-ht" style="--accent:#990000" data-search="biotek synergy ht plate reader multi-mode microplate reader — biolog assay at a590 plate reader">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for BioTek Synergy HT Plate Reader (PDF)">
+        <a class="thumb" href="placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for BioTek Synergy HT Plate Reader (PDF) (opens in a new tab)">
           <img src="placards/thumbs/synergy-ht.png" alt="Preview of the BioTek Synergy HT Plate Reader benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -503,14 +534,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/biotek_synergy_ht_biolog_a590.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#biotek-synergy-ht-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for BioTek Synergy™ HT Plate Reader (opens in a new tab)</span></a>
+            <a class="btn" href="placards/BioTek_SynergyHT_Biolog_A590_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for BioTek Synergy™ HT Plate Reader</span></a>
+            <a class="btn" href="audio/biotek_synergy_ht_biolog_a590.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for BioTek Synergy™ HT Plate Reader</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#biotek-synergy-ht-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for BioTek Synergy™ HT Plate Reader</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for BioTek Synergy™ HT Plate Reader</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Power On & Self-Test:</strong> Flip the <strong>front-panel power switch</strong> ON (below Carrier Eject). Wait for the automatic <strong>System Test</strong>—it auto-calibrates stored absorbance wavelengths and ejects the carrier.</li><li><strong>Launch Gen5™:</strong> Open <strong>Gen5</strong> software on the host PC and confirm reader communication.</li><li><strong>Prep Biolog Plate:</strong> Gently <strong>remove the plastic plate lid</strong> (condensation/scratches scatter light) and wipe the plate underside dry with a lint-free wipe.</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Load Plate (Align A1):</strong> Seat the 96-well Biolog plate (e.g., EcoPlate or GEN III) firmly on the extended carrier with <strong>well A1 aligned</strong> to the marked corner.</li><li><strong>Configure Absorbance:</strong> In Gen5, open your Biolog protocol (or <em>Procedure → Read → Absorbance → Endpoint</em>). No filter swap needed—Synergy HT uses its xenon monochromator automatically.</li><li><strong>Set 590 nm (+ Ref):</strong> Enter <strong>590 nm</strong> to quantify purple tetrazolium dye reduction. For turbid samples (e.g., soil EcoPlates), add a <strong>750 nm</strong> reference (740 nm for GEN III).</li><li><strong>Optional Gentle Shake:</strong> Add a brief 5-sec gentle shake before reading if cells settled (keep gentle on unlidded plates to prevent splashes).</li><li><strong>Read & Correct:</strong> Click <em>Read</em> (~15–20 s scan). Calculate <strong>A590 − A750</strong> (if dual-wavelength) and subtract your A1 water blank well; export to Excel/CSV.</li><li><strong>Unload & Retract:</strong> Press front <em>Carrier Eject</em> button, remove plate, and retract empty carrier before powering off.</li></ol></section>
@@ -526,7 +557,7 @@ html[data-reading-focus="true"] .thumb{display:none}
     <article class="card" id="cerillo-rayo" style="--accent:#4156A1" data-search="cerillo rayo (alto) plate reader miniaturized microplate reader (formerly alto) — endpoint & kinetic od600 plate reader">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Cerillo Rayo (Alto) Plate Reader (PDF)">
+        <a class="thumb" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for Cerillo Rayo (Alto) Plate Reader (PDF) (opens in a new tab)">
           <img src="placards/thumbs/cerillo-rayo.png" alt="Preview of the Cerillo Rayo (Alto) Plate Reader benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -553,14 +584,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/cerillo_rayo_plate_reader.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#cerillo-bio-rayo-formerly-alto-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for Cerillo™ Rayo (Alto) Plate Reader (opens in a new tab)</span></a>
+            <a class="btn" href="placards/Cerillo_Rayo_Alto_PlateReader_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for Cerillo™ Rayo (Alto) Plate Reader</span></a>
+            <a class="btn" href="audio/cerillo_rayo_plate_reader.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for Cerillo™ Rayo (Alto) Plate Reader</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#cerillo-bio-rayo-formerly-alto-plate-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for Cerillo™ Rayo (Alto) Plate Reader</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for Cerillo™ Rayo (Alto) Plate Reader</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Verify microSD First:</strong> Confirm the supplied <strong>microSD card</strong> is inserted <em>before</em> plugging in USB power (PC, wall adapter, or battery pack)—a red LED means no card detected.</li><li><strong>Equilibrate to Environment:</strong> Place the Rayo in its target incubator, chamber, or benchtop and equilibrate <strong>plugged in ≥60 min</strong> (overnight ideal) to prevent temperature-drift baseline shifts.</li><li><strong>Prep Plate & Seal:</strong> Use flat-bottom plates; seal kinetic plates with a transparent breathable membrane (e.g., <strong>Breathe-Easy®</strong>) rather than a rigid lid to prevent condensation.</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Connect or Run Standalone:</strong> Open <strong>Cerillo Labrador™</strong> via the provided USB data cable (or Canopy wireless) to set interval (default 5 min) and layout—or run standalone via front buttons.</li><li><strong>Endpoint Read (Calibrate Empty):</strong> Close lid on an <strong>empty</strong> reader and hold right <em>Stop/Calibrate</em> until LED flashes white (then <strong>cyan</strong>). Insert plate and tap left <em>Start</em>.</li><li><strong>Kinetic Run (Auto-Calibrate):</strong> Insert equilibrated plate, close lid, and <strong>hold Start</strong> until LED flashes white → <strong>cyan</strong> (auto-calibrating) → <strong>green</strong> (reading; yellow between reads).</li><li><strong>Optional Shaking:</strong> Fasten securely to a Cerillo Microplate Shaker (or adapter) with cable slack; max <strong>500 RPM</strong> on single-plate shakers (≤350 RPM on large incubators).</li><li><strong>Stop &amp; Export Data:</strong> Press <em>Stop</em> (red LED). Download <code>.csv</code> / <code>.xlsx</code> in Labrador (<em>Results → Download</em>) or unplug first and read <code>experiments/</code> on microSD.</li></ol></section>
@@ -576,7 +607,7 @@ html[data-reading-focus="true"] .thumb{display:none}
     <article class="card" id="disruptor-genie" style="--accent:#D14905" data-search="usa scientific digital disruptor genie high-speed cell disruptor — bead beating & microtube homogenization sample prep">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for USA Scientific Digital Disruptor Genie (PDF)">
+        <a class="thumb" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for USA Scientific Digital Disruptor Genie (PDF) (opens in a new tab)">
           <img src="placards/thumbs/disruptor-genie.png" alt="Preview of the USA Scientific Digital Disruptor Genie benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -603,14 +634,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/usa_scientific_disruptor_genie.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#usa-scientific-digital-disruptor-genie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for USA Scientific Digital Disruptor Genie® (opens in a new tab)</span></a>
+            <a class="btn" href="placards/USA_Scientific_Digital_Disruptor_Genie_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for USA Scientific Digital Disruptor Genie®</span></a>
+            <a class="btn" href="audio/usa_scientific_disruptor_genie.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for USA Scientific Digital Disruptor Genie®</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#usa-scientific-digital-disruptor-genie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for USA Scientific Digital Disruptor Genie®</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for USA Scientific Digital Disruptor Genie®</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Sturdy Placement & Power:</strong> Place on a sturdy, level bench (or cold room/incubator, 0–38 °C) and plug into a grounded 3-prong outlet. Press <strong>START/STOP</strong> to wake from 10-min sleep mode.</li><li><strong>Prep Bead Tubes & Chill:</strong> Use tightly sealed <strong>1.5 or 2.0 mL</strong> snap- or screw-cap tubes with glass/zirconia-silica beads (≥1 part beads : 2 parts liquid). <strong>Pre-chill tubes, beads, and samples</strong> on ice—friction generates heat.</li><li><strong>Verify Holder:</strong> Confirm the <strong>Universal Microtube Holder</strong> is seated firmly (or swap in the supplied <strong>Pop-Off Cup</strong> for single-tube vortexing).</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Load &amp; Balance Tubes:</strong> Insert up to 12 closed microtubes into the Upper Ring so bottoms project into the <strong>Floating Ring</strong> holes. <strong>Space tubes evenly</strong> if running fewer than 12.</li><li><strong>Seat Cover Stem:</strong> Close the cover firmly, ensuring the <strong>center stem of the tube holder seats into the cap</strong> inside the cover.</li><li><strong>Set Speed (RPM):</strong> Use <em>SPEED</em> Up/Down arrows (<strong>1,000–3,000 RPM</strong>; typically max speed for bead beating). Optional: set <em>Speed Alarm</em> ≥100 RPM below target speed.</li><li><strong>Set Timer:</strong> Use <em>TIME</em> Up/Down arrows for <strong>1–99 minutes</strong> (or hold Down to <code>"- -"</code> for Continuous). Keep room-temp runs <strong>≤3 min</strong> or chill on ice between cycles.</li><li><strong>Run &amp; Monitor:</strong> Press <em>START/STOP</em> and stay nearby to verify tubes stay sealed and the unit stays steady; press <em>START/STOP</em> anytime to pause/stop.</li><li><strong>Unload Safely:</strong> Wait for complete stop, open cover, inspect for leaks, and microcentrifuge briefly before opening caps.</li></ol></section>
@@ -626,7 +657,7 @@ html[data-reading-focus="true"] .thumb{display:none}
     <article class="card" id="kreo-pourer" style="--accent:#008473" data-search="kreo universal plate pourer automated media dispenser — sterile agar plate pouring media prep">
       <div class="scan-flag" aria-hidden="true">You scanned this instrument</div>
       <div class="card-grid">
-        <a class="thumb" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for KREO Universal Plate Pourer (PDF)">
+        <a class="thumb" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" target="_blank" rel="noopener" aria-label="Open printable placard for KREO Universal Plate Pourer (PDF) (opens in a new tab)">
           <img src="placards/thumbs/kreo-pourer.png" alt="Preview of the KREO Universal Plate Pourer benchtop placard" loading="lazy" width="510" height="660" />
           <span class="thumb-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg> View placard</span>
         </a>
@@ -653,14 +684,14 @@ html[data-reading-focus="true"] .thumb{display:none}
           </div>
 
           <div class="actions">
-            <a class="btn primary" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)</a>
-            <a class="btn" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
-            <a class="btn" href="audio/kreo_universal_plate_pourer.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3</a>
-            <a class="btn" href="/cgs/equipment-tutorials#kreo-universal-plate-pourer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial</a>
+            <a class="btn primary" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View placard (PDF)<span class="sr-only"> for KREO Universal Plate Pourer (opens in a new tab)</span></a>
+            <a class="btn" href="placards/KREO_Universal_Plate_Pourer_Placard.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF<span class="sr-only"> placard for KREO Universal Plate Pourer</span></a>
+            <a class="btn" href="audio/kreo_universal_plate_pourer.mp3" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download MP3<span class="sr-only"> audio guide for KREO Universal Plate Pourer</span></a>
+            <a class="btn" href="/cgs/equipment-tutorials#kreo-universal-plate-pourer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Full tutorial<span class="sr-only"> for KREO Universal Plate Pourer</span></a>
           </div>
 
           <details class="steps">
-            <summary><span>Quick-start checklist</span><span class="chev" aria-hidden="true"></span></summary>
+            <summary><span>Quick-start checklist &amp; written walkthrough<span class="sr-only"> for KREO Universal Plate Pourer</span></span><span class="chev" aria-hidden="true"></span></summary>
             <div class="steps-grid">
               <section class="blk prep"><h3>Power on &amp; prep</h3><ul><li><strong>Level & Tubing Kit:</strong> Verify cabinet <strong>level indicators</strong>, clean interior, and install an <strong>autoclaved KREO Media Tube Kit</strong> matched to your flask/bottle (e.g., 1–2 L Erlenmeyer or GL45 bottle).</li><li><strong>Cool Agar (50–55 °C):</strong> Equilibrate autoclaved agar in a <strong>50–55 °C</strong> water bath (swirl gently—no bubbles; add antibiotics only after cooling) to prevent condensation or gelling.</li><li><strong>Load Plate Racks:</strong> Power on and follow touchscreen prompts. Load clean, undamaged, closed sterile plate stacks onto the raised rack (≤415 mm) and <strong>close cabinet door</strong>.</li></ul></section>
               <section class="blk ops"><h3>Step-by-step operation</h3><ol><li><strong>Thread Tubing & Nozzle:</strong> Seat sterile silicone tubing in the <strong>peristaltic pump</strong> and liquid/bubble sensor, mount the angled nozzle, and place intake tube in the agar flask.</li><li><strong>Prime & Calibrate:</strong> Use the touchscreen to <strong>prime</strong> until bubble-free agar reaches the tip; calibrate pump after tubing swaps or to verify volume (e.g., <strong>25 mL</strong> for 100 mm plates).</li><li><strong>Auto-Detect & Start:</strong> Tap <em>Start</em>—optical/tactile sensors auto-detect plate format and set volume, flow rate (100–900 mL/min), and nozzle position. Adjust on-screen anytime.</li><li><strong>Monitor Early Plates:</strong> Watch the first 2–3 plates through the closed door for uniform, bubble-free fills. The liquid sensor pauses when low so you can swap flasks mid-run.</li><li><strong>Unload & Solidify:</strong> When alerted, unload filled stacks carefully (or let solidify on the leveled base) and transfer to the cooling/drying area.</li></ol></section>
@@ -676,14 +707,13 @@ html[data-reading-focus="true"] .thumb{display:none}
     <p class="empty">No instruments match that filter.</p>
   </main>
 
-  <footer>
+  <footer role="contentinfo">
     <div class="foot-in">
       <div><strong>Thomas Hall 1512 / 1503</strong> &bull; Gordy&ndash;Goller Lab &bull; NC State University
         <div class="muted">Always follow the manufacturer's manual and your lab's biosafety training.</div></div>
       <div>Questions? <strong>Dr. Carlos C. Goller</strong><br /><a href="mailto:ccgoller@ncsu.edu">ccgoller@ncsu.edu</a> &bull; <a href="tel:+19195133311">919-513-3311</a></div>
     </div>
   </footer>
-  <button id="rf-btn" class="rf-btn" type="button" aria-pressed="false">Reading focus: off</button>
   <script>
 (function(){
   const cards=[...document.querySelectorAll('.card')];
@@ -691,8 +721,17 @@ html[data-reading-focus="true"] .thumb{display:none}
   function fmt(s){if(!isFinite(s))return'0:00';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
   function highlight(scroll){
     const id=location.hash.slice(1);
-    cards.forEach(c=>c.classList.toggle('active',c.id===id));
-    pills.forEach(p=>p.classList.toggle('on',p.getAttribute('href')==='#'+id));
+    cards.forEach(c=>{
+      const active=c.id===id;
+      c.classList.toggle('active',active);
+      const flag=c.querySelector('.scan-flag');
+      if(flag) flag.setAttribute('aria-hidden',String(!active));
+    });
+    pills.forEach(p=>{
+      const on=p.getAttribute('href')==='#'+id;
+      p.classList.toggle('on',on);
+      if(on) p.setAttribute('aria-current','location'); else p.removeAttribute('aria-current');
+    });
     const el=id&&document.getElementById(id);
     if(el){
       const d=el.querySelector('details'); if(d) d.open=true;
@@ -703,18 +742,26 @@ html[data-reading-focus="true"] .thumb{display:none}
   window.addEventListener('hashchange',()=>highlight(false));
   window.addEventListener('load',()=>highlight(true));
 
-  // custom players
+  // custom players (preserve instrument name & announce speed)
   const speeds=[1,1.25,1.5,0.75];
   document.querySelectorAll('.player').forEach(pl=>{
+    const card=pl.closest('.card');
+    const name=(card&&card.querySelector('h2'))?card.querySelector('h2').textContent.trim():'this instrument';
     const a=pl.querySelector('audio'),btn=pl.querySelector('.play'),seek=pl.querySelector('.seek'),
           cur=pl.querySelector('.cur'),dur=pl.querySelector('.dur'),sp=pl.querySelector('.speed');
     const PLAY=btn.innerHTML,PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
     let si=0;
+    const syncSpeedLabel=()=>{
+      const label=speeds[si]+'\u00d7';
+      sp.textContent=label;
+      sp.setAttribute('aria-label','Playback speed '+label+' for '+name+'. Activate to change speed');
+    };
+    syncSpeedLabel();
     btn.addEventListener('click',()=>{
       if(a.paused){document.querySelectorAll('.player audio').forEach(o=>{if(o!==a)o.pause();});a.play();}else a.pause();
     });
-    a.addEventListener('play',()=>{btn.innerHTML=PAUSE;btn.setAttribute('aria-label','Pause audio guide');});
-    a.addEventListener('pause',()=>{btn.innerHTML=PLAY;btn.setAttribute('aria-label','Play audio guide');});
+    a.addEventListener('play',()=>{btn.innerHTML=PAUSE;btn.setAttribute('aria-label','Pause audio guide for '+name);});
+    a.addEventListener('pause',()=>{btn.innerHTML=PLAY;btn.setAttribute('aria-label','Play audio guide for '+name);});
     a.addEventListener('loadedmetadata',()=>{dur.textContent=fmt(a.duration);});
     a.addEventListener('timeupdate',()=>{
       const p=a.duration?a.currentTime/a.duration*100:0;seek.value=p;seek.style.setProperty('--p',p+'%');cur.textContent=fmt(a.currentTime);
@@ -724,36 +771,40 @@ html[data-reading-focus="true"] .thumb{display:none}
       if(a.duration){a.currentTime=seek.value/100*a.duration;}
       else{a.preload='metadata';a.addEventListener('loadedmetadata',()=>{a.currentTime=seek.value/100*a.duration;},{once:true});a.load();}
     });
-    sp.addEventListener('click',()=>{si=(si+1)%speeds.length;a.playbackRate=speeds[si];sp.textContent=speeds[si]+'\u00d7';});
+    sp.addEventListener('click',()=>{si=(si+1)%speeds.length;a.playbackRate=speeds[si];syncSpeedLabel();});
   });
 
-  // search filter
-  const q=document.getElementById('q'),empty=document.querySelector('.empty');
+  // search filter with screen-reader status announcement
+  const q=document.getElementById('q'),empty=document.querySelector('.empty'),status=document.getElementById('search-status');
   if(q) q.addEventListener('input',()=>{
     const v=q.value.trim().toLowerCase();let n=0;
     cards.forEach(c=>{const hit=!v||c.dataset.search.includes(v)||c.textContent.toLowerCase().includes(v);c.hidden=!hit;if(hit)n++;});
     empty.style.display=n?'none':'block';
+    if(status) status.textContent=v?(n+' instrument'+(n===1?'':'s')+' matched "'+q.value.trim()+'".'):('Showing all '+cards.length+' instruments.');
   });
 
   // Dark mode + Reading focus (shared keys with main site)
   const root=document.documentElement,TKEY='cgs-theme',FKEY='cgs-reading-focus';
   const prefDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const savedT=localStorage.getItem(TKEY);
-  const tBtn=document.getElementById('theme-btn'),rfBtn=document.getElementById('rf-btn');
+  let savedT=null,savedF=null;
+  try{savedT=localStorage.getItem(TKEY);savedF=localStorage.getItem(FKEY);}catch(e){}
+  const tBtn=document.getElementById('theme-btn'),rfBtn=document.getElementById('rf-btn'),rfExit=document.getElementById('rf-exit-btn');
   function setTheme(t){
     root.setAttribute('data-theme',t);try{localStorage.setItem(TKEY,t);}catch(e){}
-    if(tBtn){const d=t==='dark';tBtn.setAttribute('aria-checked',String(d));tBtn.textContent=d?'Light mode':'Dark mode';}
+    if(tBtn){const d=t==='dark';tBtn.setAttribute('aria-checked',String(d));tBtn.title=d?'Dark mode on':'Dark mode off';}
   }
   setTheme(savedT==='dark'||savedT==='light'?savedT:(prefDark?'dark':'light'));
   if(tBtn)tBtn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
-  function setRF(on){
+  function setRF(on,restore){
     if(on){root.setAttribute('data-reading-focus','true');try{localStorage.setItem(FKEY,'true');}catch(e){}}
     else{root.removeAttribute('data-reading-focus');try{localStorage.removeItem(FKEY);}catch(e){}}
     if(rfBtn){rfBtn.setAttribute('aria-pressed',String(on));rfBtn.textContent='Reading focus: '+(on?'on':'off');}
+    if(restore&&rfBtn) rfBtn.focus();
   }
-  setRF(localStorage.getItem(FKEY)==='true');
-  if(rfBtn)rfBtn.addEventListener('click',()=>setRF(root.getAttribute('data-reading-focus')!=='true'));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.getAttribute('data-reading-focus')==='true')setRF(false);});
+  setRF(savedF==='true',false);
+  if(rfBtn)rfBtn.addEventListener('click',()=>setRF(root.getAttribute('data-reading-focus')!=='true',false));
+  if(rfExit)rfExit.addEventListener('click',()=>setRF(false,true));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.getAttribute('data-reading-focus')==='true')setRF(false,true);});
 
 })();
 </script>

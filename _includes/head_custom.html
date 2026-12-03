@@ -45,6 +45,68 @@
         mainContent.setAttribute("tabindex", "-1");
       }
 
+      // Avoid duplicate contentinfo landmarks while keeping sidebar attribution inside a valid named region
+      document.querySelectorAll(".side-bar footer.site-footer").forEach(function (el) {
+        const div = document.createElement("div");
+        div.className = el.className;
+        div.setAttribute("role", "region");
+        div.setAttribute("aria-label", "Theme attribution");
+        while (el.firstChild) {
+          div.appendChild(el.firstChild);
+        }
+        el.replaceWith(div);
+      });
+
+      // Give the global site search landmark a unique accessible name
+      const siteSearch = document.querySelector('.search[role="search"]');
+      if (siteSearch && !siteSearch.hasAttribute("aria-label")) {
+        siteSearch.setAttribute("aria-label", "Site search");
+      }
+
+      // Ensure scrollable table wrappers and code blocks are keyboard-accessible (WCAG 2.1.1)
+      if (mainContent) {
+        const seenTableLabels = Object.create(null);
+        mainContent.querySelectorAll(".table-wrapper").forEach(function (wrap, idx) {
+          if (!wrap.hasAttribute("tabindex")) {
+            wrap.setAttribute("tabindex", "0");
+          }
+          if (!wrap.hasAttribute("role")) {
+            wrap.setAttribute("role", "region");
+          }
+          if (!wrap.hasAttribute("aria-label")) {
+            let baseLabel = "";
+            const prevEl = wrap.previousElementSibling;
+            if (prevEl && prevEl.tagName === "P") {
+              const pText = prevEl.textContent.replace(/:\s*$/, "").trim();
+              if (pText && pText.length <= 80) {
+                baseLabel = pText;
+              }
+            }
+            if (!baseLabel) {
+              let prev = prevEl;
+              while (prev) {
+                if (/^H[1-6]$/.test(prev.tagName)) {
+                  baseLabel = prev.textContent.trim();
+                  break;
+                }
+                prev = prev.previousElementSibling;
+              }
+            }
+            let label = (baseLabel ? baseLabel + " table" : "Scrollable data table " + (idx + 1));
+            seenTableLabels[label] = (seenTableLabels[label] || 0) + 1;
+            if (seenTableLabels[label] > 1) {
+              label = label + " (" + seenTableLabels[label] + ")";
+            }
+            wrap.setAttribute("aria-label", label);
+          }
+        });
+        mainContent.querySelectorAll("pre.highlight").forEach(function (pre) {
+          if (!pre.hasAttribute("tabindex")) {
+            pre.setAttribute("tabindex", "0");
+          }
+        });
+      }
+
       const siteTitle = document.querySelector(".site-title");
       const titleParts = siteTitle && siteTitle.textContent.trim().match(/^(Gordy[–-]Goller)(\s+)(Lab)$/);
       if (siteTitle && titleParts) {

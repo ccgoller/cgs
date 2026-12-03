@@ -6,7 +6,7 @@ permalink: /schedule
 ---
 # Weekly Lab Availability
 
-> This page shows **scheduled course times** and **open research/prep availability** for Labs 1503 and 1512 (Thomas Hall).
+> This page shows **scheduled course times** and the **live calendar** for Labs 1503 and 1512 (Thomas Hall).
 
 {% include download_links.html markdown_url="/downloads/lab-availability.md" pdf_url="/downloads/lab-availability.pdf" %}
 
@@ -15,16 +15,16 @@ permalink: /schedule
 <div class="schedule-legend" role="note" aria-label="Schedule color and status legend">
   <span class="schedule-legend-item">
     <span class="schedule-swatch course" aria-hidden="true"></span>
-    <span><strong>Course time:</strong> Room reserved for a scheduled class session</span>
+    <span><strong>Course time:</strong> Scheduled course section</span>
   </span>
   <span class="schedule-legend-item">
     <span class="schedule-swatch open" aria-hidden="true"></span>
-    <span><strong>Open:</strong> No course scheduled — available for undergraduate research &amp; prep</span>
+    <span><strong>No course scheduled:</strong> Check the Live Calendar below for prep, research, or other bookings</span>
   </span>
 </div>
 
-<div class="lab-availability-table-wrap" role="region" tabindex="0" aria-label="Scrollable weekly course times and lab availability table for Labs 1503 and 1512 (Thomas Hall)">
-  <table class="lab-availability-table" aria-label="Weekly course times and room availability for Labs 1503 and 1512 (Thomas Hall)">
+<div class="lab-availability-table-wrap" role="region" tabindex="0" aria-label="Scrollable weekly course times table for Labs 1503 and 1512 (Thomas Hall)">
+  <table class="lab-availability-table" aria-label="Weekly course times for Labs 1503 and 1512 (Thomas Hall)">
     <thead>
       <tr>
         <th scope="col">Day</th>
@@ -35,13 +35,13 @@ permalink: /schedule
     <tbody>
       <tr>
         <th scope="row">Monday</th>
-        <td><span class="open-slot">Open — no courses scheduled</span></td>
+        <td><span class="open-slot">No sections scheduled</span></td>
         <td><span class="course-slot"><span class="course-slot-tag">Course</span>MB360 — 10:00 AM – 12:25 PM</span></td>
       </tr>
       <tr>
         <th scope="row">Tuesday</th>
         <td><span class="course-slot"><span class="course-slot-tag">Course</span>12:50 PM – 3:35 PM</span></td>
-        <td><span class="open-slot">Open — no courses scheduled</span></td>
+        <td><span class="open-slot">No sections scheduled</span></td>
       </tr>
       <tr>
         <th scope="row">Wednesday</th>
@@ -59,7 +59,7 @@ permalink: /schedule
       <tr>
         <th scope="row">Friday</th>
         <td><span class="course-slot"><span class="course-slot-tag">Course</span>12:50 PM – 3:35 PM</span></td>
-        <td><span class="open-slot">Open — no courses scheduled</span></td>
+        <td><span class="open-slot">No sections scheduled</span></td>
       </tr>
     </tbody>
   </table>

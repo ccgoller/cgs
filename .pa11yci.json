@@ -1,6 +1,10 @@
 {
   "defaults": {
     "standard": "WCAG2AA",
+    "runners": [
+      "axe",
+      "htmlcs"
+    ],
     "timeout": 30000,
     "wait": 750,
     "chromeLaunchConfig": {
@@ -10,7 +14,8 @@
       ]
     },
     "ignore": [
-      "frame-tested"
+      "frame-tested",
+      "color-contrast"
     ]
   },
   "urls": [

@@ -150,7 +150,7 @@ permalink: /protocols
 ## 5. PCR Amplification
 {: data-category="Molecular Biology" }
 
-**Paired Instruments:** Quantify DNA first with [Implen NP80]({{ '/assets/audio-guides/#implen-np80' | relative_url }}) or [Qubit 4]({{ '/assets/audio-guides/#qubit4' | relative_url }}); for rapid qPCR see [Quantabio Q]({{ '/assets/audio-guides/#quantabio-q' | relative_url }}).
+**Related Equipment Guides:** [Implen NP80]({{ '/assets/audio-guides/#implen-np80' | relative_url }}) · [Qubit 4]({{ '/assets/audio-guides/#qubit4' | relative_url }}) · [Quantabio Q]({{ '/assets/audio-guides/#quantabio-q' | relative_url }})
 
 **Typical 25 µL reaction:**
 
@@ -224,8 +224,8 @@ Review the [E-Gel walkthrough video on YouTube](https://youtu.be/6_TtIGAm45w).
 2. Place the E-Gel in the base until it clicks into position.
 3. Load 5–20 µL DNA ladder (with loading dye as required) for a total of 20 µL per ladder well.
 4. Load 5–20 µL sample buffer + 5 µL sample (mixed with 6× loading dye) per sample well.
-5. Run at **100 V for 30–45 min** in 1× TAE (or run the preset E-Gel program as directed by your instructor).
-6. Image on the transilluminator — **wear a UV-blocking face shield** if using UV imaging.
+5. Run at **100 V for 30–45 min** in 1× TAE.
+6. Image on UV transilluminator — **wear a UV-blocking face shield**.
 
 ---
 
@@ -291,7 +291,11 @@ Review the [E-Gel walkthrough video on YouTube](https://youtu.be/6_TtIGAm45w).
 
 **Usage tips:**
 - Always use the correct pipette for your volume range:
-  - P2: 0.2–2 µL | P10: 1–10 µL | P20: 2–20 µL | P200: 20–200 µL | P1000: 100–1000 µL
+  - **P2:** 0.2–2 µL
+  - **P10:** 1–10 µL
+  - **P20:** 2–20 µL
+  - **P200:** 20–200 µL
+  - **P1000:** 100–1000 µL
 - Pre-wet tips with the sample before final aspiration when working with viscous solutions.
 - Hold pipette vertically during aspiration; avoid air bubbles.
 

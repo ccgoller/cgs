@@ -98,6 +98,7 @@ body {
 }
 .main-content code {
   font-family: var(--font-mono);
+  color: var(--text-main) !important;
   border: 1px solid var(--border-subtle);
   background-color: var(--surface-elevated);
   border-radius: 5px;
@@ -105,10 +106,21 @@ body {
 }
 .main-content pre,
 .main-content .code-example,
-.main-content .highlight {
+.main-content .highlight,
+.main-content .highlight pre,
+.main-content .highlighter-rouge pre {
   background-color: var(--surface-elevated) !important;
+  color: var(--text-main) !important;
   border: 1px solid var(--border-subtle) !important;
   border-radius: var(--radius-md);
+}
+.main-content pre code,
+.main-content .highlight code,
+.main-content .highlighter-rouge pre code {
+  border: 0 !important;
+  background-color: transparent !important;
+  color: var(--text-main) !important;
+  padding: 0 !important;
 }
 .main-content blockquote {
   background-color: var(--surface-elevated) !important;
@@ -120,6 +132,8 @@ body {
 
 /* ─── 2. Modern Accessible Tables ──────────────────────────────────── */
 .main-content .table-wrapper {
+  position: relative;
+  max-width: 100%;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
@@ -131,6 +145,7 @@ body {
   border-color: var(--border-subtle) !important;
 }
 .main-content th {
+  position: relative;
   background-color: var(--surface-elevated) !important;
   border-color: var(--border-subtle) !important;
   font-weight: 800;
@@ -138,6 +153,7 @@ body {
   letter-spacing: 0.02em;
 }
 .main-content td {
+  position: relative;
   background-color: var(--surface-card) !important;
   border-color: var(--border-subtle) !important;
 }
@@ -202,6 +218,21 @@ nav.site-nav,
 .site-footer {
   color: var(--text-muted) !important;
   border-top: 1px solid var(--border-subtle);
+}
+.side-bar .site-footer a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+  color: var(--link-color);
+}
+.main-content-wrap footer p {
+  color: var(--text-muted) !important;
+}
+.main-content-wrap footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--link-color);
 }
 .site-title {
   color: var(--text-main) !important;
@@ -663,6 +694,12 @@ nav.site-nav,
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+.protocol-card-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.2rem 0;
+}
 
 /* ─── 7. Interactive Safety Training Checklist ─────────────────────── */
 .checklist-progress {
@@ -749,9 +786,9 @@ nav.site-nav,
 }
 .cgs-check-item input[type="checkbox"] {
   flex: none;
-  width: 1.35rem;
-  height: 1.35rem;
-  margin-top: 0.15rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
   accent-color: var(--brand-red);
   cursor: pointer;
 }

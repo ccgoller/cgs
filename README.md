@@ -28,10 +28,10 @@ Welcome to the **Gordy–Goller Lab** teaching repository. This hub brings toget
 ## Getting Started Checklist
 
 1. Read the [Safety Training Checklist]({{ '/safety' | relative_url }}) and complete every required training.
-2. Check the [Lab Availability]({{ '/schedule' | relative_url }}) schedule for course times and open research hours.
+2. Check the [Lab Availability]({{ '/schedule' | relative_url }}) schedule for course times and the live calendar.
 3. Build your notebook structure using the [Electronic Lab Notebook Template]({{ '/eln' | relative_url }}).
 4. Review the [Common Protocols guide]({{ '/protocols' | relative_url }}) before your first wet-lab session.
-5. Review the [Equipment Tutorials]({{ '/equipment-tutorials' | relative_url }}) and [Audio Guides]({{ '/assets/audio-guides/' | relative_url }}) before using shared instruments.
+5. Review the [Equipment Tutorials]({{ '/equipment-tutorials' | relative_url }}) and [3-Minute Audio Guides]({{ '/assets/audio-guides/' | relative_url }}) before using shared instruments.
 6. Use the [Professional Development resources]({{ '/professional-development' | relative_url }}) to set goals for the semester.
 
 ---

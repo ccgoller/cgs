@@ -317,53 +317,48 @@
       opacity: 0.98;
     }
     .gen-helix {
-      animation: heroHelixDrift 9s ease-in-out infinite alternate;
+      animation: heroHelixFlow 10s ease-in-out infinite alternate;
       will-change: transform;
     }
-    .gen-plasmid-a {
-      animation: heroSpinSlow 22s linear infinite;
+    .gen-plasmid-map {
+      animation: heroSpinSlow 28s linear infinite;
       transform-origin: 0 0;
       will-change: transform;
     }
-    .gen-plasmid-b {
-      animation: heroSpinReverse 28s linear infinite;
-      transform-origin: 0 0;
+    .gen-chromosome {
+      animation: heroChromosomeDrift 9s ease-in-out infinite alternate;
       will-change: transform;
     }
-    .gen-float-a {
-      animation: heroFloatA 7.5s ease-in-out infinite alternate;
+    .gen-seq-cursor {
+      animation: heroSeqScan 11s ease-in-out infinite alternate;
       will-change: transform;
     }
-    .gen-float-b {
-      animation: heroFloatB 9.5s ease-in-out infinite alternate;
-      will-change: transform;
+    .gen-gel-bands {
+      animation: heroGelMigrate 6.5s ease-in-out infinite alternate;
+      will-change: transform, opacity;
     }
-    .hero.hero-motion-paused .gen-helix,
-    .hero.hero-motion-paused .gen-plasmid-a,
-    .hero.hero-motion-paused .gen-plasmid-b,
-    .hero.hero-motion-paused .gen-float-a,
-    .hero.hero-motion-paused .gen-float-b {
+    .hero.hero-motion-paused .hero-genetics * {
       animation-play-state: paused !important;
     }
-    @keyframes heroHelixDrift {
-      0% { transform: translate3d(-14px, 8px, 0); }
-      100% { transform: translate3d(24px, -12px, 0); }
+    @keyframes heroHelixFlow {
+      0% { transform: translate3d(-18px, 6px, 0); }
+      100% { transform: translate3d(22px, -8px, 0); }
     }
     @keyframes heroSpinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    @keyframes heroSpinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
+    @keyframes heroChromosomeDrift {
+      0% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      100% { transform: translate3d(10px, -14px, 0) rotate(3deg); }
     }
-    @keyframes heroFloatA {
+    @keyframes heroSeqScan {
       0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-18px, -22px, 0); }
+      100% { transform: translate3d(252px, 0, 0); }
     }
-    @keyframes heroFloatB {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(20px, 16px, 0); }
+    @keyframes heroGelMigrate {
+      0% { transform: translate3d(0, 0, 0); opacity: 0.78; }
+      100% { transform: translate3d(0, 12px, 0); opacity: 1; }
     }
     .hero-in {
       position: relative;
@@ -1011,7 +1006,7 @@
               <summary>Start Here</summary>
               <ul class="nav-dropdown">
                 <li><a href="{{ '/safety' | relative_url }}">Safety Training Checklist<small>Required modules &amp; lab sign-off</small></a></li>
-                <li><a href="{{ '/schedule' | relative_url }}">Lab Availability<small>Course times &amp; open research hours</small></a></li>
+                <li><a href="{{ '/schedule' | relative_url }}">Lab Availability<small>Course times &amp; live calendar</small></a></li>
                 <li><a href="{{ '/eln' | relative_url }}">Electronic Lab Notebook<small>6-section template &amp; GitHub guide</small></a></li>
               </ul>
             </details>
@@ -1063,72 +1058,179 @@
 
   <main id="main-content" tabindex="-1">
 
-    <!-- ── Engaging Black Hero with Subtle Genetic Animation ── -->
+    <!-- ── NC State Red & Black Hero with Molecular Genetics Animation ── -->
     <section id="hero-section" class="hero" aria-labelledby="hero-heading">
       <svg class="hero-genetics" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-        <!-- Subtle DNA double helix sweeping across background -->
+        <!-- 1. Antiparallel DNA Double Helix with Purine/Pyrimidine Base-Pair Rungs -->
         <g class="gen-helix" stroke-linecap="round">
-          <path d="M-40 420 C 120 340, 240 500, 400 410 C 560 320, 680 480, 840 390 C 1000 300, 1120 460, 1280 370 C 1360 325, 1420 360, 1500 330" stroke="#FF6B6F" stroke-opacity="0.24" stroke-width="2.2" />
-          <path d="M-40 360 C 120 440, 240 280, 400 370 C 560 460, 680 300, 840 390 C 1000 480, 1120 320, 1280 410 C 1360 455, 1420 420, 1500 450" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2.2" />
-          <!-- Base-pair rungs -->
-          <g stroke="#FFD6D8" stroke-opacity="0.18" stroke-width="1.4">
-            <line x1="60" y1="382" x2="60" y2="398" />
-            <line x1="150" y1="365" x2="150" y2="412" />
-            <line x1="250" y1="340" x2="250" y2="438" />
-            <line x1="340" y1="358" x2="340" y2="424" />
-            <line x1="480" y1="352" x2="480" y2="426" />
-            <line x1="575" y1="336" x2="575" y2="442" />
-            <line x1="670" y1="352" x2="670" y2="428" />
-            <line x1="920" y1="342" x2="920" y2="436" />
-            <line x1="1015" y1="332" x2="1015" y2="444" />
-            <line x1="1110" y1="355" x2="1110" y2="420" />
-            <line x1="1240" y1="362" x2="1240" y2="416" />
-            <line x1="1340" y1="345" x2="1340" y2="432" />
+          <!-- Sugar-phosphate backbone strand A (5' -> 3') -->
+          <path d="M-40 432 C 80 352, 200 352, 320 432 C 440 512, 560 512, 680 432 C 800 352, 920 352, 1040 432 C 1160 512, 1280 512, 1400 432 C 1460 392, 1500 392, 1540 432" stroke="#FF8F93" stroke-opacity="0.34" stroke-width="2.6" />
+          <!-- Sugar-phosphate backbone strand B (3' <- 5') -->
+          <path d="M-40 432 C 80 512, 200 512, 320 432 C 440 352, 560 352, 680 432 C 800 512, 920 512, 1040 432 C 1160 352, 1280 352, 1400 432 C 1460 472, 1500 472, 1540 432" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2.6" />
+
+          <!-- Complementary Watson-Crick base-pair rungs (two-part purine/pyrimidine + H-bond gap) -->
+          <g stroke-width="2.2">
+            <!-- Turn 1 (x=50..230) -->
+            <line x1="65" y1="386" x2="65" y2="426" stroke="#FF8F93" stroke-opacity="0.32" />
+            <line x1="65" y1="438" x2="65" y2="478" stroke="#5EEAD4" stroke-opacity="0.28" />
+            <line x1="115" y1="374" x2="115" y2="434" stroke="#7DD3FC" stroke-opacity="0.30" />
+            <line x1="115" y1="444" x2="115" y2="490" stroke="#FFFFFF" stroke-opacity="0.24" />
+            <line x1="165" y1="374" x2="165" y2="424" stroke="#FFFFFF" stroke-opacity="0.24" />
+            <line x1="165" y1="434" x2="165" y2="490" stroke="#FF8F93" stroke-opacity="0.32" />
+            <line x1="215" y1="386" x2="215" y2="436" stroke="#5EEAD4" stroke-opacity="0.28" />
+            <line x1="215" y1="446" x2="215" y2="478" stroke="#7DD3FC" stroke-opacity="0.30" />
+            <!-- Turn 2 (x=410..590) -->
+            <line x1="425" y1="386" x2="425" y2="428" stroke="#FFFFFF" stroke-opacity="0.24" />
+            <line x1="425" y1="438" x2="425" y2="478" stroke="#FF8F93" stroke-opacity="0.32" />
+            <line x1="475" y1="374" x2="475" y2="436" stroke="#5EEAD4" stroke-opacity="0.28" />
+            <line x1="475" y1="446" x2="475" y2="490" stroke="#7DD3FC" stroke-opacity="0.30" />
+            <line x1="525" y1="374" x2="525" y2="424" stroke="#FF8F93" stroke-opacity="0.32" />
+            <line x1="525" y1="434" x2="525" y2="490" stroke="#FFFFFF" stroke-opacity="0.24" />
+            <line x1="575" y1="386" x2="575" y2="434" stroke="#7DD3FC" stroke-opacity="0.30" />
+            <line x1="575" y1="444" x2="575" y2="478" stroke="#5EEAD4" stroke-opacity="0.28" />
+            <!-- Turn 3 (x=770..950) -->
+            <line x1="785" y1="386" x2="785" y2="426" stroke="#5EEAD4" stroke-opacity="0.30" />
+            <line x1="785" y1="436" x2="785" y2="478" stroke="#7DD3FC" stroke-opacity="0.30" />
+            <line x1="835" y1="374" x2="835" y2="436" stroke="#FF8F93" stroke-opacity="0.34" />
+            <line x1="835" y1="446" x2="835" y2="490" stroke="#FFFFFF" stroke-opacity="0.26" />
+            <line x1="885" y1="374" x2="885" y2="424" stroke="#7DD3FC" stroke-opacity="0.30" />
+            <line x1="885" y1="434" x2="885" y2="490" stroke="#5EEAD4" stroke-opacity="0.30" />
+            <line x1="935" y1="386" x2="935" y2="434" stroke="#FFFFFF" stroke-opacity="0.26" />
+            <line x1="935" y1="444" x2="935" y2="478" stroke="#FF8F93" stroke-opacity="0.34" />
+            <!-- Turn 4 (x=1130..1310) -->
+            <line x1="1145" y1="386" x2="1145" y2="428" stroke="#FF8F93" stroke-opacity="0.32" />
+            <line x1="1145" y1="438" x2="1145" y2="478" stroke="#FFFFFF" stroke-opacity="0.26" />
+            <line x1="1195" y1="374" x2="1195" y2="436" stroke="#7DD3FC" stroke-opacity="0.30" />
+            <line x1="1195" y1="446" x2="1195" y2="490" stroke="#5EEAD4" stroke-opacity="0.30" />
+            <line x1="1245" y1="374" x2="1245" y2="424" stroke="#5EEAD4" stroke-opacity="0.30" />
+            <line x1="1245" y1="434" x2="1245" y2="490" stroke="#7DD3FC" stroke-opacity="0.30" />
+            <line x1="1295" y1="386" x2="1295" y2="434" stroke="#FFFFFF" stroke-opacity="0.26" />
+            <line x1="1295" y1="444" x2="1295" y2="478" stroke="#FF8F93" stroke-opacity="0.32" />
+          </g>
+
+          <!-- Phosphate backbone beads & polarity/base labels -->
+          <g fill="#FFFFFF" fill-opacity="0.35">
+            <circle cx="140" cy="372" r="3" />
+            <circle cx="140" cy="492" r="3" />
+            <circle cx="500" cy="372" r="3" />
+            <circle cx="500" cy="492" r="3" />
+            <circle cx="860" cy="372" r="3" />
+            <circle cx="860" cy="492" r="3" />
+            <circle cx="1220" cy="372" r="3" />
+            <circle cx="1220" cy="492" r="3" />
+          </g>
+          <g font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#FFFFFF" fill-opacity="0.26">
+            <text x="20" y="395">5&prime;</text>
+            <text x="20" y="476">3&prime;</text>
+            <text x="130" y="363">A&middot;T</text>
+            <text x="490" y="508">G&middot;C</text>
+            <text x="850" y="363">C&middot;G</text>
+            <text x="1210" y="508">T&middot;A</text>
           </g>
         </g>
 
-        <!-- Circular bacterial plasmid 1 (top-right) -->
-        <g transform="translate(1240 120)">
-          <g class="gen-plasmid-a">
-            <circle cx="0" cy="0" r="108" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.6" stroke-dasharray="10 8" />
-            <circle cx="0" cy="0" r="88" stroke="#FF8F93" stroke-opacity="0.28" stroke-width="2" />
-            <path d="M 0 -88 A 88 88 0 0 1 82 -32" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="4" stroke-linecap="round" />
-            <path d="M 35 80 A 88 88 0 0 1 -74 48" stroke="#5EEAD4" stroke-opacity="0.38" stroke-width="3.5" stroke-linecap="round" />
-            <line x1="0" y1="-96" x2="0" y2="-80" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5" />
-            <line x1="96" y1="0" x2="80" y2="0" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5" />
-            <line x1="-96" y1="0" x2="-80" y2="0" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5" />
+        <!-- 2. Circular Plasmid Vector Map with Directional Gene ORFs, Promoter & Restriction Ticks -->
+        <g transform="translate(1258 134)">
+          <g class="gen-plasmid-map">
+            <!-- Double-stranded circular backbone -->
+            <circle cx="0" cy="0" r="96" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" />
+            <circle cx="0" cy="0" r="90" stroke="#FF8F93" stroke-opacity="0.26" stroke-width="1.4" />
+            <!-- Directional Gene ORF 1 (clockwise arc + arrowhead) -->
+            <path d="M 16 -95 A 96 96 0 0 1 94 -18" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="7" stroke-linecap="butt" />
+            <polygon points="94,-18 103,-27 86,-25" fill="#FFFFFF" fill-opacity="0.62" />
+            <!-- Directional Gene ORF 2 (counter-clockwise arc + arrowhead) -->
+            <path d="M 48 83 A 96 96 0 0 1 -78 56" stroke="#5EEAD4" stroke-opacity="0.46" stroke-width="7" stroke-linecap="butt" />
+            <polygon points="-78,56 -84,45 -68,48" fill="#5EEAD4" fill-opacity="0.52" />
+            <!-- Origin of replication (ori) dashed arc -->
+            <path d="M -90 -32 A 96 96 0 0 1 -36 -89" stroke="#7DD3FC" stroke-opacity="0.48" stroke-width="4.5" stroke-dasharray="6 4" />
+            <!-- Bent transcription promoter arrow -->
+            <path d="M -4 -96 L -4 -116 L 14 -116" stroke="#FF8F93" stroke-opacity="0.58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="18,-116 11,-120 11,-112" fill="#FF8F93" fill-opacity="0.62" />
+            <!-- Restriction enzyme site ticks -->
+            <g stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round">
+              <line x1="0" y1="-103" x2="0" y2="-85" />
+              <line x1="103" y1="0" x2="85" y2="0" />
+              <line x1="0" y1="103" x2="0" y2="85" />
+              <line x1="-103" y1="0" x2="-85" y2="0" />
+              <line x1="72" y1="72" x2="60" y2="60" />
+            </g>
+            <!-- Subtle ori & polarity notation -->
+            <text x="-66" y="-68" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#7DD3FC" fill-opacity="0.54">ori</text>
+            <text x="-18" y="4" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#FFFFFF" fill-opacity="0.28">dsDNA</text>
           </g>
         </g>
 
-        <!-- Circular plasmid 2 (top-left subtle) -->
-        <g transform="translate(130 98)">
-          <g class="gen-plasmid-b">
-            <circle cx="0" cy="0" r="64" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" />
-            <path d="M -52 -36 A 64 64 0 0 1 44 -46" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round" />
-            <path d="M 54 34 A 64 64 0 0 1 -18 61" stroke="#7DD3FC" stroke-opacity="0.30" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="0" cy="-64" r="3.5" fill="#FFFFFF" fill-opacity="0.52" />
-            <circle cx="64" cy="0" r="3" fill="#FF8F93" fill-opacity="0.45" />
+        <!-- 3. Metaphase Chromosome (X-shaped Sister Chromatids with Centromere & G-Banding) -->
+        <g transform="translate(104 106) scale(0.92)">
+          <g class="gen-chromosome">
+            <!-- Left chromatid -->
+            <path d="M -24 -54 C -24 -64, -8 -64, -8 -54 L -4 -8 C -4 -2, -4 2, -4 8 L -14 56 C -16 66, -32 64, -30 54 L -18 6 C -16 0, -16 0, -18 -6 Z" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="2" fill="#FFFFFF" fill-opacity="0.06" />
+            <!-- Right chromatid -->
+            <path d="M 24 -54 C 24 -64, 8 -64, 8 -54 L 4 -8 C 4 -2, 4 2, 4 8 L 14 56 C 16 66, 32 64, 30 54 L 18 6 C 16 0, 16 0, 18 -6 Z" stroke="#FF8F93" stroke-opacity="0.36" stroke-width="2" fill="#FF8F93" fill-opacity="0.07" />
+            <!-- Centromere constriction -->
+            <circle cx="0" cy="0" r="6.5" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.8" fill="#141418" fill-opacity="0.45" />
+            <!-- Cytogenetic G-banding stripes -->
+            <g stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="3" stroke-linecap="round">
+              <line x1="-19" y1="-38" x2="-10" y2="-38" />
+              <line x1="-17" y1="-22" x2="-8" y2="-22" />
+              <line x1="10" y1="-38" x2="19" y2="-38" />
+              <line x1="8" y1="-22" x2="17" y2="-22" />
+              <line x1="-22" y1="24" x2="-11" y2="24" />
+              <line x1="-25" y1="40" x2="-14" y2="40" />
+              <line x1="11" y1="24" x2="22" y2="24" />
+              <line x1="14" y1="40" x2="25" y2="40" />
+            </g>
           </g>
         </g>
 
-        <!-- Floating microbial cells & nucleotide nodes -->
-        <g class="gen-float-a">
-          <rect x="640" y="72" width="54" height="22" rx="11" transform="rotate(-18 640 72)" stroke="#5EEAD4" stroke-opacity="0.24" stroke-width="1.6" />
-          <circle cx="658" cy="79" r="3" fill="#5EEAD4" fill-opacity="0.32" />
-          <circle cx="520" cy="150" r="4" fill="#FF8F93" fill-opacity="0.35" />
-          <circle cx="554" cy="134" r="3" fill="#FFFFFF" fill-opacity="0.22" />
-          <line x1="520" y1="150" x2="554" y2="134" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" />
-          <circle cx="775" cy="245" r="24" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.4" />
-          <circle cx="775" cy="245" r="10" stroke="#FF6B6F" stroke-opacity="0.22" stroke-width="1.4" />
+        <!-- 4. Complementary DNA Sequence Track with Sliding Codon Reading Frame -->
+        <g transform="translate(575 26)">
+          <!-- Translucent reading-frame codon scanner -->
+          <g class="gen-seq-cursor">
+            <rect x="24" y="0" width="54" height="44" rx="6" fill="#5EEAD4" fill-opacity="0.14" stroke="#5EEAD4" stroke-opacity="0.44" stroke-width="1.4" />
+          </g>
+          <!-- Antiparallel nucleotide sequence -->
+          <text x="0" y="16" font-family="'Roboto Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#FFFFFF" fill-opacity="0.30">5&prime;&ndash;ATG CGA TTC GGC AAT CTG&ndash;3&prime;</text>
+          <text x="0" y="38" font-family="'Roboto Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#FF8F93" fill-opacity="0.34">3&prime;&ndash;TAC GCT AAG CCG TTA GAC&ndash;5&prime;</text>
+          <!-- Subtle hydrogen-bond vertical ticks -->
+          <g stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1">
+            <line x1="34" y1="21" x2="34" y2="26" /><line x1="46" y1="21" x2="46" y2="26" /><line x1="58" y1="21" x2="58" y2="26" />
+            <line x1="82" y1="21" x2="82" y2="26" /><line x1="94" y1="21" x2="94" y2="26" /><line x1="106" y1="21" x2="106" y2="26" />
+            <line x1="130" y1="21" x2="130" y2="26" /><line x1="142" y1="21" x2="142" y2="26" /><line x1="154" y1="21" x2="154" y2="26" />
+            <line x1="178" y1="21" x2="178" y2="26" /><line x1="190" y1="21" x2="190" y2="26" /><line x1="202" y1="21" x2="202" y2="26" />
+            <line x1="226" y1="21" x2="226" y2="26" /><line x1="238" y1="21" x2="238" y2="26" /><line x1="250" y1="21" x2="250" y2="26" />
+            <line x1="274" y1="21" x2="274" y2="26" /><line x1="286" y1="21" x2="286" y2="26" /><line x1="298" y1="21" x2="298" y2="26" />
+          </g>
         </g>
 
-        <g class="gen-float-b">
-          <rect x="960" y="78" width="44" height="18" rx="9" transform="rotate(24 960 78)" stroke="#FF8F93" stroke-opacity="0.24" stroke-width="1.5" />
-          <circle cx="320" cy="210" r="3.5" fill="#7DD3FC" fill-opacity="0.3" />
-          <circle cx="352" cy="232" r="3" fill="#FFFFFF" fill-opacity="0.2" />
-          <line x1="320" y1="210" x2="352" y2="232" stroke="#7DD3FC" stroke-opacity="0.16" stroke-width="1.1" />
-          <circle cx="1370" cy="310" r="18" stroke="#5EEAD4" stroke-opacity="0.18" stroke-width="1.5" />
-          <circle cx="1370" cy="310" r="5" fill="#5EEAD4" fill-opacity="0.26" />
+        <!-- 5. Agarose Gel Electrophoresis Slab (Loading Wells, DNA Ladder & Migrating Bands) -->
+        <g transform="translate(1254 306)">
+          <!-- Gel slab frame -->
+          <rect x="0" y="0" width="114" height="148" rx="8" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" fill="#141418" fill-opacity="0.24" />
+          <!-- 4 loading wells -->
+          <g fill="#FFFFFF" fill-opacity="0.28">
+            <rect x="12" y="10" width="16" height="5" rx="1.5" />
+            <rect x="37" y="10" width="16" height="5" rx="1.5" />
+            <rect x="62" y="10" width="16" height="5" rx="1.5" />
+            <rect x="87" y="10" width="16" height="5" rx="1.5" />
+          </g>
+          <!-- Migrating DNA fragments -->
+          <g class="gen-gel-bands" stroke-linecap="round">
+            <!-- Lane 1: DNA Ladder (logarithmic spacing) -->
+            <line x1="13" y1="30" x2="27" y2="30" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="2.6" />
+            <line x1="13" y1="42" x2="27" y2="42" stroke="#7DD3FC" stroke-opacity="0.50" stroke-width="2.4" />
+            <line x1="13" y1="57" x2="27" y2="57" stroke="#7DD3FC" stroke-opacity="0.60" stroke-width="3" />
+            <line x1="13" y1="76" x2="27" y2="76" stroke="#7DD3FC" stroke-opacity="0.48" stroke-width="2.4" />
+            <line x1="13" y1="99" x2="27" y2="99" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="2.2" />
+            <line x1="13" y1="124" x2="27" y2="124" stroke="#7DD3FC" stroke-opacity="0.38" stroke-width="2" />
+            <!-- Lane 2: Single PCR amplicon -->
+            <line x1="38" y1="62" x2="52" y2="62" stroke="#5EEAD4" stroke-opacity="0.68" stroke-width="3.6" />
+            <!-- Lane 3: Restriction digest double band -->
+            <line x1="63" y1="48" x2="77" y2="48" stroke="#FF8F93" stroke-opacity="0.64" stroke-width="3.2" />
+            <line x1="63" y1="94" x2="77" y2="94" stroke="#FF8F93" stroke-opacity="0.54" stroke-width="2.8" />
+            <!-- Lane 4: Amplicon band -->
+            <line x1="88" y1="62" x2="102" y2="62" stroke="#5EEAD4" stroke-opacity="0.68" stroke-width="3.6" />
+          </g>
         </g>
       </svg>
 
@@ -1151,11 +1253,11 @@
               Audio Guides (9)
             </a>
           </div>
-          <div class="stats" aria-label="Lab hub summary">
+          <div class="stats" role="group" aria-label="Lab hub summary">
             <div><b>9</b>shared instruments</div>
             <div><b>11</b>core protocols</div>
-            <div><b>3</b>research themes</div>
-            <div><b>2</b>teaching labs</div>
+            <div><b>3</b>research projects</div>
+            <div><b>1503 &amp; 1512</b>Thomas Hall labs</div>
           </div>
         </div>
 
@@ -1186,8 +1288,8 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                   </span>
                   <span>
-                    <strong>Check Course &amp; Research Room Times</strong>
-                    <span class="meta">Labs 1503 &amp; 1512 weekly availability</span>
+                    <strong>Check Weekly Lab Availability</strong>
+                    <span class="meta">Labs 1503 &amp; 1512 course times &amp; live calendar</span>
                   </span>
                 </span>
                 <span class="hero-quick-arrow" aria-hidden="true">&rarr;</span>
@@ -1230,7 +1332,7 @@
                 <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
               </div>
               <h3>Safety Training Checklist</h3>
-              <p>Complete NC State Reporter modules, review PPE and biosafety expectations, and submit your lab sign-off.</p>
+              <p>Complete required NC State Reporter training, lab orientation tasks, PPE review, and lab sign-off.</p>
             </div>
             <a class="card-link" href="{{ '/safety' | relative_url }}">Open safety checklist<span class="sr-only"> — Step 1: Safety Training</span> &rarr;</a>
           </li>
@@ -1242,7 +1344,7 @@
                 <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
               </div>
               <h3>Lab Availability</h3>
-              <p>See scheduled course blocks and open research/prep hours for Thomas Hall 1503 and 1512.</p>
+              <p>See scheduled course times and the live calendar for Thomas Hall 1503 and 1512.</p>
             </div>
             <a class="card-link" href="{{ '/schedule' | relative_url }}">View lab schedule<span class="sr-only"> — Step 2: Lab Availability</span> &rarr;</a>
           </li>
@@ -1291,7 +1393,7 @@
           <li class="toolkit-card">
             <div>
               <h4>Inventory Search</h4>
-              <p>Filter the live lab spreadsheet by chemical, storage cabinet, room, or SDS link.</p>
+              <p>Search the live inventory spreadsheet and filter items by keyword, column, or location.</p>
             </div>
             <a class="card-link" href="{{ '/inventory' | relative_url }}">Search inventory<span class="sr-only"> — Inventory Search</span> &rarr;</a>
           </li>
@@ -1313,38 +1415,38 @@
       </div>
     </section>
 
-    <!-- ── Section 2: Interactive "From Sample to Genome" Lab Workflow ── -->
+    <!-- ── Section 2: Interactive Lab Techniques & Equipment Explorer ── -->
     <section class="section section-alt" aria-labelledby="workflow-heading">
       <div class="section-inner">
-        <p class="section-eyebrow">Learn How Techniques Connect</p>
-        <h2 class="section-title" id="workflow-heading">From Sample to Genome: The Lab Workflow</h2>
-        <p class="section-sub">Select any stage of a microbiology or genomics experiment to see why it matters, which SOPs and instruments work together, and the top benchtop pitfall to avoid.</p>
+        <p class="section-eyebrow">Protocols &amp; Shared Instruments</p>
+        <h2 class="section-title" id="workflow-heading">Lab Techniques &amp; Equipment Explorer</h2>
+        <p class="section-sub">Select a category below to jump straight to documented SOPs, shared Thomas Hall instruments, and manufacturer-verified benchtop reminders.</p>
 
-        <div class="workflow-pills" role="group" aria-label="Choose a laboratory workflow stage">
-          <button class="wf-pill" type="button" data-stage="0" aria-pressed="true" style="--dot: #008473;"><i></i>1. Culture &amp; Media</button>
-          <button class="wf-pill" type="button" data-stage="1" aria-pressed="false" style="--dot: #D14905;"><i></i>2. Harvest &amp; Lysis</button>
-          <button class="wf-pill" type="button" data-stage="2" aria-pressed="false" style="--dot: #4156A1;"><i></i>3. DNA Quality Control</button>
-          <button class="wf-pill" type="button" data-stage="3" aria-pressed="false" style="--dot: #CC0000;"><i></i>4. PCR &amp; Gels</button>
-          <button class="wf-pill" type="button" data-stage="4" aria-pressed="false" style="--dot: #6F7D1C;"><i></i>5. Growth &amp; Phenotype</button>
+        <div class="workflow-pills" role="group" aria-label="Choose a protocol and equipment category">
+          <button class="wf-pill" type="button" data-stage="0" aria-pressed="true" style="--dot: #008473;"><i></i>Media &amp; Microbiology</button>
+          <button class="wf-pill" type="button" data-stage="1" aria-pressed="false" style="--dot: #D14905;"><i></i>Sample Preparation</button>
+          <button class="wf-pill" type="button" data-stage="2" aria-pressed="false" style="--dot: #4156A1;"><i></i>Molecular Measurement</button>
+          <button class="wf-pill" type="button" data-stage="3" aria-pressed="false" style="--dot: #CC0000;"><i></i>PCR, qPCR &amp; Gels</button>
+          <button class="wf-pill" type="button" data-stage="4" aria-pressed="false" style="--dot: #6F7D1C;"><i></i>Plate Readers</button>
         </div>
 
         <div id="workflow-panel" class="workflow-panel" aria-live="polite">
           <div class="wf-col">
-            <h3>1. Culture &amp; Media Preparation</h3>
-            <p>Sterile media, consistent plate depth, and solid aseptic habits prevent cross-contamination before any downstream assay begins.</p>
+            <h3>Media &amp; Microbiology</h3>
+            <p>Core protocols for aseptic technique, preparing liquid media and agar plates, Gram staining, serial dilutions, and automated sterile plate pouring.</p>
           </div>
           <div class="wf-col">
-            <p class="wf-label">Paired Protocols &amp; Instruments</p>
+            <p class="wf-label">Documented Protocols &amp; Instruments</p>
             <ul class="wf-links">
               <li><a href="{{ '/protocols#1-aseptic-technique' | relative_url }}">Protocol 1: Aseptic Technique</a></li>
               <li><a href="{{ '/protocols#2-preparing-liquid-media' | relative_url }}">Protocols 2 &amp; 3: Liquid Media &amp; Agar Plates</a></li>
-              <li><a href="{{ '/protocols#9-serial-dilution-and-plate-counting' | relative_url }}">Protocol 9: Serial Dilution &amp; Plate Counting</a></li>
+              <li><a href="{{ '/protocols#8-gram-staining' | relative_url }}">Protocols 8 &amp; 9: Gram Staining &amp; Serial Dilution</a></li>
               <li><a href="{{ '/assets/audio-guides/#kreo-pourer' | relative_url }}">Instrument Audio: KREO Universal Plate Pourer (3:20)</a></li>
             </ul>
           </div>
           <div class="wf-col">
             <div class="wf-tip-box">
-              <h4>Critical Benchtop Habit</h4>
+              <h4>Benchtop Reminder</h4>
               <p>Cool autoclaved agar to 50–55 °C before adding antibiotics, and flush KREO tubing with hot water immediately after the last plate so agar never solidifies inside the line.</p>
             </div>
           </div>
@@ -1363,12 +1465,7 @@
           <li class="lab-card" style="--accent: #008473;">
             <div>
               <h3>Wax Worm Microbiomes &amp; Genomics</h3>
-              <p>Exploring how wax worm-associated microbial communities and genomic tools illuminate host-microbe interactions, adaptation, and experimental model systems.</p>
-              <div class="tech-tags" aria-label="Techniques used in Wax Worm Microbiomes">
-                <span class="tech-tag">Disruptor Genie</span>
-                <span class="tech-tag">16S Colony PCR</span>
-                <span class="tech-tag">Biolog A590</span>
-              </div>
+              <p>Explore how wax worm-associated microbial communities and genomic tools can be used to study host-microbe interactions, adaptation, and experimental model systems.</p>
             </div>
             <a class="card-link" href="{{ '/research' | relative_url }}">Explore research themes<span class="sr-only"> — Wax Worm Microbiomes and Genomics</span> &rarr;</a>
           </li>
@@ -1376,12 +1473,7 @@
           <li class="lab-card" style="--accent: #427E93;">
             <div>
               <h3>Fungal Genomics</h3>
-              <p>Investigating fungal diversity, genome-level variation, and the biological mechanisms that shape how fungi survive, interact, and evolve.</p>
-              <div class="tech-tags" aria-label="Techniques used in Fungal Genomics">
-                <span class="tech-tag">ITS Colony PCR</span>
-                <span class="tech-tag">Qubit 4 HS</span>
-                <span class="tech-tag">E-Gel System</span>
-              </div>
+              <p>Investigate fungal diversity, genome-level variation, and the biological mechanisms that shape how fungi survive, interact, and evolve.</p>
             </div>
             <a class="card-link" href="{{ '/research' | relative_url }}">Explore research themes<span class="sr-only"> — Fungal Genomics</span> &rarr;</a>
           </li>
@@ -1449,7 +1541,7 @@
       // Hero background animation pause/play (WCAG 2.2.2)
       if (heroSection && motionToggle) {
         const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const animatedNodes = Array.from(heroSection.querySelectorAll(".gen-helix, .gen-plasmid-a, .gen-plasmid-b, .gen-float-a, .gen-float-b"));
+        const animatedNodes = Array.from(heroSection.querySelectorAll('.hero-genetics [class^="gen-"]'));
         const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
         const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
         let savedPaused = null;
@@ -1540,37 +1632,37 @@
         }
       });
 
-      // Interactive "From Sample to Genome" Workflow Explorer
+      // Interactive Lab Techniques & Equipment Explorer (grouped by documented categories)
       const base = "{{ '' | relative_url }}".replace(/\/$/, "");
       const stages = [
         {
           accent: "#008473",
-          title: "1. Culture & Media Preparation",
-          why: "Sterile media, consistent plate depth, and solid aseptic habits prevent cross-contamination before any downstream assay begins.",
+          title: "Media & Microbiology",
+          why: "Core protocols for aseptic technique, preparing liquid media and agar plates, Gram staining, serial dilutions, and automated sterile plate pouring.",
           links: [
             { label: "Protocol 1: Aseptic Technique", href: base + "/protocols#1-aseptic-technique" },
             { label: "Protocols 2 & 3: Liquid Media & Agar Plates", href: base + "/protocols#2-preparing-liquid-media" },
-            { label: "Protocol 9: Serial Dilution & Plate Counting", href: base + "/protocols#9-serial-dilution-and-plate-counting" },
+            { label: "Protocols 8 & 9: Gram Staining & Serial Dilution", href: base + "/protocols#8-gram-staining" },
             { label: "Instrument Audio: KREO Universal Plate Pourer (3:20)", href: base + "/assets/audio-guides/#kreo-pourer" }
           ],
           tip: "Cool autoclaved agar to 50–55 °C before adding antibiotics, and flush KREO tubing with hot water immediately after the last plate so agar never solidifies inside the line."
         },
         {
           accent: "#D14905",
-          title: "2. Cell Harvest & Mechanical Lysis",
-          why: "Gentle refrigerated centrifugation collects intact microbial pellets, and high-speed bead beating breaks tough bacterial or fungal cell walls for DNA extraction.",
+          title: "Sample Preparation",
+          why: "Refrigerated multipurpose centrifugation for 15–30 mL cultures and high-speed microtube bead beating / homogenization.",
           links: [
             { label: "Equipment Tutorial: Eppendorf SpinPro 6 R Centrifuge", href: base + "/equipment-tutorials#eppendorf-spinpro-6-r-centrifuge" },
-            { label: "Instrument Audio: SpinPro 6 R (3:02)", href: base + "/assets/audio-guides/#spinpro-6r" },
-            { label: "Equipment Tutorial: Digital Disruptor Genie", href: base + "/equipment-tutorials#usa-scientific-digital-disruptor-genie" },
-            { label: "Instrument Audio: Disruptor Genie (3:13)", href: base + "/assets/audio-guides/#disruptor-genie" }
+            { label: "Instrument Audio: Eppendorf SpinPro 6 R (3:02)", href: base + "/assets/audio-guides/#spinpro-6r" },
+            { label: "Equipment Tutorial: USA Scientific Digital Disruptor Genie", href: base + "/equipment-tutorials#usa-scientific-digital-disruptor-genie" },
+            { label: "Instrument Audio: Digital Disruptor Genie (3:13)", href: base + "/assets/audio-guides/#disruptor-genie" }
           ],
           tip: "Always balance opposing centrifuge tubes by weight on a scale—never by eye—and never grease the SpinPro 6 R motor shaft or lift the Disruptor Genie by its head."
         },
         {
           accent: "#4156A1",
-          title: "3. DNA Concentration & Purity QC",
-          why: "Use microvolume UV-Vis absorbance (A260/280, A260/230) to check sample purity and dsDNA-specific fluorometry to measure exact concentration prior to PCR or sequencing.",
+          title: "Molecular Measurement",
+          why: "Microvolume UV-Vis spectrophotometry (A260/280, A260/230), 1X dsDNA High Sensitivity fluorometry, and gravimetric micropipette calibration.",
           links: [
             { label: "Protocol 10: Micropipette Calibration & Usage", href: base + "/protocols#10-micropipette-calibration-and-usage" },
             { label: "Instrument Audio: Implen NanoPhotometer NP80 (2:59)", href: base + "/assets/audio-guides/#implen-np80" },
@@ -1581,8 +1673,8 @@
         },
         {
           accent: "#CC0000",
-          title: "4. PCR, qPCR & Gel Verification",
-          why: "Amplify bacterial 16S or fungal ITS barcodes straight from colonies, detect genomic targets in ~25 minutes via magnetic induction qPCR, and confirm amplicon size on E-Gels.",
+          title: "PCR, qPCR & Gels",
+          why: "Standard PCR, 16S/ITS colony PCR, E-Gel agarose electrophoresis, restriction enzyme digests, and magnetic induction qPCR.",
           links: [
             { label: "Protocol 5: PCR Amplification", href: base + "/protocols#5-pcr-amplification" },
             { label: "Protocol 5a: 16S or ITS Colony PCR", href: base + "/protocols#5a-16s-or-its-colony-pcr" },
@@ -1593,13 +1685,13 @@
         },
         {
           accent: "#6F7D1C",
-          title: "5. Growth Kinetics & Phenotyping",
-          why: "Capture automated OD600 growth curves, lag phases, metabolic Biolog profiles (A590), and Gram staining morphology to connect genotype to phenotype.",
+          title: "Plate Readers",
+          why: "Automated kinetic OD600 growth curves, miniaturized endpoint/kinetic OD600 monitoring, and Biolog A590 absorbance reads.",
           links: [
-            { label: "Protocol 8: Gram Staining", href: base + "/protocols#8-gram-staining" },
-            { label: "Instrument Audio: BioTek LogPhase 600 (3:00)", href: base + "/assets/audio-guides/#logphase600" },
-            { label: "Instrument Audio: Cerillo Rayo Plate Reader (3:23)", href: base + "/assets/audio-guides/#cerillo-rayo" },
-            { label: "Instrument Audio: BioTek Synergy HT Biolog A590 (3:10)", href: base + "/assets/audio-guides/#synergy-ht" }
+            { label: "Instrument Audio: Agilent BioTek LogPhase 600 (3:00)", href: base + "/assets/audio-guides/#logphase600" },
+            { label: "Instrument Audio: Cerillo Rayo (Alto) Plate Reader (3:23)", href: base + "/assets/audio-guides/#cerillo-rayo" },
+            { label: "Instrument Audio: BioTek Synergy HT Biolog A590 (3:10)", href: base + "/assets/audio-guides/#synergy-ht" },
+            { label: "Equipment Tutorials: Plate Readers", href: base + "/equipment-tutorials#plate-readers" }
           ],
           tip: "Never exceed 150 µL per well in the LogPhase 600 (orbital shaking splashes seals), and never insert or remove the Cerillo Rayo microSD card while powered on."
         }
@@ -1620,8 +1712,8 @@
           }).join("");
           wfPanel.innerHTML =
             '<div class="wf-col"><h3>' + s.title + '</h3><p>' + s.why + '</p></div>' +
-            '<div class="wf-col"><p class="wf-label">Paired Protocols &amp; Instruments</p><ul class="wf-links">' + linksHtml + '</ul></div>' +
-            '<div class="wf-col"><div class="wf-tip-box"><h4>Critical Benchtop Habit</h4><p>' + s.tip + '</p></div></div>';
+            '<div class="wf-col"><p class="wf-label">Documented Protocols &amp; Instruments</p><ul class="wf-links">' + linksHtml + '</ul></div>' +
+            '<div class="wf-col"><div class="wf-tip-box"><h4>Benchtop Reminder</h4><p>' + s.tip + '</p></div></div>';
         }
         wfBtns.forEach(function (btn) {
           btn.addEventListener("click", function () {

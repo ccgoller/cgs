@@ -23,7 +23,7 @@ Search the live inventory spreadsheet and filter items by any text value. Select
 </div>
 
 <section class="inv-panel" aria-label="Inventory search controls">
-  <div class="inventory-controls" role="search">
+  <div class="inventory-controls" role="search" aria-label="Inventory search">
     <div class="inventory-control">
       <label class="inventory-label" for="inventorySearchInput">Search inventory (supports multiple keywords)</label>
       <input id="inventorySearchInput" class="inventory-input" type="search" placeholder="e.g., NaOH, Room 1515, Cabinet 1, SDS" autocomplete="off">

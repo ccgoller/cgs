@@ -287,25 +287,24 @@
       left: calc(100% - 1.05rem);
     }
 
-    /* ─── Engaging Black Hero with Subtle Genetic Animation & Highlights ── */
+    /* ─── Engaging NC State Red & Black Hero with Subtle Genetic Animation ── */
     .hero {
       position: relative;
       overflow: hidden;
       color: #ffffff;
-      background: linear-gradient(155deg, #040406 0%, #090A0E 60%, #0D0E13 100%);
-      border-bottom: 3px solid var(--brand-red);
+      background: linear-gradient(128deg, #CC0000 0%, #9E0000 44%, #45090E 76%, #141418 100%);
+      border-bottom: 4px solid #141418;
     }
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(circle at 82% 24%, rgba(204, 0, 0, 0.20) 0%, transparent 42%),
-        radial-gradient(circle at 12% 84%, rgba(45, 212, 191, 0.11) 0%, transparent 40%),
-        radial-gradient(circle at 52% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 36%),
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: auto, auto, auto, 32px 32px, 32px 32px;
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 86% 78%, rgba(10, 10, 14, 0.55) 0%, transparent 52%),
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: auto, auto, 30px 30px, 30px 30px;
       pointer-events: none;
     }
     .hero-genetics {
@@ -375,23 +374,23 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.3rem 0.85rem;
+      padding: 0.32rem 0.9rem;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 143, 147, 0.35);
+      background: rgba(17, 17, 22, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #FF8F93;
+      color: #ffffff;
     }
     .eyebrow::before {
       content: "";
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #FF4D52;
-      box-shadow: 0 0 10px rgba(255, 77, 82, 0.8);
+      background: #FF6B6F;
+      box-shadow: 0 0 8px rgba(255, 107, 111, 0.85);
     }
     .hero h1 {
       margin-top: 0.85rem;
@@ -400,6 +399,7 @@
       line-height: 1.06;
       letter-spacing: -0.025em;
       color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
     }
     .hero h1::after {
       content: "";
@@ -408,13 +408,13 @@
       height: 4px;
       margin-top: 0.75rem;
       border-radius: 999px;
-      background: linear-gradient(90deg, #CC0000 0%, #FF6B6F 65%, #5EEAD4 100%);
+      background: linear-gradient(90deg, #141418 0%, #FFFFFF 100%);
     }
     .hero p.lead {
       margin-top: 1rem;
       font-size: clamp(1rem, 1.7vw, 1.12rem);
       max-width: 38rem;
-      color: #E5E7EB;
+      color: #FFFFFF;
       line-height: 1.62;
     }
     .hero-actions {
@@ -436,24 +436,24 @@
       transition: transform 0.15s, background-color 0.15s, border-color 0.15s;
     }
     .hbtn.solid {
-      background: var(--brand-red);
-      color: #ffffff;
-      border: 1.5px solid var(--brand-red);
-      box-shadow: 0 6px 20px rgba(204, 0, 0, 0.42);
+      background: #ffffff;
+      color: #990000;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
     }
     .hbtn.solid:hover {
-      background: #990000;
-      border-color: #990000;
-      color: #ffffff;
+      background: #FAF9F7;
+      border-color: #FAF9F7;
+      color: #660000;
       transform: translateY(-1px);
     }
     .hbtn.ghost {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(17, 17, 22, 0.54);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
     }
     .hbtn.ghost:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(17, 17, 22, 0.82);
       border-color: #ffffff;
       color: #ffffff;
       transform: translateY(-1px);
@@ -462,17 +462,17 @@
     .hero-motion-btn:focus-visible,
     .hero-quick-link:focus-visible {
       outline-color: #ffffff;
-      box-shadow: 0 0 0 6px rgba(255, 143, 147, 0.42);
+      box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.45);
     }
     .stats {
       margin-top: 1.85rem;
       padding-top: 1.25rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
       display: flex;
       flex-wrap: wrap;
       gap: 1.15rem 2rem;
       font-size: 0.85rem;
-      color: #D1D5DB;
+      color: rgba(255, 255, 255, 0.95);
     }
     .stats div { display: flex; flex-direction: column; }
     .stats b {
@@ -498,28 +498,28 @@
       min-height: 36px;
       padding: 0.3rem 0.85rem;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(14, 15, 20, 0.85);
-      color: #F3F4F6;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(17, 17, 22, 0.72);
+      color: #FFFFFF;
       font: inherit;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
     .hero-motion-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(17, 17, 22, 0.92);
       border-color: #ffffff;
     }
 
-    /* Hero Right Benchtop Card (Obsidian Glass + Luminous Highlights) */
+    /* Hero Right Benchtop Card (Rich Charcoal-Black Anchor on Red Hero) */
     .hero-card {
-      background: rgba(18, 20, 26, 0.92);
+      background: rgba(20, 21, 26, 0.94);
       color: #F3F4F6;
       border-radius: var(--radius-lg);
       padding: 1.35rem 1.4rem;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top: 3px solid var(--brand-red);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid #CC0000;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }

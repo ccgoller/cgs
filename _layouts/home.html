@@ -77,25 +77,25 @@
     }
     :focus:not(:focus-visible) { outline: none; box-shadow: none; }
 
-    /* ─── Unified Sticky Header & Accessible Menus ──────────── */
+    /* ─── Unified Sticky Header & Emphasized Accessible Menus ── */
     .home-site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: saturate(1.6) blur(10px);
       -webkit-backdrop-filter: saturate(1.6) blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      border-bottom: 3px solid var(--brand-red);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
     }
     [data-theme="dark"] .home-site-header {
-      background: rgba(24, 24, 27, 0.95);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      background: rgba(24, 24, 27, 0.98);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
     }
     .home-site-nav {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0.6rem 1.25rem;
+      padding: 0.7rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -107,9 +107,9 @@
       align-items: center;
       gap: 0.6rem;
       color: var(--text);
-      font-size: 1rem;
+      font-size: 1.04rem;
       font-weight: 900;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       text-decoration: none;
       white-space: nowrap;
       min-height: 44px;
@@ -119,14 +119,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 2.25rem;
-      height: 2.25rem;
+      width: 2.3rem;
+      height: 2.3rem;
       border-radius: 9px;
       background: var(--brand-red);
       color: #ffffff;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 900;
       letter-spacing: -0.02em;
+      box-shadow: 0 2px 8px rgba(204, 0, 0, 0.25);
     }
     .logo-accent { color: var(--site-title-red); }
 
@@ -135,17 +136,17 @@
       align-items: center;
       gap: 0.4rem;
       min-height: 44px;
-      padding: 0.45rem 0.9rem;
+      padding: 0.45rem 0.95rem;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--border-control);
       background: var(--surface-card);
       color: var(--text);
       font: inherit;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-    .nav-mobile-toggle:hover { border-color: var(--brand-red); }
+    .nav-mobile-toggle:hover { border-color: var(--brand-red); color: var(--link-color); }
 
     .nav-panel {
       display: flex;
@@ -158,7 +159,7 @@
     .home-nav-links {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.45rem;
       list-style: none;
       margin: 0 auto;
     }
@@ -167,19 +168,21 @@
     .nav-menu > summary {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
       min-height: 44px;
-      padding: 0.45rem 0.85rem;
+      padding: 0.48rem 0.98rem;
       border-radius: var(--radius-pill);
-      border: 1.5px solid transparent;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-elevated);
       color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       text-decoration: none;
       cursor: pointer;
       list-style: none;
       white-space: nowrap;
-      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
     }
     .nav-menu > summary::-webkit-details-marker { display: none; }
     .nav-menu > summary::after {
@@ -197,46 +200,55 @@
     .home-nav-links > li > a:hover,
     .nav-menu > summary:hover,
     .nav-menu[open] > summary {
-      background: var(--nav-active-bg);
-      color: var(--nav-active-text);
-      border-color: var(--border-subtle);
+      background: var(--brand-red);
+      color: #ffffff;
+      border-color: var(--brand-red);
+      box-shadow: 0 4px 12px rgba(204, 0, 0, 0.24);
+      transform: translateY(-1px);
     }
     .nav-dropdown {
       list-style: none;
       position: absolute;
-      top: calc(100% + 0.4rem);
+      top: calc(100% + 0.5rem);
       left: 0;
-      min-width: 15.5rem;
-      padding: 0.45rem;
+      min-width: 16.5rem;
+      padding: 0.55rem;
       border-radius: var(--radius-md);
       background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-md);
+      border: 1.5px solid var(--border-subtle);
+      border-top: 3px solid var(--brand-red);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
       display: grid;
-      gap: 0.2rem;
+      gap: 0.28rem;
       z-index: 150;
+    }
+    [data-theme="dark"] .nav-dropdown {
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58);
     }
     .nav-dropdown.align-right { left: auto; right: 0; }
     .nav-dropdown a {
       display: flex;
       flex-direction: column;
-      gap: 0.1rem;
-      padding: 0.55rem 0.75rem;
+      gap: 0.12rem;
+      padding: 0.62rem 0.82rem;
       min-height: 44px;
       justify-content: center;
       border-radius: var(--radius-sm);
+      border-left: 3px solid transparent;
       color: var(--text);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
     }
     .nav-dropdown a small {
-      font-weight: 400;
-      font-size: 0.78rem;
+      font-weight: 500;
+      font-size: 0.79rem;
       color: var(--muted);
     }
     .nav-dropdown a:hover {
       background: var(--nav-active-bg);
+      border-left-color: var(--brand-red);
       color: var(--nav-active-text);
     }
 
@@ -287,7 +299,7 @@
       left: calc(100% - 1.05rem);
     }
 
-    /* ─── Engaging NC State Red & Black Hero with Subtle Genetic Animation ── */
+    /* ─── Clean NC State Red & Black Hero with Simple Genetics Animation ── */
     .hero {
       position: relative;
       overflow: hidden;
@@ -299,12 +311,9 @@
       content: "";
       position: absolute;
       inset: 0;
-      background-image:
-        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 86% 78%, rgba(10, 10, 14, 0.55) 0%, transparent 52%),
-        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-      background-size: auto, auto, 30px 30px, 30px 30px;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.07) 0%, transparent 44%),
+        radial-gradient(circle at 86% 78%, rgba(10, 10, 14, 0.5) 0%, transparent 56%);
       pointer-events: none;
     }
     .hero-genetics {
@@ -314,51 +323,27 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.98;
+      opacity: 0.92;
     }
     .gen-helix {
-      animation: heroHelixFlow 10s ease-in-out infinite alternate;
+      animation: heroHelixFlow 12s ease-in-out infinite alternate;
       will-change: transform;
     }
     .gen-plasmid-map {
-      animation: heroSpinSlow 28s linear infinite;
+      animation: heroSpinSlow 32s linear infinite;
       transform-origin: 0 0;
       will-change: transform;
-    }
-    .gen-chromosome {
-      animation: heroChromosomeDrift 9s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    .gen-seq-cursor {
-      animation: heroSeqScan 11s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    .gen-gel-bands {
-      animation: heroGelMigrate 6.5s ease-in-out infinite alternate;
-      will-change: transform, opacity;
     }
     .hero.hero-motion-paused .hero-genetics * {
       animation-play-state: paused !important;
     }
     @keyframes heroHelixFlow {
-      0% { transform: translate3d(-18px, 6px, 0); }
-      100% { transform: translate3d(22px, -8px, 0); }
+      0% { transform: translate3d(-16px, 5px, 0); }
+      100% { transform: translate3d(18px, -6px, 0); }
     }
     @keyframes heroSpinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
-    }
-    @keyframes heroChromosomeDrift {
-      0% { transform: translate3d(0, 0, 0) rotate(-3deg); }
-      100% { transform: translate3d(10px, -14px, 0) rotate(3deg); }
-    }
-    @keyframes heroSeqScan {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(252px, 0, 0); }
-    }
-    @keyframes heroGelMigrate {
-      0% { transform: translate3d(0, 0, 0); opacity: 0.78; }
-      100% { transform: translate3d(0, 12px, 0); opacity: 1; }
     }
     .hero-in {
       position: relative;
@@ -514,29 +499,29 @@
       border-color: #ffffff;
     }
 
-    /* Hero Right Benchtop Card (Rich Charcoal-Black Anchor on Red Hero) */
+    /* Hero Right Benchtop Card (Prominent Charcoal-Black Anchor on Red Hero) */
     .hero-card {
-      background: rgba(20, 21, 26, 0.94);
+      background: rgba(18, 19, 24, 0.96);
       color: #F3F4F6;
       border-radius: var(--radius-lg);
-      padding: 1.35rem 1.4rem;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top: 3px solid #CC0000;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      padding: 1.45rem 1.5rem;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-top: 4px solid #FF4D52;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .hero-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 0.95rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 1rem;
     }
     .hero-card-head h2 {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 900;
       color: #ffffff;
     }
@@ -544,36 +529,37 @@
       font-family: var(--font-mono);
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 0.2rem 0.65rem;
+      padding: 0.22rem 0.7rem;
       border-radius: var(--radius-pill);
-      background: rgba(94, 234, 212, 0.14);
+      background: rgba(94, 234, 212, 0.16);
       color: #5EEAD4;
-      border: 1px solid rgba(94, 234, 212, 0.35);
+      border: 1px solid rgba(94, 234, 212, 0.42);
     }
     .hero-quick-list {
       list-style: none;
       display: grid;
-      gap: 0.6rem;
+      gap: 0.68rem;
     }
     .hero-quick-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.75rem 0.9rem;
-      min-height: 52px;
+      padding: 0.82rem 0.95rem;
+      min-height: 54px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.075);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
       color: #ffffff;
       text-decoration: none;
-      transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+      transition: border-color 0.15s, background-color 0.15s, transform 0.15s, box-shadow 0.15s;
     }
     .hero-quick-link:hover {
       border-color: #FF8F93;
-      background: rgba(255, 107, 111, 0.12);
+      background: rgba(204, 0, 0, 0.26);
       color: #ffffff;
-      transform: translateX(2px);
+      transform: translateX(3px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
     }
     .hero-quick-link-body {
       display: flex;
@@ -582,22 +568,22 @@
       min-width: 0;
     }
     .hero-quick-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       display: grid;
       place-items: center;
       flex: none;
-      background: rgba(255, 107, 111, 0.16);
+      background: rgba(255, 107, 111, 0.2);
       color: #FF8F93;
     }
-    .hero-quick-icon.aqua { background: rgba(94, 234, 212, 0.14); color: #5EEAD4; }
-    .hero-quick-icon.blue { background: rgba(125, 211, 252, 0.14); color: #7DD3FC; }
-    .hero-quick-link strong { display: block; font-size: 0.92rem; line-height: 1.25; color: #ffffff; }
-    .hero-quick-link span.meta { display: block; font-size: 0.8rem; color: #D1D5DB; }
+    .hero-quick-icon.aqua { background: rgba(94, 234, 212, 0.16); color: #5EEAD4; }
+    .hero-quick-icon.blue { background: rgba(125, 211, 252, 0.16); color: #7DD3FC; }
+    .hero-quick-link strong { display: block; font-size: 0.94rem; line-height: 1.25; color: #ffffff; }
+    .hero-quick-link span.meta { display: block; font-size: 0.8rem; color: #E5E7EB; }
     .hero-quick-arrow { font-weight: 900; color: #FF8F93; flex: none; }
 
-    /* ─── Main Sections & Cards (Audio Guides Geometry) ─────── */
+    /* ─── Main Sections & Emphasized Cards (Audio Guides Geometry) ─ */
     .section { padding: clamp(2.5rem, 5vw, 3.75rem) 1.25rem; }
     .section-alt { background: var(--surface-elevated); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
     .section-inner { max-width: 1120px; margin: 0 auto; }
@@ -624,26 +610,29 @@
       font-size: 1rem;
     }
 
-    /* 4-Step Onboarding Cards */
+    /* 4-Step Onboarding & Research Cards */
     .step-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 1.1rem;
+      gap: 1.2rem;
       list-style: none;
     }
     .lab-card {
       position: relative;
       background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
+      border: 1.5px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 1.35rem 1.35rem 1.35rem 1.65rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.45rem 1.4rem 1.4rem 1.75rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 1rem;
       transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    [data-theme="dark"] .lab-card {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
     }
     .lab-card::before {
       content: "";
@@ -651,114 +640,143 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 6px;
+      width: 7px;
       background: var(--accent, var(--brand-red));
     }
     .lab-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
+      border-color: var(--accent, var(--brand-red));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      transform: translateY(-3px);
+    }
+    [data-theme="dark"] .lab-card:hover {
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
     }
     .card-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
     .step-badge {
       font-family: var(--font-mono);
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 0.2rem 0.65rem;
+      padding: 0.24rem 0.7rem;
       border-radius: var(--radius-pill);
       background: var(--surface-tint);
       color: var(--text);
+      border: 1px solid var(--border-subtle);
     }
     .step-badge.primary {
       background: var(--brand-red);
+      border-color: var(--brand-red);
       color: #ffffff;
     }
     .card-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       display: grid;
       place-items: center;
       background: var(--surface-elevated);
       color: var(--accent-ink, var(--link-color));
-      border: 1px solid var(--border-subtle);
+      border: 1.5px solid var(--border-subtle);
     }
     .lab-card h3 {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 900;
       line-height: 1.25;
       color: var(--text);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
-    .lab-card p { font-size: 0.92rem; color: var(--muted); }
+    .lab-card p { font-size: 0.93rem; color: var(--muted); }
     .card-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      font-size: 0.9rem;
-      font-weight: 700;
+      align-self: flex-start;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 800;
       color: var(--link-color);
-      text-decoration: underline;
-      min-height: 36px;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.92rem;
+      text-decoration: none;
+      min-height: 38px;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .card-link:hover {
+      background: var(--brand-red);
+      border-color: var(--brand-red);
+      color: #ffffff;
+      text-decoration: none;
     }
 
     /* Daily Benchtop Toolkit Sub-grid */
     .toolkit-header {
-      margin-top: 2rem;
-      margin-bottom: 0.9rem;
-      font-size: 1.05rem;
-      font-weight: 800;
+      margin-top: 2.2rem;
+      margin-bottom: 1rem;
+      font-size: 1.12rem;
+      font-weight: 900;
       color: var(--text);
     }
     .toolkit-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem;
+      gap: 1rem;
       list-style: none;
     }
     .toolkit-card {
       background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
+      border: 1.5px solid var(--border-subtle);
+      border-top: 3px solid var(--brand-red);
       border-radius: var(--radius-md);
-      padding: 1.05rem 1.15rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.2rem 1.25rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.85rem;
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
     }
-    .toolkit-card h4 { font-size: 0.98rem; font-weight: 800; color: var(--text); margin-bottom: 0.25rem; }
-    .toolkit-card p { font-size: 0.87rem; color: var(--muted); }
+    [data-theme="dark"] .toolkit-card {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+    }
+    .toolkit-card:hover {
+      border-color: var(--brand-red);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
+      transform: translateY(-3px);
+    }
+    .toolkit-card h4 { font-size: 1.02rem; font-weight: 900; color: var(--text); margin-bottom: 0.3rem; }
+    .toolkit-card p { font-size: 0.88rem; color: var(--muted); }
 
-    /* ─── Interactive Workflow Explorer (Audio Guides Pills) ── */
+    /* ─── Interactive Explorer (Audio Guides Pills) ─────────── */
     .workflow-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 1.25rem;
+      gap: 0.6rem;
+      margin-bottom: 1.35rem;
     }
     .wf-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       min-height: 44px;
-      padding: 0.5rem 1rem;
+      padding: 0.52rem 1.08rem;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--border-control);
       background: var(--surface-card);
       color: var(--text);
       font: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
     }
     .wf-pill i {
       width: 9px;
@@ -767,27 +785,35 @@
       background: var(--dot, var(--brand-red));
       flex: none;
     }
-    .wf-pill:hover { border-color: var(--brand-red); }
+    .wf-pill:hover {
+      border-color: var(--brand-red);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.09);
+    }
     .wf-pill[aria-pressed="true"] {
       background: var(--brand-red);
       border-color: var(--brand-red);
       color: #ffffff;
+      box-shadow: 0 4px 14px rgba(204, 0, 0, 0.28);
     }
     .wf-pill[aria-pressed="true"] i { background: #ffffff; }
 
     .workflow-panel {
       position: relative;
       background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-left: 6px solid var(--brand-red);
+      border: 1.5px solid var(--border-subtle);
+      border-left: 7px solid var(--brand-red);
       border-radius: var(--radius-lg);
-      padding: 1.5rem 1.6rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.6rem 1.7rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.35rem;
+      gap: 1.4rem;
     }
-    .wf-col h3 { font-size: 1.12rem; font-weight: 900; color: var(--text); margin-bottom: 0.45rem; }
+    [data-theme="dark"] .workflow-panel {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+    .wf-col h3 { font-size: 1.15rem; font-weight: 900; color: var(--text); margin-bottom: 0.45rem; }
     .wf-col p { font-size: 0.93rem; color: var(--muted); }
     .wf-label {
       font-size: 0.76rem;
@@ -800,20 +826,20 @@
     .wf-links {
       list-style: none;
       display: grid;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
     .wf-links a {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.91rem;
     }
     .wf-tip-box {
       background: var(--tint-red-bg);
       border: 1.5px solid var(--tint-red-border);
       border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
+      padding: 1.05rem 1.15rem;
     }
     .wf-tip-box h4 {
       font-size: 0.78rem;
@@ -829,37 +855,25 @@
     .research-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.15rem;
+      gap: 1.2rem;
       list-style: none;
     }
-    .tech-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.85rem;
-    }
-    .tech-tag {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: var(--radius-sm);
-      background: var(--surface-tint);
-      color: var(--text);
-    }
     .delftia-banner {
-      margin-top: 1.25rem;
+      margin-top: 1.35rem;
       background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-left: 6px solid var(--brand-red);
+      border: 1.5px solid var(--border-subtle);
+      border-left: 7px solid var(--brand-red);
       border-radius: var(--radius-lg);
-      padding: 1.4rem 1.5rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.5rem 1.6rem;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.35rem;
       flex-wrap: wrap;
+    }
+    [data-theme="dark"] .delftia-banner {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
     }
     .delftia-copy {
       display: flex;
@@ -873,20 +887,21 @@
       border-radius: var(--radius-sm);
       flex: none;
     }
-    .delftia-copy h3 { font-size: 1.18rem; font-weight: 900; margin-bottom: 0.3rem; }
+    .delftia-copy h3 { font-size: 1.2rem; font-weight: 900; margin-bottom: 0.3rem; }
     .delftia-copy p { font-size: 0.94rem; color: var(--muted); max-width: 38rem; }
     .delftia-action {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 46px;
-      padding: 0.65rem 1.25rem;
+      padding: 0.65rem 1.35rem;
       border-radius: var(--radius-pill);
       background: var(--brand-red);
       color: #ffffff;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
       flex: none;
+      box-shadow: 0 4px 12px rgba(204, 0, 0, 0.25);
     }
     .delftia-action:hover { background: var(--brand-red-dark); color: #ffffff; }
 
@@ -894,15 +909,20 @@
     .about-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+      gap: 1.1rem;
     }
     .about-card {
       background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
+      border: 1.5px solid var(--border-subtle);
+      border-top: 3px solid var(--brand-red);
       border-radius: var(--radius-md);
-      padding: 1.15rem 1.25rem;
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
-    .about-card h3 { font-size: 1rem; font-weight: 900; color: var(--text); margin-bottom: 0.25rem; }
+    [data-theme="dark"] .about-card {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+    }
+    .about-card h3 { font-size: 1.04rem; font-weight: 900; color: var(--text); margin-bottom: 0.3rem; }
     .about-card p { font-size: 0.9rem; color: var(--muted); }
 
     footer {
@@ -1058,178 +1078,51 @@
 
   <main id="main-content" tabindex="-1">
 
-    <!-- ── NC State Red & Black Hero with Molecular Genetics Animation ── -->
+    <!-- ── Clean NC State Red & Black Hero with Simple Genetics Animation ── -->
     <section id="hero-section" class="hero" aria-labelledby="hero-heading">
       <svg class="hero-genetics" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-        <!-- 1. Antiparallel DNA Double Helix with Purine/Pyrimidine Base-Pair Rungs -->
+        <!-- 1. Simple DNA Double Helix sweeping gently across the lower background -->
         <g class="gen-helix" stroke-linecap="round">
-          <!-- Sugar-phosphate backbone strand A (5' -> 3') -->
-          <path d="M-40 432 C 80 352, 200 352, 320 432 C 440 512, 560 512, 680 432 C 800 352, 920 352, 1040 432 C 1160 512, 1280 512, 1400 432 C 1460 392, 1500 392, 1540 432" stroke="#FF8F93" stroke-opacity="0.34" stroke-width="2.6" />
-          <!-- Sugar-phosphate backbone strand B (3' <- 5') -->
-          <path d="M-40 432 C 80 512, 200 512, 320 432 C 440 352, 560 352, 680 432 C 800 512, 920 512, 1040 432 C 1160 352, 1280 352, 1400 432 C 1460 472, 1500 472, 1540 432" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2.6" />
+          <path d="M-40 434 C 80 364, 200 364, 320 434 C 440 504, 560 504, 680 434 C 800 364, 920 364, 1040 434 C 1160 504, 1280 504, 1400 434 C 1460 399, 1500 399, 1540 434" stroke="#FF8F93" stroke-opacity="0.26" stroke-width="2.4" />
+          <path d="M-40 434 C 80 504, 200 504, 320 434 C 440 364, 560 364, 680 434 C 800 504, 920 504, 1040 434 C 1160 364, 1280 364, 1400 434 C 1460 469, 1500 469, 1540 434" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2.4" />
 
-          <!-- Complementary Watson-Crick base-pair rungs (two-part purine/pyrimidine + H-bond gap) -->
-          <g stroke-width="2.2">
-            <!-- Turn 1 (x=50..230) -->
-            <line x1="65" y1="386" x2="65" y2="426" stroke="#FF8F93" stroke-opacity="0.32" />
-            <line x1="65" y1="438" x2="65" y2="478" stroke="#5EEAD4" stroke-opacity="0.28" />
-            <line x1="115" y1="374" x2="115" y2="434" stroke="#7DD3FC" stroke-opacity="0.30" />
-            <line x1="115" y1="444" x2="115" y2="490" stroke="#FFFFFF" stroke-opacity="0.24" />
-            <line x1="165" y1="374" x2="165" y2="424" stroke="#FFFFFF" stroke-opacity="0.24" />
-            <line x1="165" y1="434" x2="165" y2="490" stroke="#FF8F93" stroke-opacity="0.32" />
-            <line x1="215" y1="386" x2="215" y2="436" stroke="#5EEAD4" stroke-opacity="0.28" />
-            <line x1="215" y1="446" x2="215" y2="478" stroke="#7DD3FC" stroke-opacity="0.30" />
-            <!-- Turn 2 (x=410..590) -->
-            <line x1="425" y1="386" x2="425" y2="428" stroke="#FFFFFF" stroke-opacity="0.24" />
-            <line x1="425" y1="438" x2="425" y2="478" stroke="#FF8F93" stroke-opacity="0.32" />
-            <line x1="475" y1="374" x2="475" y2="436" stroke="#5EEAD4" stroke-opacity="0.28" />
-            <line x1="475" y1="446" x2="475" y2="490" stroke="#7DD3FC" stroke-opacity="0.30" />
-            <line x1="525" y1="374" x2="525" y2="424" stroke="#FF8F93" stroke-opacity="0.32" />
-            <line x1="525" y1="434" x2="525" y2="490" stroke="#FFFFFF" stroke-opacity="0.24" />
-            <line x1="575" y1="386" x2="575" y2="434" stroke="#7DD3FC" stroke-opacity="0.30" />
-            <line x1="575" y1="444" x2="575" y2="478" stroke="#5EEAD4" stroke-opacity="0.28" />
-            <!-- Turn 3 (x=770..950) -->
-            <line x1="785" y1="386" x2="785" y2="426" stroke="#5EEAD4" stroke-opacity="0.30" />
-            <line x1="785" y1="436" x2="785" y2="478" stroke="#7DD3FC" stroke-opacity="0.30" />
-            <line x1="835" y1="374" x2="835" y2="436" stroke="#FF8F93" stroke-opacity="0.34" />
-            <line x1="835" y1="446" x2="835" y2="490" stroke="#FFFFFF" stroke-opacity="0.26" />
-            <line x1="885" y1="374" x2="885" y2="424" stroke="#7DD3FC" stroke-opacity="0.30" />
-            <line x1="885" y1="434" x2="885" y2="490" stroke="#5EEAD4" stroke-opacity="0.30" />
-            <line x1="935" y1="386" x2="935" y2="434" stroke="#FFFFFF" stroke-opacity="0.26" />
-            <line x1="935" y1="444" x2="935" y2="478" stroke="#FF8F93" stroke-opacity="0.34" />
-            <!-- Turn 4 (x=1130..1310) -->
-            <line x1="1145" y1="386" x2="1145" y2="428" stroke="#FF8F93" stroke-opacity="0.32" />
-            <line x1="1145" y1="438" x2="1145" y2="478" stroke="#FFFFFF" stroke-opacity="0.26" />
-            <line x1="1195" y1="374" x2="1195" y2="436" stroke="#7DD3FC" stroke-opacity="0.30" />
-            <line x1="1195" y1="446" x2="1195" y2="490" stroke="#5EEAD4" stroke-opacity="0.30" />
-            <line x1="1245" y1="374" x2="1245" y2="424" stroke="#5EEAD4" stroke-opacity="0.30" />
-            <line x1="1245" y1="434" x2="1245" y2="490" stroke="#7DD3FC" stroke-opacity="0.30" />
-            <line x1="1295" y1="386" x2="1295" y2="434" stroke="#FFFFFF" stroke-opacity="0.26" />
-            <line x1="1295" y1="444" x2="1295" y2="478" stroke="#FF8F93" stroke-opacity="0.32" />
-          </g>
+          <!-- Clean base-pair rungs -->
+          <g stroke-width="1.8">
+            <line x1="80" y1="388" x2="80" y2="480" stroke="#FFFFFF" stroke-opacity="0.16" />
+            <line x1="140" y1="378" x2="140" y2="490" stroke="#FF8F93" stroke-opacity="0.22" />
+            <line x1="200" y1="388" x2="200" y2="480" stroke="#FFFFFF" stroke-opacity="0.16" />
 
-          <!-- Phosphate backbone beads & polarity/base labels -->
-          <g fill="#FFFFFF" fill-opacity="0.35">
-            <circle cx="140" cy="372" r="3" />
-            <circle cx="140" cy="492" r="3" />
-            <circle cx="500" cy="372" r="3" />
-            <circle cx="500" cy="492" r="3" />
-            <circle cx="860" cy="372" r="3" />
-            <circle cx="860" cy="492" r="3" />
-            <circle cx="1220" cy="372" r="3" />
-            <circle cx="1220" cy="492" r="3" />
-          </g>
-          <g font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#FFFFFF" fill-opacity="0.26">
-            <text x="20" y="395">5&prime;</text>
-            <text x="20" y="476">3&prime;</text>
-            <text x="130" y="363">A&middot;T</text>
-            <text x="490" y="508">G&middot;C</text>
-            <text x="850" y="363">C&middot;G</text>
-            <text x="1210" y="508">T&middot;A</text>
+            <line x1="440" y1="388" x2="440" y2="480" stroke="#FF8F93" stroke-opacity="0.22" />
+            <line x1="500" y1="378" x2="500" y2="490" stroke="#FFFFFF" stroke-opacity="0.16" />
+            <line x1="560" y1="388" x2="560" y2="480" stroke="#FF8F93" stroke-opacity="0.22" />
+
+            <line x1="800" y1="388" x2="800" y2="480" stroke="#FFFFFF" stroke-opacity="0.16" />
+            <line x1="860" y1="378" x2="860" y2="490" stroke="#FF8F93" stroke-opacity="0.22" />
+            <line x1="920" y1="388" x2="920" y2="480" stroke="#FFFFFF" stroke-opacity="0.16" />
+
+            <line x1="1160" y1="388" x2="1160" y2="480" stroke="#FF8F93" stroke-opacity="0.22" />
+            <line x1="1220" y1="378" x2="1220" y2="490" stroke="#FFFFFF" stroke-opacity="0.16" />
+            <line x1="1280" y1="388" x2="1280" y2="480" stroke="#FF8F93" stroke-opacity="0.22" />
           </g>
         </g>
 
-        <!-- 2. Circular Plasmid Vector Map with Directional Gene ORFs, Promoter & Restriction Ticks -->
-        <g transform="translate(1258 134)">
+        <!-- 2. Simple Circular Plasmid in the top-right corner -->
+        <g transform="translate(1286 118)">
           <g class="gen-plasmid-map">
-            <!-- Double-stranded circular backbone -->
-            <circle cx="0" cy="0" r="96" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" />
-            <circle cx="0" cy="0" r="90" stroke="#FF8F93" stroke-opacity="0.26" stroke-width="1.4" />
-            <!-- Directional Gene ORF 1 (clockwise arc + arrowhead) -->
-            <path d="M 16 -95 A 96 96 0 0 1 94 -18" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="7" stroke-linecap="butt" />
-            <polygon points="94,-18 103,-27 86,-25" fill="#FFFFFF" fill-opacity="0.62" />
-            <!-- Directional Gene ORF 2 (counter-clockwise arc + arrowhead) -->
-            <path d="M 48 83 A 96 96 0 0 1 -78 56" stroke="#5EEAD4" stroke-opacity="0.46" stroke-width="7" stroke-linecap="butt" />
-            <polygon points="-78,56 -84,45 -68,48" fill="#5EEAD4" fill-opacity="0.52" />
-            <!-- Origin of replication (ori) dashed arc -->
-            <path d="M -90 -32 A 96 96 0 0 1 -36 -89" stroke="#7DD3FC" stroke-opacity="0.48" stroke-width="4.5" stroke-dasharray="6 4" />
-            <!-- Bent transcription promoter arrow -->
-            <path d="M -4 -96 L -4 -116 L 14 -116" stroke="#FF8F93" stroke-opacity="0.58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <polygon points="18,-116 11,-120 11,-112" fill="#FF8F93" fill-opacity="0.62" />
-            <!-- Restriction enzyme site ticks -->
-            <g stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round">
-              <line x1="0" y1="-103" x2="0" y2="-85" />
-              <line x1="103" y1="0" x2="85" y2="0" />
-              <line x1="0" y1="103" x2="0" y2="85" />
-              <line x1="-103" y1="0" x2="-85" y2="0" />
-              <line x1="72" y1="72" x2="60" y2="60" />
+            <circle cx="0" cy="0" r="88" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.6" />
+            <circle cx="0" cy="0" r="82" stroke="#FF8F93" stroke-opacity="0.2" stroke-width="1.2" />
+            <!-- Two simple directional gene arcs -->
+            <path d="M 14 -87 A 88 88 0 0 1 86 -16" stroke="#FFFFFF" stroke-opacity="0.44" stroke-width="5.5" stroke-linecap="butt" />
+            <polygon points="86,-16 94,-24 79,-22" fill="#FFFFFF" fill-opacity="0.48" />
+            <path d="M 42 77 A 88 88 0 0 1 -72 51" stroke="#5EEAD4" stroke-opacity="0.34" stroke-width="5.5" stroke-linecap="butt" />
+            <polygon points="-72,51 -77,41 -63,44" fill="#5EEAD4" fill-opacity="0.4" />
+            <!-- Clean restriction cut ticks -->
+            <g stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.5" stroke-linecap="round">
+              <line x1="0" y1="-94" x2="0" y2="-78" />
+              <line x1="94" y1="0" x2="78" y2="0" />
+              <line x1="0" y1="94" x2="0" y2="78" />
+              <line x1="-94" y1="0" x2="-78" y2="0" />
             </g>
-            <!-- Subtle ori & polarity notation -->
-            <text x="-66" y="-68" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#7DD3FC" fill-opacity="0.54">ori</text>
-            <text x="-18" y="4" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#FFFFFF" fill-opacity="0.28">dsDNA</text>
-          </g>
-        </g>
-
-        <!-- 3. Metaphase Chromosome (X-shaped Sister Chromatids with Centromere & G-Banding) -->
-        <g transform="translate(104 106) scale(0.92)">
-          <g class="gen-chromosome">
-            <!-- Left chromatid -->
-            <path d="M -24 -54 C -24 -64, -8 -64, -8 -54 L -4 -8 C -4 -2, -4 2, -4 8 L -14 56 C -16 66, -32 64, -30 54 L -18 6 C -16 0, -16 0, -18 -6 Z" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="2" fill="#FFFFFF" fill-opacity="0.06" />
-            <!-- Right chromatid -->
-            <path d="M 24 -54 C 24 -64, 8 -64, 8 -54 L 4 -8 C 4 -2, 4 2, 4 8 L 14 56 C 16 66, 32 64, 30 54 L 18 6 C 16 0, 16 0, 18 -6 Z" stroke="#FF8F93" stroke-opacity="0.36" stroke-width="2" fill="#FF8F93" fill-opacity="0.07" />
-            <!-- Centromere constriction -->
-            <circle cx="0" cy="0" r="6.5" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.8" fill="#141418" fill-opacity="0.45" />
-            <!-- Cytogenetic G-banding stripes -->
-            <g stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="3" stroke-linecap="round">
-              <line x1="-19" y1="-38" x2="-10" y2="-38" />
-              <line x1="-17" y1="-22" x2="-8" y2="-22" />
-              <line x1="10" y1="-38" x2="19" y2="-38" />
-              <line x1="8" y1="-22" x2="17" y2="-22" />
-              <line x1="-22" y1="24" x2="-11" y2="24" />
-              <line x1="-25" y1="40" x2="-14" y2="40" />
-              <line x1="11" y1="24" x2="22" y2="24" />
-              <line x1="14" y1="40" x2="25" y2="40" />
-            </g>
-          </g>
-        </g>
-
-        <!-- 4. Complementary DNA Sequence Track with Sliding Codon Reading Frame -->
-        <g transform="translate(575 26)">
-          <!-- Translucent reading-frame codon scanner -->
-          <g class="gen-seq-cursor">
-            <rect x="24" y="0" width="54" height="44" rx="6" fill="#5EEAD4" fill-opacity="0.14" stroke="#5EEAD4" stroke-opacity="0.44" stroke-width="1.4" />
-          </g>
-          <!-- Antiparallel nucleotide sequence -->
-          <text x="0" y="16" font-family="'Roboto Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#FFFFFF" fill-opacity="0.30">5&prime;&ndash;ATG CGA TTC GGC AAT CTG&ndash;3&prime;</text>
-          <text x="0" y="38" font-family="'Roboto Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#FF8F93" fill-opacity="0.34">3&prime;&ndash;TAC GCT AAG CCG TTA GAC&ndash;5&prime;</text>
-          <!-- Subtle hydrogen-bond vertical ticks -->
-          <g stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1">
-            <line x1="34" y1="21" x2="34" y2="26" /><line x1="46" y1="21" x2="46" y2="26" /><line x1="58" y1="21" x2="58" y2="26" />
-            <line x1="82" y1="21" x2="82" y2="26" /><line x1="94" y1="21" x2="94" y2="26" /><line x1="106" y1="21" x2="106" y2="26" />
-            <line x1="130" y1="21" x2="130" y2="26" /><line x1="142" y1="21" x2="142" y2="26" /><line x1="154" y1="21" x2="154" y2="26" />
-            <line x1="178" y1="21" x2="178" y2="26" /><line x1="190" y1="21" x2="190" y2="26" /><line x1="202" y1="21" x2="202" y2="26" />
-            <line x1="226" y1="21" x2="226" y2="26" /><line x1="238" y1="21" x2="238" y2="26" /><line x1="250" y1="21" x2="250" y2="26" />
-            <line x1="274" y1="21" x2="274" y2="26" /><line x1="286" y1="21" x2="286" y2="26" /><line x1="298" y1="21" x2="298" y2="26" />
-          </g>
-        </g>
-
-        <!-- 5. Agarose Gel Electrophoresis Slab (Loading Wells, DNA Ladder & Migrating Bands) -->
-        <g transform="translate(1254 306)">
-          <!-- Gel slab frame -->
-          <rect x="0" y="0" width="114" height="148" rx="8" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" fill="#141418" fill-opacity="0.24" />
-          <!-- 4 loading wells -->
-          <g fill="#FFFFFF" fill-opacity="0.28">
-            <rect x="12" y="10" width="16" height="5" rx="1.5" />
-            <rect x="37" y="10" width="16" height="5" rx="1.5" />
-            <rect x="62" y="10" width="16" height="5" rx="1.5" />
-            <rect x="87" y="10" width="16" height="5" rx="1.5" />
-          </g>
-          <!-- Migrating DNA fragments -->
-          <g class="gen-gel-bands" stroke-linecap="round">
-            <!-- Lane 1: DNA Ladder (logarithmic spacing) -->
-            <line x1="13" y1="30" x2="27" y2="30" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="2.6" />
-            <line x1="13" y1="42" x2="27" y2="42" stroke="#7DD3FC" stroke-opacity="0.50" stroke-width="2.4" />
-            <line x1="13" y1="57" x2="27" y2="57" stroke="#7DD3FC" stroke-opacity="0.60" stroke-width="3" />
-            <line x1="13" y1="76" x2="27" y2="76" stroke="#7DD3FC" stroke-opacity="0.48" stroke-width="2.4" />
-            <line x1="13" y1="99" x2="27" y2="99" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="2.2" />
-            <line x1="13" y1="124" x2="27" y2="124" stroke="#7DD3FC" stroke-opacity="0.38" stroke-width="2" />
-            <!-- Lane 2: Single PCR amplicon -->
-            <line x1="38" y1="62" x2="52" y2="62" stroke="#5EEAD4" stroke-opacity="0.68" stroke-width="3.6" />
-            <!-- Lane 3: Restriction digest double band -->
-            <line x1="63" y1="48" x2="77" y2="48" stroke="#FF8F93" stroke-opacity="0.64" stroke-width="3.2" />
-            <line x1="63" y1="94" x2="77" y2="94" stroke="#FF8F93" stroke-opacity="0.54" stroke-width="2.8" />
-            <!-- Lane 4: Amplicon band -->
-            <line x1="88" y1="62" x2="102" y2="62" stroke="#5EEAD4" stroke-opacity="0.68" stroke-width="3.6" />
           </g>
         </g>
       </svg>

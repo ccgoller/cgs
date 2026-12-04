@@ -303,10 +303,11 @@ nav.site-nav,
   color: var(--nav-link) !important;
   border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
   margin-right: 0.75rem;
-  min-height: 40px;
+  min-height: 42px;
   display: flex;
   align-items: center;
-  font-weight: 500;
+  font-weight: 700;
+  transition: background-color 0.15s, color 0.15s, padding-left 0.15s;
 }
 .nav-list .nav-list-link:hover,
 .nav-list .nav-list-link:focus {
@@ -321,11 +322,11 @@ nav.site-nav,
 .nav-list .nav-list-link.active,
 .nav-list .nav-list-link[aria-current="page"] {
   color: var(--nav-active-text) !important;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   position: relative;
   padding-left: 1.5rem;
-  border-left: 4px solid var(--brand-red);
+  border-left: 5px solid var(--brand-red);
   background-color: var(--nav-active-bg) !important;
 }
 .nav-list .nav-list-link.active::before,

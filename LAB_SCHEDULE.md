@@ -36,29 +36,29 @@ permalink: /schedule
       <tr>
         <th scope="row">Monday</th>
         <td><span class="open-slot">No sections scheduled</span></td>
-        <td><span class="course-slot"><span class="course-slot-tag">Course</span>MB360 — 10:00 AM – 12:25 PM</span></td>
+        <td><span class="course-slot"><span class="course-slot-tag">Course</span> MB360 — 10:00 AM – 12:25 PM</span></td>
       </tr>
       <tr>
         <th scope="row">Tuesday</th>
-        <td><span class="course-slot"><span class="course-slot-tag">Course</span>12:50 PM – 3:35 PM</span></td>
+        <td><span class="course-slot"><span class="course-slot-tag">Course</span> 12:50 PM – 3:35 PM</span></td>
         <td><span class="open-slot">No sections scheduled</span></td>
       </tr>
       <tr>
         <th scope="row">Wednesday</th>
-        <td><span class="course-slot"><span class="course-slot-tag">Course</span>12:50 PM – 3:35 PM</span></td>
+        <td><span class="course-slot"><span class="course-slot-tag">Course</span> 12:50 PM – 3:35 PM</span></td>
         <td>
-          <span class="course-slot"><span class="course-slot-tag">Course</span>MB360 — 10:00 AM – 12:25 PM</span>
-          <span class="course-slot"><span class="course-slot-tag">Course</span>1:30 PM – 4:15 PM</span>
+          <span class="course-slot"><span class="course-slot-tag">Course</span> MB360 — 10:00 AM – 12:25 PM</span>
+          <span class="course-slot"><span class="course-slot-tag">Course</span> 1:30 PM – 4:15 PM</span>
         </td>
       </tr>
       <tr>
         <th scope="row">Thursday</th>
-        <td><span class="course-slot"><span class="course-slot-tag">Course</span>12:50 PM – 3:35 PM</span></td>
-        <td><span class="course-slot"><span class="course-slot-tag">Course</span>1:30 PM – 4:15 PM</span></td>
+        <td><span class="course-slot"><span class="course-slot-tag">Course</span> 12:50 PM – 3:35 PM</span></td>
+        <td><span class="course-slot"><span class="course-slot-tag">Course</span> 1:30 PM – 4:15 PM</span></td>
       </tr>
       <tr>
         <th scope="row">Friday</th>
-        <td><span class="course-slot"><span class="course-slot-tag">Course</span>12:50 PM – 3:35 PM</span></td>
+        <td><span class="course-slot"><span class="course-slot-tag">Course</span> 12:50 PM – 3:35 PM</span></td>
         <td><span class="open-slot">No sections scheduled</span></td>
       </tr>
     </tbody>

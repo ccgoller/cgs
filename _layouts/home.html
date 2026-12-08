@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#CC0000" />
-  <title>{{ page.title | default: site.title }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}" />
-  <meta name="description" content="{{ page.description | default: site.description }}" />
   {% seo %}
   <script>
     (function () {
@@ -172,7 +170,7 @@
       min-height: 44px;
       padding: 0.48rem 0.98rem;
       border-radius: var(--radius-pill);
-      border: 1.5px solid var(--border-subtle);
+      border: 1.5px solid var(--border-control);
       background: var(--surface-elevated);
       color: var(--text);
       font-size: 0.92rem;
@@ -702,7 +700,7 @@
       font-weight: 800;
       color: var(--link-color);
       background: var(--surface-elevated);
-      border: 1.5px solid var(--border-subtle);
+      border: 1.5px solid var(--border-control);
       border-radius: var(--radius-pill);
       padding: 0.4rem 0.92rem;
       text-decoration: none;
@@ -960,7 +958,7 @@
         align-items: stretch;
         gap: 0.9rem;
       }
-      .nav-panel.is-open { display: flex; }
+      .nav-panel.is-open { display: flex; max-height: calc(100dvh - 4.5rem); overflow-y: auto; }
       .home-nav-links {
         flex-direction: column;
         align-items: stretch;
@@ -1316,11 +1314,11 @@
         <p class="section-sub">Select a category below to jump straight to documented SOPs, shared Thomas Hall instruments, and manufacturer-verified benchtop reminders.</p>
 
         <div class="workflow-pills" role="group" aria-label="Choose a protocol and equipment category">
-          <button class="wf-pill" type="button" data-stage="0" aria-pressed="true" style="--dot: #008473;"><i></i>Media &amp; Microbiology</button>
-          <button class="wf-pill" type="button" data-stage="1" aria-pressed="false" style="--dot: #D14905;"><i></i>Sample Preparation</button>
-          <button class="wf-pill" type="button" data-stage="2" aria-pressed="false" style="--dot: #4156A1;"><i></i>Molecular Measurement</button>
-          <button class="wf-pill" type="button" data-stage="3" aria-pressed="false" style="--dot: #CC0000;"><i></i>PCR, qPCR &amp; Gels</button>
-          <button class="wf-pill" type="button" data-stage="4" aria-pressed="false" style="--dot: #6F7D1C;"><i></i>Plate Readers</button>
+          <button class="wf-pill" type="button" data-stage="0" aria-pressed="true" style="--dot: #008473;"><i aria-hidden="true"></i>Media &amp; Microbiology</button>
+          <button class="wf-pill" type="button" data-stage="1" aria-pressed="false" style="--dot: #D14905;"><i aria-hidden="true"></i>Sample Preparation</button>
+          <button class="wf-pill" type="button" data-stage="2" aria-pressed="false" style="--dot: #4156A1;"><i aria-hidden="true"></i>Molecular Measurement</button>
+          <button class="wf-pill" type="button" data-stage="3" aria-pressed="false" style="--dot: #CC0000;"><i aria-hidden="true"></i>PCR, qPCR &amp; Gels</button>
+          <button class="wf-pill" type="button" data-stage="4" aria-pressed="false" style="--dot: #6F7D1C;"><i aria-hidden="true"></i>Plate Readers</button>
         </div>
 
         <div id="workflow-panel" class="workflow-panel" aria-live="polite">
@@ -1511,6 +1509,14 @@
             menu.open = false;
           }
         });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && navPanel && navToggle && navPanel.classList.contains("is-open")) {
+          navPanel.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+          navToggle.focus();
+        }
       });
 
       document.addEventListener("click", function (event) {

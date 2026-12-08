@@ -943,6 +943,9 @@
     /* ─── Responsive Navigation & Layout ────────────────────── */
     @media (max-width: 960px) {
       .hero-in { grid-template-columns: 1fr; }
+    }
+    /* Collapse nav before desktop pills overflow (WCAG 1.4.10 Reflow) */
+    @media (max-width: 1120px) {
       .nav-mobile-toggle { display: inline-flex; }
       .nav-panel {
         display: none;

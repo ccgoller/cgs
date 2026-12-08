@@ -182,6 +182,9 @@ body {
   height: auto !important;
   clip: auto !important;
   overflow: visible !important;
+  border: 0 !important;
+  margin: 0 !important;
+  font-size: 1rem !important;
 }
 .skip-to-main:focus,
 .skip-link-global:focus {
@@ -1402,4 +1405,53 @@ nav.site-nav,
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* ─── Accessibility report fixes ─────────────────────────────────── */
+/* Focus rings on red/dark surfaces: white ring with dark halo (WCAG 2.4.7 / 1.4.11) */
+.audio-hero :focus-visible,
+.rf-exit-bar :focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Site search dropdown: theme-aware colors in light and dark mode (WCAG 1.4.3) */
+.search-results {
+  background: var(--surface-card) !important;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+.search-no-result {
+  color: var(--text-muted) !important;
+}
+.search-result:hover,
+.search-result.active {
+  background-color: var(--nav-active-bg) !important;
+  color: var(--nav-active-text) !important;
+}
+.search-result-previews,
+.search-result-rel-url {
+  color: var(--text-muted) !important;
+  border-left-color: var(--border-subtle) !important;
+}
+.search-result-doc.search-result-doc-parent {
+  opacity: 1;
+  color: var(--text-muted);
+}
+
+/* Control borders, tracks and fills need >= 3:1 non-text contrast (WCAG 1.4.11) */
+.checklist-bar-track,
+.inventory-chart-track {
+  border: 1px solid var(--border-control);
+}
+[data-theme="dark"] .checklist-bar-fill,
+[data-theme="dark"] .inventory-chart-fill {
+  background: var(--brand-red-bright) !important;
+}
+[data-theme="dark"] .protocol-edit-link,
+[data-theme="dark"] .inv-details-panel,
+[data-theme="dark"] .course-slot {
+  border-color: var(--brand-red-bright) !important;
 }

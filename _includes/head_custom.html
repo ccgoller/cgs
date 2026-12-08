@@ -63,6 +63,40 @@
         siteSearch.setAttribute("aria-label", "Site search");
       }
 
+      // Column header scope for Markdown tables (WCAG 1.3.1)
+      document.querySelectorAll(".main-content table thead th").forEach(function (th) {
+        if (!th.hasAttribute("scope")) th.setAttribute("scope", "col");
+      });
+
+      // Site search: announce result counts politely (WCAG 4.1.3)
+      const searchInputEl = document.getElementById("search-input");
+      const searchResultsEl = document.getElementById("search-results");
+      if (searchInputEl && searchResultsEl) {
+        const searchStatus = document.createElement("div");
+        searchStatus.className = "sr-only";
+        searchStatus.setAttribute("role", "status");
+        searchStatus.setAttribute("aria-live", "polite");
+        searchResultsEl.parentNode.insertBefore(searchStatus, searchResultsEl);
+        new MutationObserver(function () {
+          if (!searchInputEl.value.trim()) { searchStatus.textContent = ""; return; }
+          const n = searchResultsEl.querySelectorAll(".search-result").length;
+          searchStatus.textContent = n ? n + (n === 1 ? " result found" : " results found") : "No results found";
+        }).observe(searchResultsEl, { childList: true, subtree: true });
+      }
+
+      // Mobile sidebar: expose controls relationship and close with Escape (WCAG 2.1.1)
+      const jtdMenuButton = document.getElementById("menu-button");
+      const jtdSiteNav = document.getElementById("site-nav");
+      if (jtdMenuButton && jtdSiteNav) {
+        jtdMenuButton.setAttribute("aria-controls", "site-nav");
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && jtdSiteNav.classList.contains("nav-open")) {
+            jtdMenuButton.click();
+            jtdMenuButton.focus();
+          }
+        });
+      }
+
       // Ensure scrollable table wrappers and code blocks are keyboard-accessible (WCAG 2.1.1)
       if (mainContent) {
         const seenTableLabels = Object.create(null);
@@ -142,7 +176,7 @@
       const currentPath = normalizeNavPath(window.location.pathname);
       document.querySelectorAll(".site-nav .nav-list-link").forEach(function (link) {
         const linkPath = normalizeNavPath(link.getAttribute("href") || link.href);
-        if (linkPath === currentPath) {
+        if (linkPath === currentPath || link.classList.contains("active")) {
           link.setAttribute("aria-current", "page");
         } else {
           link.removeAttribute("aria-current");

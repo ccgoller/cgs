@@ -167,7 +167,9 @@
 
       if (button) {
         button.addEventListener("click", function () {
-          setEnabled(!isEnabled(), false);
+          const turningOn = !isEnabled();
+          setEnabled(turningOn, false);
+          if (turningOn && exitBtn) exitBtn.focus();
         });
       }
       if (exitBtn) {

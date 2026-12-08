@@ -72,7 +72,7 @@ All organisms used in this course are **BSL-1** unless otherwise noted.
 
 | Role | Name | Contact |
 |---|---|---|
-| Professor | Dr. Claire L. Gordy | [clgordy@ncsu.edu](mailto:clgordy@ncsu.edu) |
+| Associate Professor | Dr. Claire L. Gordy | [clgordy@ncsu.edu](mailto:clgordy@ncsu.edu) |
 | Professor | Dr. Carlos C. Goller | [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu) · [919-513-3311](tel:+19195133311) |
 | Campus EHS | NC State EHS | [(919) 515-7915](tel:+19195157915) |
 | Campus Police / Emergency | NC State Police | [911](tel:911) or [(919) 515-3000](tel:+19195153000) |

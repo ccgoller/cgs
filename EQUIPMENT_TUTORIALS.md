@@ -335,7 +335,7 @@ Confirm the instrument model and software before selecting a protocol.
 
 ### BioTek Synergy HT Plate Reader
 
-*Multi-Mode Microplate Reader — Biolog Assay at A590* &nbsp;·&nbsp; *Manufacturer reference:* [Synergy Multi-Mode Readers (Agilent/BioTek)](https://www.agilent.com/en/product/microplate-readers-imagers/multimode-microplate-readers/synergy-multi-mode-readers)
+*Multi-Mode Microplate Reader — Biolog Assay at A590* &nbsp;·&nbsp; *Manufacturer reference:* [Synergy Multi-Mode Readers (Agilent/BioTek)](https://www.agilent.com/en/product/microplate-instrumentation/microplate-readers/multimode-microplate-readers)
 
 <div class="guide-box">
   <p class="guide-label">3-minute audio guide <span class="guide-time">3:10</span></p>

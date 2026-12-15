@@ -40,7 +40,7 @@ search:
 
 aux_links:
   "Audio Guides":
-    - "/cgs/assets/audio-guides/"
+    - "/assets/audio-guides/"
   "GitHub":
     - "https://github.com/ccgoller/cgs"
 aux_links_new_tab: false

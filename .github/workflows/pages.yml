@@ -46,6 +46,7 @@ jobs:
           mkdir -p _site/downloads
           python <<'PY'
           from pathlib import Path
+          import re
           import subprocess
 
           files = {
@@ -62,11 +63,20 @@ jobs:
                   return text
               return text[end + len("\n---\n"):]
 
+          def clean_markdown_for_download(text: str) -> str:
+              text = re.sub(r"^\s*\{%\s*include\s+download_links\.html[^%]*%\}\s*\n?", "", text, flags=re.MULTILINE)
+              text = re.sub(
+                  r"\{\{\s*'([^']*)'\s*\|\s*relative_url\s*\}\}",
+                  lambda m: "https://ccgoller.github.io/cgs/" + m.group(1).lstrip("/"),
+                  text,
+              )
+              return text.lstrip()
+
           downloads_dir = Path("_site/downloads")
 
           for source_name, slug in files.items():
               source_path = Path(source_name)
-              body = strip_front_matter(source_path.read_text(encoding="utf-8")).lstrip()
+              body = clean_markdown_for_download(strip_front_matter(source_path.read_text(encoding="utf-8")))
               markdown_path = downloads_dir / f"{slug}.md"
               markdown_path.write_text(body, encoding="utf-8")
 

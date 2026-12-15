@@ -1,0 +1,16 @@
+<nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    {% for link in site.aux_links %}
+      {% assign link_url = link.last | first | default: link.last %}
+      <li class="aux-nav-list-item">
+        <a href="{% if link_url contains '://' %}{{ link_url }}{% else %}{{ link_url | relative_url }}{% endif %}" class="site-button"
+          {% if site.aux_links_new_tab %}
+          target="_blank" rel="noopener noreferrer"
+          {% endif %}
+        >
+          {{ link.first }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

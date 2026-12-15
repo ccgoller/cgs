@@ -29,13 +29,30 @@ We recommend using **Benchling** (free for academics) or your institution's pref
 
 ## Using GitHub for Your ELN
 
-If you are keeping your ELN in Markdown, start by opening the CGs lab hub repository at [ccgoller/cgs](https://github.com/ccgoller/cgs). This repository contains the shared lab instructions, protocols, and ELN template that you should reference throughout the semester.
+If you are keeping your ELN in Markdown, follow our dedicated onboarding repository alongside the CGs lab hub:
 
-Use the CGs repository as your reference source, but keep your personal notebook entries in your own **private** repository or another TA-approved space rather than in this public site repository.
+<div class="guide-box">
+  <p class="guide-label">Step-by-Step GitHub ELN Onboarding Guide <span class="guide-time">ccgoller/eln</span></p>
+  <p>New to GitHub? Use our open-access <strong>Electronic Lab Notebooks (ELNs) in the Lab</strong> resource for step-by-step, point-and-click setup guides (GitHub web editor, VS Code, or GitHub Desktop — no coding experience required), ready-to-use Markdown templates, and a worked experiment entry.</p>
+  <p class="guide-links">
+    <a class="btn btn-primary" href="https://github.com/ccgoller/eln/tree/main">Open GitHub ELN Guide</a>
+    <a class="btn" href="https://github.com/ccgoller/eln/blob/main/student-guidelines/README.md">Student Guidelines</a>
+    <a class="btn" href="https://github.com/ccgoller/eln/blob/main/templates/example-experiment-entry.md">Worked Example Entry</a>
+  </p>
+</div>
+
+| Audience / Need | Resource in `ccgoller/eln` | What You'll Find |
+|---|---|---|
+| **Students** | [Student Guidelines](https://github.com/ccgoller/eln/blob/main/student-guidelines/README.md) | Step-by-step GitHub account & repo setup, folder/ISO file-naming structure, recording entries, and FAIR best practices |
+| **Templates & Examples** | [Templates & Evaluation Guide](https://github.com/ccgoller/eln/blob/main/templates/README.md) · [Worked Example](https://github.com/ccgoller/eln/blob/main/templates/example-experiment-entry.md) | Ready-to-use Markdown experiment, protocol, and weekly summary templates plus a sample lab entry |
+| **Instructors & TAs** | [Instructor Setup Guide](https://github.com/ccgoller/eln/blob/main/instructor-setup/README.md) | Course organization setup, template repositories, student provisioning, and grading rubrics |
+| **Troubleshooting** | [Frequently Asked Questions](https://github.com/ccgoller/eln/blob/main/FAQ.md) | Quick fixes for Git, SSH authentication, VS Code, file sizes, Markdown, and permissions |
+
+Use the CGs repository at [ccgoller/cgs](https://github.com/ccgoller/cgs) as your shared protocol reference source, and keep your personal notebook entries in your own **private** repository or another TA-approved space rather than in this public site repository.
 
 Recommended setup:
 
-1. Sign in to GitHub and open the CGs lab hub repository: `https://github.com/ccgoller/cgs`
+1. Walk through the [GitHub ELN Onboarding Guide (`ccgoller/eln`)](https://github.com/ccgoller/eln/tree/main) to set up GitHub, and keep [ccgoller/cgs](https://github.com/ccgoller/cgs) bookmarked for shared lab instructions and protocols.
 2. Create your own private ELN repository for the semester.
 3. Create a clear folder structure (for example: `notebooks/`, `data/`, and `images/`).
 4. Create one Markdown notebook file in `notebooks/` for each experiment or lab day.

@@ -126,7 +126,7 @@ Presenting your work helps you practice communicating science, get feedback, and
 - Practice a short overview and be ready to explain the poster in more depth, answer questions, and discuss limitations. Bring a way to take notes on feedback.
 - Add contact information or a QR code to a relevant paper, lab page, or contact page if useful.
 
-For scientific icons and poster design guidance, see [SciIcons](https://www.sciicons.com/#) and [Poster Scientist](https://www.posterscientist.com/).
+For scientific icons and poster design guidance, see [SciIcons](https://www.sciicons.com/) and [Poster Scientist](https://www.posterscientist.com/).
 
 ---
 
@@ -164,7 +164,7 @@ Reach out to graduate students, postdocs, or industry scientists for a 20-min co
 
 | Program Type | Where to Find | Deadline Window |
 |---|---|---|
-| NSF REU (Research Experiences for Undergraduates) | [nsf.gov/crssprgm/reu](https://www.nsf.gov/crssprgm/reu/) | Oct – Feb |
+| NSF REU (Research Experiences for Undergraduates) | [nsf.gov/funding/initiatives/reu](https://www.nsf.gov/funding/initiatives/reu) | Oct – Feb |
 | NIH Summer Internship (SIP) | [training.nih.gov](https://www.training.nih.gov/) | Nov – Mar |
 | Industry internships | Company career pages, Handshake | Rolling |
 | NOAA, CDC, USDA programs | Agency websites | Varies |
@@ -229,7 +229,7 @@ A biology degree opens many doors beyond academia.
 - [AAAS Science Careers](https://www.sciencecareers.org/)
 - [Nature Careers](https://www.nature.com/naturecareers)
 - [PhD Comics](https://phdcomics.com/) — for stress relief
-- [NC State Career Development Center](https://career.ncsu.edu/)
+- [NC State Career Development Center](https://careers.dasa.ncsu.edu/)
 
 ### On Campus
 - Undergraduate Research Office

@@ -21,15 +21,15 @@ permalink: /eln
 
 ## Platform Recommendation
 
-We recommend using **Benchling** (free for academics) or your institution's preferred ELN platform. Alternatively, a well-organised **Markdown workflow in a private GitHub repository** is acceptable for CGs lab undergraduate work.
+We recommend using **GitHub** (a Markdown workflow in a private repository) for your Electronic Lab Notebook paired with **Google Drive** for storing experimental data. Keep your dated Markdown notebook entries in GitHub and store raw or larger data files in Google Drive, linking directly to those data files from each notebook entry.
 
-> **Tip:** Ask your TA which platform your lab section is using before Week 1.
+> **Tip:** Confirm your lab section's GitHub repository and Google Drive data folder setup with your TA or instructor before Week 1.
 
 ---
 
 ## Using GitHub for Your ELN
 
-If you are keeping your ELN in Markdown, follow our dedicated onboarding repository alongside the CGs lab hub:
+Follow our dedicated onboarding repository alongside the CGs lab hub to set up your GitHub notebook:
 
 <div class="guide-box">
   <p class="guide-label">Step-by-Step GitHub ELN Onboarding Guide <span class="guide-time">ccgoller/eln</span></p>
@@ -68,7 +68,7 @@ YYYY-MM-DD_ExperimentTitle.md
 
 **Example:** `2026-09-02_BacterialTransformation.md`
 
-You may also keep related files such as gel images, raw data sheets, or analysis outputs in clearly labelled folders alongside each notebook entry.
+Keep lightweight summaries or figures in clearly labelled folders alongside each entry, and store raw or larger experimental data files (such as gel images, plate-reader exports, or spreadsheets) in **Google Drive** with a direct link in your Markdown entry.
 
 ---
 
@@ -119,7 +119,7 @@ Example:
 Include:
 - Raw data tables
 - Observations (colour, turbidity, colony morphology, etc.)
-- Gel images or photographs (attach/embed or reference file name)
+- Gel images, photographs, or raw data files (attach/embed, reference file name, or link to Google Drive)
 - Calculations shown step-by-step
 
 Example table:

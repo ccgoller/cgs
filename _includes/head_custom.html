@@ -139,6 +139,26 @@
             pre.setAttribute("tabindex", "0");
           }
         });
+
+        const codeCopyButtons = Array.from(mainContent.querySelectorAll("div.highlighter-rouge > button"));
+        if (codeCopyButtons.length > 0) {
+          const copyStatus = document.createElement("div");
+          copyStatus.className = "sr-only";
+          copyStatus.setAttribute("role", "status");
+          copyStatus.setAttribute("aria-live", "polite");
+          mainContent.appendChild(copyStatus);
+          codeCopyButtons.forEach(function (btn) {
+            btn.querySelectorAll("svg").forEach(function (svg) {
+              svg.setAttribute("aria-hidden", "true");
+            });
+            btn.addEventListener("click", function () {
+              copyStatus.textContent = "";
+              window.setTimeout(function () {
+                copyStatus.textContent = "Code copied to clipboard.";
+              }, 20);
+            });
+          });
+        }
       }
 
       const siteTitle = document.querySelector(".site-title");
@@ -202,7 +222,7 @@
           const protocolSections = headings.map(function (heading) {
             const category = heading.getAttribute("data-category") || "General";
             const titleText = heading.textContent.trim();
-            const card = document.createElement("section");
+            const card = document.createElement("article");
             card.className = "protocol-card";
             card.setAttribute("aria-labelledby", heading.id);
             card.setAttribute("data-category", category);
@@ -227,7 +247,7 @@
               if ((cur.tagName === "H2" || cur.tagName === "H3") && cur.id && protocolHeadingPattern.test(cur.textContent)) {
                 break;
               }
-              if (cur.tagName === "P" && cur.querySelector('a[href$="/cgs/"], a[href="/"]')) {
+              if (cur.tagName === "P" && cur.querySelector('a[href$="' + (siteBaseUrl || "") + '/"], a[href="/"]')) {
                 break;
               }
               siblings.push(cur);
@@ -287,7 +307,7 @@
           let activeCategory = "All";
           const categories = ["All"].concat(Array.from(new Set(protocolSections.map(function (s) { return s.category; }))));
 
-          const updateProtocolCurrentLink = function () {
+          const updateProtocolCurrentLink = function (revealHashCard) {
             const hash = (window.location.hash || "").replace(/^#/, "");
             let activeId = hash;
             try { activeId = decodeURIComponent(hash); } catch (e) { activeId = hash; }
@@ -299,7 +319,7 @@
                 link.removeAttribute("aria-current");
               }
             });
-            if (activeId) {
+            if (revealHashCard && activeId) {
               const hit = protocolSections.find(function (s) { return s.id === activeId; });
               if (hit) { hit.card.hidden = false; hit.setOpen(true); }
             }
@@ -344,7 +364,7 @@
                 ? filtered.length + " protocol" + (filtered.length === 1 ? "" : "s") + " matched" + catNote + "."
                 : filtered.length + " protocol" + (filtered.length === 1 ? "" : "s") + " listed" + catNote + ".";
 
-            updateProtocolCurrentLink();
+            updateProtocolCurrentLink(false);
           };
 
           if (catHost && categories.length > 2) {
@@ -396,10 +416,15 @@
             searchInput.focus();
             renderResults("");
           });
-          window.addEventListener("hashchange", updateProtocolCurrentLink);
+          window.addEventListener("hashchange", function () {
+            updateProtocolCurrentLink(true);
+          });
 
           if (protocolSections.length > 0) {
             renderResults("");
+            if (window.location.hash) {
+              updateProtocolCurrentLink(true);
+            }
           }
         }
       }
@@ -517,6 +542,7 @@
             countEl.textContent = "Progress: " + checkedCount + " of " + total + " completed (" + pct + "%)";
             fill.style.width = pct + "%";
             track.setAttribute("aria-valuenow", String(checkedCount));
+            track.setAttribute("aria-valuetext", checkedCount + " of " + total + " tasks completed (" + pct + "%)");
             doneNote.hidden = checkedCount < total;
             const nextState = {};
             checkboxes.forEach(function (c) {

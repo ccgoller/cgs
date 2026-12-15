@@ -7,6 +7,15 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23CC0000%22/%3E%3Cpath d=%22M9 18v-2a7 7 0 0 1 14 0v2%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3Crect x=%227%22 y=%2218%22 width=%224%22 height=%226%22 rx=%221.5%22 fill=%22white%22/%3E%3Crect x=%2221%22 y=%2218%22 width=%224%22 height=%226%22 rx=%221.5%22 fill=%22white%22/%3E%3C/svg%3E" />
   <meta name="description" content="3-minute audio walkthroughs and printable benchtop placards for shared instruments in Thomas Hall 1512 / 1503 (Gordy–Goller Lab, NC State University)." />
   <title>Thomas Hall 1512 / 1503 — Lab Instrument Audio Guides | Gordy–Goller Lab</title>
+  <script>
+    (function () {
+      var r = document.documentElement, t = null, f = null;
+      try { t = localStorage.getItem('cgs-theme'); f = localStorage.getItem('cgs-reading-focus'); } catch (e) {}
+      var pd = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      r.setAttribute('data-theme', (t === 'dark' || t === 'light') ? t : (pd ? 'dark' : 'light'));
+      if (f === 'true') r.setAttribute('data-reading-focus', 'true');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
@@ -762,28 +771,36 @@ html[data-reading-focus="true"] .thumb{display:none}
           cur=pl.querySelector('.cur'),dur=pl.querySelector('.dur'),sp=pl.querySelector('.speed');
     const PLAY=btn.innerHTML,PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
     let si=0;
+    const statusEl=document.getElementById('search-status');
     const syncSpeedLabel=()=>{
       const label=speeds[si]+'\u00d7';
       sp.textContent=label;
       sp.setAttribute('aria-label','Playback speed '+label+' for '+name+'. Activate to change speed');
     };
+    const syncSeekText=()=>{
+      seek.setAttribute('aria-valuetext',fmt(a.currentTime)+' of '+fmt(a.duration));
+    };
     syncSpeedLabel();
+    syncSeekText();
     btn.addEventListener('click',()=>{
       if(a.paused){document.querySelectorAll('.player audio').forEach(o=>{if(o!==a)o.pause();});a.play();}else a.pause();
     });
     a.addEventListener('play',()=>{btn.innerHTML=PAUSE;btn.setAttribute('aria-label','Pause audio guide for '+name);});
     a.addEventListener('pause',()=>{btn.innerHTML=PLAY;btn.setAttribute('aria-label','Play audio guide for '+name);});
-    a.addEventListener('loadedmetadata',()=>{dur.textContent=fmt(a.duration);});
+    a.addEventListener('loadedmetadata',()=>{dur.textContent=fmt(a.duration);syncSeekText();});
     a.addEventListener('timeupdate',()=>{
       const p=a.duration?a.currentTime/a.duration*100:0;seek.value=p;seek.style.setProperty('--p',p+'%');cur.textContent=fmt(a.currentTime);
-      seek.setAttribute('aria-valuetext',fmt(a.currentTime)+' of '+fmt(a.duration));
+      syncSeekText();
     });
     seek.addEventListener('input',()=>{
       seek.style.setProperty('--p',seek.value+'%');
-      if(a.duration){a.currentTime=seek.value/100*a.duration;}
-      else{a.preload='metadata';a.addEventListener('loadedmetadata',()=>{a.currentTime=seek.value/100*a.duration;},{once:true});a.load();}
+      if(a.duration){a.currentTime=seek.value/100*a.duration;syncSeekText();}
+      else{a.preload='metadata';a.addEventListener('loadedmetadata',()=>{a.currentTime=seek.value/100*a.duration;syncSeekText();},{once:true});a.load();}
     });
-    sp.addEventListener('click',()=>{si=(si+1)%speeds.length;a.playbackRate=speeds[si];syncSpeedLabel();});
+    sp.addEventListener('click',()=>{
+      si=(si+1)%speeds.length;a.playbackRate=speeds[si];syncSpeedLabel();
+      if(statusEl) statusEl.textContent='Playback speed '+speeds[si]+'\u00d7 for '+name+'.';
+    });
   });
 
   // search filter with screen-reader status announcement
@@ -814,7 +831,11 @@ html[data-reading-focus="true"] .thumb{display:none}
     if(restore&&rfBtn) rfBtn.focus();
   }
   setRF(savedF==='true',false);
-  if(rfBtn)rfBtn.addEventListener('click',()=>setRF(root.getAttribute('data-reading-focus')!=='true',false));
+  if(rfBtn)rfBtn.addEventListener('click',()=>{
+    const turningOn=root.getAttribute('data-reading-focus')!=='true';
+    setRF(turningOn,false);
+    if(turningOn&&rfExit) rfExit.focus();
+  });
   if(rfExit)rfExit.addEventListener('click',()=>setRF(false,true));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.getAttribute('data-reading-focus')==='true')setRF(false,true);});
 

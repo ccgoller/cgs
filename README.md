@@ -1,7 +1,7 @@
 ---
 layout: default
 title: About This Hub
-nav_order: 11
+nav_order: 12
 permalink: /about
 ---
 # CGs Lab — Onboarding Hub
@@ -19,6 +19,7 @@ Welcome to the **Gordy–Goller Lab** teaching repository. This hub brings toget
 - **Complete required safety training** in the [Safety Training Checklist]({{ '/safety' | relative_url }}) before handling equipment or samples.
 - **Review lab meeting times and expectations** in the [Lab Availability]({{ '/schedule' | relative_url }}) schedule.
 - **Set up your records early** with the [Electronic Lab Notebook Template]({{ '/eln' | relative_url }}) and the [GitHub ELN Onboarding Guide](https://github.com/ccgoller/eln/tree/main).
+- **Look up unfamiliar wet-lab, safety, or ELN terms** in the interactive [Onboarding Glossary]({{ '/glossary' | relative_url }}).
 - **Prepare for core techniques** with the [Common Protocols guide]({{ '/protocols' | relative_url }}).
 - **Learn instrument basics and care** with the [Equipment Tutorials]({{ '/equipment-tutorials' | relative_url }}) and [3-Minute Audio Guides]({{ '/assets/audio-guides/' | relative_url }}).
 - **Plan your growth as a scientist** with the [Professional Development resources]({{ '/professional-development' | relative_url }}).
@@ -30,9 +31,10 @@ Welcome to the **Gordy–Goller Lab** teaching repository. This hub brings toget
 1. Read the [Safety Training Checklist]({{ '/safety' | relative_url }}) and complete every required training.
 2. Check the [Lab Availability]({{ '/schedule' | relative_url }}) schedule for course times and the live calendar.
 3. Build your notebook structure using the [Electronic Lab Notebook Template]({{ '/eln' | relative_url }}) and the step-by-step [GitHub ELN Onboarding Guide](https://github.com/ccgoller/eln/tree/main).
-4. Review the [Common Protocols guide]({{ '/protocols' | relative_url }}) before your first wet-lab session.
-5. Review the [Equipment Tutorials]({{ '/equipment-tutorials' | relative_url }}) and [3-Minute Audio Guides]({{ '/assets/audio-guides/' | relative_url }}) before using shared instruments.
-6. Use the [Professional Development resources]({{ '/professional-development' | relative_url }}) to set goals for the semester.
+4. Review unfamiliar safety, ELN, and instrument terminology using the [Onboarding Glossary]({{ '/glossary' | relative_url }}).
+5. Review the [Common Protocols guide]({{ '/protocols' | relative_url }}) before your first wet-lab session.
+6. Review the [Equipment Tutorials]({{ '/equipment-tutorials' | relative_url }}) and [3-Minute Audio Guides]({{ '/assets/audio-guides/' | relative_url }}) before using shared instruments.
+7. Use the [Professional Development resources]({{ '/professional-development' | relative_url }}) to set goals for the semester.
 
 ---
 

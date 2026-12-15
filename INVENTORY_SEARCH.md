@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Inventory Search
-nav_order: 7
+nav_order: 8
 permalink: /inventory
 ---
 # Inventory Search
@@ -226,6 +226,8 @@ Search the live inventory spreadsheet and filter items by any text value. Select
       });
     };
 
+    const getScrollBehavior = () => (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
     const showDetails = (record, triggerEl) => {
       lastDetailTrigger = triggerEl || document.activeElement;
       const itemName = getRecordName(record);
@@ -241,7 +243,7 @@ Search the live inventory spreadsheet and filter items by any text value. Select
         detailGrid.append(dt, dd);
       });
       detailPanel.hidden = false;
-      detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      detailPanel.scrollIntoView({ behavior: getScrollBehavior(), block: "nearest" });
       detailTitle.focus();
     };
 
@@ -494,6 +496,7 @@ Search the live inventory spreadsheet and filter items by any text value. Select
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "inventory-chart-row";
+        btn.setAttribute("aria-label", `${item.name}: ${formatTotal(item.total)} (${valLabel}). Filter inventory by ${gKey}`);
         btn.title = `Filter inventory by ${gKey}: ${item.name}`;
         btn.innerHTML = `<span class="inventory-chart-name"></span><span class="inventory-chart-track" aria-hidden="true"><span class="inventory-chart-fill" style="width:${(item.total / maxVal) * 100}%"></span></span><span class="inventory-chart-total">${formatTotal(item.total)}</span>`;
         btn.querySelector(".inventory-chart-name").textContent = item.name;
@@ -501,7 +504,7 @@ Search the live inventory spreadsheet and filter items by any text value. Select
           columnSelect.value = gKey;
           searchInput.value = item.name === "(Blank)" ? "" : item.name;
           applyFilter();
-          searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          searchInput.scrollIntoView({ behavior: getScrollBehavior(), block: "center" });
           searchInput.focus();
         });
         li.appendChild(btn);
@@ -591,6 +594,8 @@ Search the live inventory spreadsheet and filter items by any text value. Select
         thead.replaceChildren();
         tbody.innerHTML = '<tr><td class="inventory-empty">Could not load sheet data. Ensure the sheet is shared for public viewing.</td></tr>';
         meta.textContent = "Inventory load failed.";
+        chartSummary.textContent = "Chart unavailable because inventory data could not be loaded.";
+        chartList.innerHTML = '<li class="inventory-empty">Chart unavailable.</li>';
         console.error(err);
       } finally {
         refreshButton.disabled = false;

@@ -11,6 +11,8 @@ permalink: /safety
 
 {% include download_links.html markdown_url="/downloads/safety-training-checklist.md" pdf_url="/downloads/safety-training-checklist.pdf" %}
 
+> **New to lab terminology?** Browse the [Onboarding Glossary]({{ '/glossary' | relative_url }}) for safety, ELN, and equipment definitions.
+
 <div id="safety-checklist-progress" class="checklist-progress"></div>
 
 ---

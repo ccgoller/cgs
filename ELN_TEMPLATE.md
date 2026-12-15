@@ -23,7 +23,7 @@ permalink: /eln
 
 We recommend using **GitHub** (a Markdown workflow in a private repository) for your Electronic Lab Notebook paired with **Google Drive** for storing experimental data. Keep your dated Markdown notebook entries in GitHub and store raw or larger data files in Google Drive, linking directly to those data files from each notebook entry.
 
-> **Tip:** Confirm your lab section's GitHub repository and Google Drive data folder setup with your TA or instructor before Week 1.
+> **Tip:** Confirm your lab section's GitHub repository and Google Drive data folder setup with your TA or instructor before Week 1. New to lab or data terms? Keep the [Onboarding Glossary]({{ '/glossary' | relative_url }}) open while drafting your first entry.
 
 ---
 

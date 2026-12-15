@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Contact Us
-nav_order: 12
+nav_order: 13
 permalink: /contact
 ---
 # Contact Us

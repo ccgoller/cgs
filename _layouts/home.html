@@ -1072,6 +1072,7 @@
                 <li><a href="{{ '/schedule' | relative_url }}">Lab Availability<small>Course times &amp; live calendar</small></a></li>
                 <li><a href="{{ '/eln' | relative_url }}">Electronic Lab Notebook<small>GitHub ELN, Google Drive data &amp; template</small></a></li>
                 <li><a href="https://github.com/ccgoller/eln/tree/main" target="_blank" rel="noopener noreferrer">GitHub ELN Onboarding Guide<span class="sr-only"> (opens in a new tab)</span><small>Step-by-step student &amp; TA GitHub setup</small></a></li>
+                <li><a href="{{ '/glossary' | relative_url }}">Onboarding Glossary<small>36 searchable lab, safety &amp; ELN terms</small></a></li>
               </ul>
             </details>
           </li>
@@ -1536,6 +1537,13 @@
             </div>
             <a class="card-link" href="{{ '/professional-development' | relative_url }}">Explore resources<span class="sr-only"> — Professional Development</span> &rarr;</a>
           </li>
+          <li class="toolkit-card">
+            <div>
+              <h4>Onboarding Glossary</h4>
+              <p>Search 36 lab safety, ELN, microbiology, molecular genetics, and instrument terms or self-quiz in Study mode.</p>
+            </div>
+            <a class="card-link" href="{{ '/glossary' | relative_url }}">Browse 36 terms<span class="sr-only"> — Onboarding Glossary</span> &rarr;</a>
+          </li>
         </ul>
       </div>
     </section>
@@ -1555,7 +1563,8 @@
           <button class="wf-pill" type="button" data-stage="4" aria-pressed="false" style="--dot: #6F7D1C;"><i aria-hidden="true"></i>Plate Readers</button>
         </div>
 
-        <div id="workflow-panel" class="workflow-panel" aria-live="polite">
+        <p id="workflow-status" class="sr-only" role="status" aria-live="polite"></p>
+        <div id="workflow-panel" class="workflow-panel">
           <div class="wf-col">
             <h3>Media &amp; Microbiology</h3>
             <p>Core protocols for aseptic technique, preparing liquid media and agar plates, Gram staining, serial dilutions, and automated sterile plate pouring.</p>
@@ -1831,9 +1840,10 @@
       ];
 
       const wfPanel = document.getElementById("workflow-panel");
+      const wfStatus = document.getElementById("workflow-status");
       const wfBtns = Array.from(document.querySelectorAll(".wf-pill"));
       if (wfPanel && wfBtns.length) {
-        function renderStage(idx) {
+        function renderStage(idx, announce) {
           const s = stages[idx];
           if (!s) return;
           wfBtns.forEach(function (btn, i) {
@@ -1847,10 +1857,13 @@
             '<div class="wf-col"><h3>' + s.title + '</h3><p>' + s.why + '</p></div>' +
             '<div class="wf-col"><p class="wf-label">Documented Protocols &amp; Instruments</p><ul class="wf-links">' + linksHtml + '</ul></div>' +
             '<div class="wf-col"><div class="wf-tip-box"><h4>Benchtop Reminder</h4><p>' + s.tip + '</p></div></div>';
+          if (announce && wfStatus) {
+            wfStatus.textContent = "Showing " + s.title + " protocols and shared instruments.";
+          }
         }
         wfBtns.forEach(function (btn) {
           btn.addEventListener("click", function () {
-            renderStage(Number(btn.getAttribute("data-stage")));
+            renderStage(Number(btn.getAttribute("data-stage")), true);
           });
         });
       }

@@ -1115,10 +1115,15 @@ nav.site-nav,
 .main-content ol.ed-references li::before {
   content: none !important;
 }
+.ed-ref-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
 .ed-ref-tag {
   display: inline-flex;
   align-items: center;
-  margin-bottom: 0.35rem;
   padding: 0.16rem 0.6rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);

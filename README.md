@@ -54,6 +54,10 @@ Investigate fungal diversity, genome-level variation, and the biological mechani
 
 Study *Delftia* species through questions in microbial ecology, genetics, and functional traits, with opportunities to connect genomic data to laboratory observations. [Explore the research page]({{ '/research' | relative_url }}).
 
+### Educational Research
+
+Explore discipline-based biology education scholarship by Dr. Claire L. Gordy and Dr. Carlos C. Goller focusing on mentoring, case studies, and POGIL & guided-inquiry learning, along with selected publications on the [Research page]({{ '/research#educational-research' | relative_url }}).
+
 ---
 
 ## About the Lab

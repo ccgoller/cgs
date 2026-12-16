@@ -1064,6 +1064,74 @@ nav.site-nav,
   background: var(--brand-red-dark);
   border-color: var(--brand-red-dark);
 }
+.ed-research-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 1rem 0 1.5rem;
+}
+.ed-research-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 6px solid var(--ed-accent, var(--brand-red));
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-sm);
+}
+.ed-research-card h3 {
+  margin: 0 !important;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+.ed-research-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.main-content ol.ed-references {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0.85rem 0 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.main-content ol.ed-references li {
+  margin: 0 !important;
+  padding: 0.85rem 1.05rem !important;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--border-control);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  font-size: 0.91rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.main-content ol.ed-references li::before {
+  content: none !important;
+}
+.ed-ref-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  padding: 0.16rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ed-ref-citation {
+  display: block;
+}
 
 /* ─── 11. Inventory Search (Accessible Controls & Audio Guides Style) ─ */
 .inv-top-actions {

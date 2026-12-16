@@ -890,7 +890,7 @@
     /* ─── Research Section ──────────────────────────────────── */
     .research-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 1.2rem;
       list-style: none;
     }
@@ -1593,7 +1593,7 @@
       <div class="section-inner">
         <p class="section-eyebrow">Research-Integrated Teaching</p>
         <h2 class="section-title" id="research-heading">Active Research Themes</h2>
-        <p class="section-sub">Our teaching environment is shaped by real research questions spanning microbiology, genomics, and host-associated systems.</p>
+        <p class="section-sub">Our teaching environment is shaped by real research questions spanning microbiology, genomics, host-associated systems, and biology education.</p>
 
         <ul class="research-grid">
           <li class="lab-card" style="--accent: #008473;">
@@ -1610,6 +1610,14 @@
               <p>Investigate fungal diversity, genome-level variation, and the biological mechanisms that shape how fungi survive, interact, and evolve.</p>
             </div>
             <a class="card-link" href="{{ '/research' | relative_url }}">Explore research themes<span class="sr-only"> — Fungal Genomics</span> &rarr;</a>
+          </li>
+
+          <li class="lab-card" style="--accent: #CC0000;">
+            <div>
+              <h3>Educational Research</h3>
+              <p>Discover Dr. Gordy and Dr. Goller&rsquo;s biology education scholarship on mentoring, case studies, and POGIL &amp; guided-inquiry learning, with selected references.</p>
+            </div>
+            <a class="card-link" href="{{ '/research#educational-research' | relative_url }}">Explore educational research<span class="sr-only"> — Mentoring, Case Studies, and POGIL</span> &rarr;</a>
           </li>
         </ul>
 

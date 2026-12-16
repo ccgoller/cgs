@@ -56,7 +56,7 @@ Study *Delftia* species through questions in microbial ecology, genetics, and fu
 
 ### Educational Research
 
-Explore discipline-based biology education scholarship by Dr. Claire L. Gordy and Dr. Carlos C. Goller focusing on mentoring, case studies, and POGIL & guided-inquiry learning, along with selected publications on the [Research page]({{ '/research#educational-research' | relative_url }}).
+Explore discipline-based biology education scholarship by Dr. Claire L. Gordy and Dr. Carlos C. Goller focusing on mentoring, faculty development, case studies, POGIL & guided-inquiry learning, and bioinformatics education (KBase, MAGs, and student-mentored genome announcements), along with selected publications on the [Research page]({{ '/research#educational-research' | relative_url }}).
 
 ---
 

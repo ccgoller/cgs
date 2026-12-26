@@ -75,25 +75,115 @@
     }
     :focus:not(:focus-visible) { outline: none; box-shadow: none; }
 
-    /* ─── Unified Sticky Header & Emphasized Accessible Menus ── */
+    /* ─── Institutional Utility Bar & Modern Sticky Header ──── */
+    html[data-reading-focus="true"] .home-topbar {
+      display: none !important;
+    }
+    .home-topbar {
+      background: #141418;
+      color: #F3F4F6;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.8rem;
+    }
+    .home-topbar-in {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.34rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      flex-wrap: wrap;
+    }
+    .home-topbar-id {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #E5E7EB;
+    }
+    .home-topbar-id strong {
+      color: #FFFFFF;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+    }
+    .home-topbar-sep {
+      color: #FF8F93;
+      font-weight: 900;
+      user-select: none;
+    }
+    .home-topbar-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .home-topbar .reading-focus-inline-btn {
+      min-height: 36px;
+      padding: 0.24rem 0.78rem;
+      font-size: 0.78rem;
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+    .home-topbar .reading-focus-inline-btn:hover,
+    .home-topbar .reading-focus-inline-btn[aria-pressed="true"] {
+      background: var(--brand-red);
+      border-color: var(--brand-red);
+      color: #FFFFFF;
+    }
+    .home-topbar .theme-toggle {
+      min-height: 36px;
+      padding: 0.22rem 0.7rem 0.22rem 0.4rem;
+      font-size: 0.78rem;
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+    .home-topbar .theme-toggle:hover {
+      border-color: #FF8F93;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .home-topbar .theme-toggle-track {
+      background: #6B7280;
+    }
+    .home-topbar .theme-toggle[aria-checked="true"] .theme-toggle-track {
+      background: #FF6B6F;
+    }
+    .home-topbar .theme-toggle-thumb {
+      background: #FFFFFF;
+    }
+    .home-topbar .theme-toggle[aria-checked="true"] .theme-toggle-thumb {
+      background: #141418;
+    }
+    .home-topbar :focus-visible {
+      outline: 3px solid #FFFFFF !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 5px rgba(204, 0, 0, 0.45) !important;
+    }
+
     .home-site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: saturate(1.6) blur(12px);
       -webkit-backdrop-filter: saturate(1.6) blur(12px);
       border-bottom: 3px solid var(--brand-red);
       box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
     }
     [data-theme="dark"] .home-site-header {
-      background: rgba(20, 20, 24, 0.96);
+      background: rgba(20, 20, 24, 0.97);
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.52);
     }
     .home-site-nav {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0.65rem 1.25rem;
+      padding: 0.62rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -103,38 +193,105 @@
     .logo-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       color: var(--text);
-      font-size: 1.04rem;
-      font-weight: 900;
-      letter-spacing: -0.015em;
       text-decoration: none;
       white-space: nowrap;
       min-height: 44px;
+      flex-shrink: 0;
     }
-    .logo-link:hover { text-decoration: underline; }
+    .logo-link:hover .logo-title { text-decoration: underline; }
     .logo-mark {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 2.3rem;
-      height: 2.3rem;
-      border-radius: 9px;
-      background: linear-gradient(145deg, #D80000 0%, #A60000 100%);
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #D80000 0%, #990000 100%);
       color: #ffffff;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       box-shadow: 0 2px 8px rgba(204, 0, 0, 0.28);
+      flex: none;
+    }
+    .logo-lockup {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+    .logo-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .logo-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
     }
     .logo-accent { color: var(--site-title-red); }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .home-search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0.42rem 0.85rem 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-control);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .home-search-trigger svg {
+      width: 16px;
+      height: 16px;
+      color: var(--link-color);
+    }
+    .home-search-trigger:hover {
+      border-color: var(--brand-red);
+      background: var(--nav-active-bg);
+      color: var(--nav-active-text);
+      box-shadow: 0 2px 10px rgba(204, 0, 0, 0.12);
+    }
+    .search-kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.45rem;
+      height: 1.45rem;
+      padding: 0 0.3rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+    }
 
     .nav-mobile-toggle {
       display: none;
       align-items: center;
       gap: 0.45rem;
       min-height: 44px;
-      padding: 0.45rem 1rem;
+      padding: 0.45rem 0.95rem;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--border-control);
       background: var(--surface-card);
@@ -149,15 +306,14 @@
     .nav-panel {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
+      justify-content: center;
       flex: 1;
       min-width: 0;
     }
     .home-nav-links {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.22rem;
       list-style: none;
       margin: 0 auto;
     }
@@ -168,7 +324,7 @@
       align-items: center;
       gap: 0.42rem;
       min-height: 44px;
-      padding: 0.45rem 0.9rem;
+      padding: 0.45rem 0.92rem;
       border-radius: 10px;
       border: 1.5px solid transparent;
       background: transparent;
@@ -253,18 +409,6 @@
       color: var(--nav-active-text);
     }
 
-    .nav-utilities {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding-left: 0.75rem;
-      border-left: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-    .nav-utilities .reading-focus-inline-btn {
-      min-height: 44px;
-      padding: 0.35rem 0.92rem;
-    }
     .theme-toggle {
       display: inline-flex;
       align-items: center;
@@ -305,6 +449,144 @@
     }
     .theme-toggle[aria-checked="true"] .theme-toggle-thumb {
       left: calc(100% - 1.05rem);
+    }
+
+    /* ─── Accessible Hub Quick-Search Modal ─────────────────── */
+    .search-modal[hidden] { display: none; }
+    .search-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(2rem, 8vh, 5rem) 1rem 1.5rem;
+      background: rgba(10, 10, 14, 0.68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .search-dialog {
+      width: 100%;
+      max-width: 620px;
+      max-height: min(78vh, 560px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-card);
+      color: var(--text);
+      border: 1.5px solid var(--border-control);
+      border-top: 4px solid var(--brand-red);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+    .search-dialog-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+    }
+    .search-dialog-head svg {
+      width: 18px;
+      height: 18px;
+      color: var(--link-color);
+    }
+    .search-dialog-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      border: 1.5px solid var(--border-control);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.8rem;
+      background: var(--surface-card);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+    .search-dialog-input::placeholder { color: var(--muted); }
+    .search-dialog-close {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-control);
+      background: var(--surface-card);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .search-dialog-close:hover {
+      background: var(--brand-red);
+      border-color: var(--brand-red);
+      color: #ffffff;
+    }
+    .search-dialog-body {
+      padding: 0.75rem 0.9rem 0.95rem;
+      overflow-y: auto;
+    }
+    .search-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.25rem 0.4rem 0.5rem;
+    }
+    .search-results-list {
+      list-style: none;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .search-results-list a {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      color: var(--text);
+      text-decoration: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .search-results-list a:hover,
+    .search-results-list a.is-active {
+      background: var(--nav-active-bg);
+      border-color: var(--tint-red-border);
+      border-left-color: var(--brand-red);
+      color: var(--nav-active-text);
+    }
+    .search-res-title {
+      font-size: 0.93rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .search-res-meta {
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+    .search-empty {
+      padding: 1.25rem 0.75rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .search-dialog-foot {
+      padding: 0.55rem 1rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     /* ─── Supahero-Inspired NC State Red & Wolfpack Black Hero ── */
@@ -408,26 +690,36 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
     }
     .hero h1 {
-      margin-top: 0.75rem;
-      font-size: clamp(2.35rem, 5vw, 3.55rem);
+      margin-top: 0.72rem;
+      font-size: clamp(2.15rem, 4.4vw, 3.25rem);
       font-weight: 900;
-      line-height: 1.04;
+      line-height: 1.06;
       letter-spacing: -0.03em;
       color: #ffffff;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.34);
+    }
+    .hero-heading-sub {
+      display: block;
+      margin-top: 0.34rem;
+      font-size: clamp(1.18rem, 2.2vw, 1.62rem);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: #FFF0F1;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
     }
     .hero h1::after {
       content: "";
       display: block;
       width: 4.5rem;
       height: 4px;
-      margin-top: 0.8rem;
+      margin-top: 0.85rem;
       border-radius: 999px;
       background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0.35) 100%);
     }
     .hero p.lead {
-      margin-top: 1.05rem;
-      font-size: clamp(1rem, 1.65vw, 1.12rem);
+      margin-top: 1rem;
+      font-size: clamp(1rem, 1.6vw, 1.1rem);
       max-width: 37.5rem;
       color: #FFFFFF;
       line-height: 1.62;
@@ -1094,6 +1386,7 @@
     /* Collapse nav before desktop links overflow (WCAG 1.4.10 Reflow) */
     @media (max-width: 1120px) {
       .nav-mobile-toggle { display: inline-flex; }
+      .search-kbd { display: none; }
       .nav-panel {
         display: none;
         position: absolute;
@@ -1129,19 +1422,18 @@
         margin-top: 0.25rem;
         background: var(--surface-elevated);
       }
-      .nav-utilities {
-        padding-top: 0.75rem;
-        padding-left: 0;
-        border-left: 0;
-        border-top: 1px solid var(--border-subtle);
-        justify-content: flex-start;
-        flex-wrap: wrap;
-      }
     }
     @media (max-width: 768px) {
       .gen-streak, .gen-microbe { opacity: 0.24; }
+      .home-topbar-dept { display: none; }
     }
     @media (max-width: 640px) {
+      .home-site-nav { padding: 0.55rem 0.9rem; gap: 0.5rem; }
+      .home-topbar-in { padding: 0.4rem 0.9rem; }
+      .logo-sub { display: none; }
+      .search-label-extra { display: none; }
+      .home-search-trigger { padding: 0.42rem 0.72rem; gap: 0.35rem; }
+      .nav-mobile-toggle { padding: 0.42rem 0.72rem; gap: 0.35rem; }
       .stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.85rem 1rem;
@@ -1153,13 +1445,22 @@
       .about-grid { grid-template-columns: 1fr; }
       .delftia-copy { flex-direction: column; align-items: flex-start; }
     }
+    @media (max-width: 420px) {
+      .logo-title { font-size: 0.95rem; }
+      .logo-mark { width: 2.05rem; height: 2.05rem; font-size: 0.78rem; }
+      .home-search-trigger span.search-label { display: none; }
+      .home-search-trigger { padding: 0.42rem 0.68rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
       .hero:not(.hero-motion-force-play) .hero-genetics * { animation-play-state: paused !important; }
     }
     @media (forced-colors: active) {
+      .home-topbar,
       .home-site-header,
+      .home-search-trigger,
+      .search-dialog,
       .lab-card,
       .toolkit-card,
       .workflow-panel,
@@ -1189,29 +1490,40 @@
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- ── Institutional Identity & Display Controls ── -->
+  <div class="home-topbar" role="region" aria-label="University affiliation and display settings">
+    <div class="home-topbar-in">
+      <div class="home-topbar-id">
+        <strong>NC State University</strong>
+        <span class="home-topbar-dept"><span class="home-topbar-sep" aria-hidden="true">&middot;</span> Department of Biological Sciences</span>
+        <span><span class="home-topbar-sep" aria-hidden="true">&middot;</span> Thomas Hall 1512 &amp; 1503</span>
+      </div>
+      <div class="home-topbar-controls">
+        <button id="reading-focus-btn" class="reading-focus-inline-btn" type="button" aria-pressed="false">Reading focus: off</button>
+        <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+          <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span>
+          <span>Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ── Unified Accessible Top Navigation ── -->
   <header class="home-site-header">
     <nav class="home-site-nav" aria-label="Primary navigation">
       <a class="logo-link" href="{{ '/' | relative_url }}" aria-current="page">
         <span class="logo-mark" aria-hidden="true">CGs</span>
-        <span><span class="logo-accent">Gordy–Goller</span> Lab</span>
+        <span class="logo-lockup">
+          <span class="logo-title"><span class="logo-accent">Gordy–Goller</span> Lab</span>
+          <span class="logo-sub">Genetics &amp; Microbiology</span>
+        </span>
       </a>
-
-      <button
-        id="nav-mobile-toggle"
-        class="nav-mobile-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="home-nav-panel">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <span>Menu</span>
-      </button>
 
       <div id="home-nav-panel" class="nav-panel">
         <ul class="home-nav-links">
           <li>
             <details class="nav-menu">
-              <summary>Start Here</summary>
+              <summary>Onboarding</summary>
               <ul class="nav-dropdown">
                 <li><a href="{{ '/safety' | relative_url }}">Safety Training Checklist<small>Required modules &amp; lab sign-off</small></a></li>
                 <li><a href="{{ '/schedule' | relative_url }}">Lab Availability<small>Course times &amp; live calendar</small></a></li>
@@ -1254,17 +1566,54 @@
             </details>
           </li>
         </ul>
+      </div>
 
-        <div class="nav-utilities">
-          <button id="reading-focus-btn" class="reading-focus-inline-btn" type="button" aria-pressed="false">Reading focus: off</button>
-          <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-            <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span>
-            <span>Dark mode</span>
-          </button>
-        </div>
+      <div class="header-actions">
+        <button
+          id="home-search-trigger"
+          class="home-search-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label="Search lab hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="search-label">Search<span class="search-label-extra"> hub&hellip;</span></span>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </button>
+
+        <button
+          id="nav-mobile-toggle"
+          class="nav-mobile-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="home-nav-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
       </div>
     </nav>
   </header>
+
+  <!-- ── Accessible Hub Quick-Search Dialog ── -->
+  <div id="home-search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="home-search-title" hidden>
+    <div class="search-dialog">
+      <h2 id="home-search-title" class="sr-only">Search the Gordy–Goller Lab Hub</h2>
+      <div class="search-dialog-head" role="search" aria-label="Search hub pages, protocols, and instruments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="home-search-input">Search protocols, instruments, safety, glossary, or research</label>
+        <input id="home-search-input" class="search-dialog-input" type="search" placeholder="Search protocols, Qubit 4, PCR, ELN, glossary, research…" autocomplete="off" />
+        <button id="home-search-close" class="search-dialog-close" type="button">Close</button>
+      </div>
+      <div class="search-dialog-body">
+        <p id="home-search-status" class="sr-only" role="status" aria-live="polite"></p>
+        <p id="home-search-label" class="search-section-label">Quick Jump</p>
+        <ul id="home-search-results" class="search-results-list"></ul>
+      </div>
+      <div class="search-dialog-foot">
+        <span>Use &uarr; / &darr; to move, Enter to open, Esc to close</span>
+        <span>Shortcut: / or Ctrl+K</span>
+      </div>
+    </div>
+  </div>
 
   <main id="main-content" tabindex="-1">
 
@@ -1504,9 +1853,9 @@
 
       <div class="hero-in">
         <div>
-          <div class="eyebrow">Thomas Hall 1512 / 1503 &bull; NC State University</div>
-          <h1 id="hero-heading">Gordy–Goller Lab</h1>
-          <p class="lead">Undergraduate onboarding and technique hub for genetics and microbiology teaching labs. Build wet-lab confidence—from safety training, GitHub ELNs, and benchtop instrument audio guides to real genomic and educational research.</p>
+          <div class="eyebrow">Gordy–Goller Lab &bull; Thomas Hall 1512 &amp; 1503</div>
+          <h1 id="hero-heading">Genetics &amp; Microbiology<span class="hero-heading-sub">Onboarding, Protocols &amp; Research Hub</span></h1>
+          <p class="lead">Prepare for the wet lab with confidence—access required safety training, GitHub ELNs, 3-minute benchtop audio guides, 11 core protocols, and undergraduate research opportunities.</p>
           <div class="hero-actions">
             <a class="hbtn solid" href="{{ '/safety' | relative_url }}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -2065,6 +2414,216 @@
           btn.addEventListener("click", function () {
             renderStage(Number(btn.getAttribute("data-stage")), true);
           });
+        });
+      }
+
+      // Accessible Hub Quick-Search Modal (powered by Just the Docs search-data.json)
+      const searchTrigger = document.getElementById("home-search-trigger");
+      const searchModal = document.getElementById("home-search-modal");
+      const searchInput = document.getElementById("home-search-input");
+      const searchClose = document.getElementById("home-search-close");
+      const searchList = document.getElementById("home-search-results");
+      const searchLabel = document.getElementById("home-search-label");
+      const searchStatus = document.getElementById("home-search-status");
+      const searchDataUrl = "{{ '/assets/js/search-data.json' | relative_url }}";
+
+      if (searchTrigger && searchModal && searchInput && searchList) {
+        const quickLinks = [
+          { title: "Safety Training Checklist", doc: "Onboarding", meta: "Required NC State Reporter modules, PPE review & lab sign-off", href: base + "/safety" },
+          { title: "3-Minute Instrument Audio Guides (9)", doc: "Techniques", meta: "Qubit 4, NP80, Quantabio Q, LogPhase 600, KREO & printable placards", href: base + "/assets/audio-guides/" },
+          { title: "Common Protocols (11 SOPs)", doc: "Techniques", meta: "Aseptic technique, liquid media, agar plates, PCR, E-Gel & dilutions", href: base + "/protocols" },
+          { title: "Onboarding Glossary (36 Terms)", doc: "Onboarding", meta: "Searchable lab safety, ELN, microbiology & instrument glossary + Study mode", href: base + "/glossary" },
+          { title: "Live Lab Inventory Search", doc: "Lab Ops", meta: "Locate reagents, cabinets, equipment & Safety Data Sheets", href: base + "/inventory" },
+          { title: "Electronic Lab Notebook (GitHub + Google Drive)", doc: "Onboarding", meta: "6-section record template and GitHub ELN onboarding workflow", href: base + "/eln" },
+          { title: "Research & Educational Scholarship", doc: "Research", meta: "Wax worms, fungal genomics, Delftia, mentoring, POGIL & bioinformatics", href: base + "/research" }
+        ];
+
+        let indexItems = null;
+        let loadingIndex = false;
+        let activeIdx = -1;
+
+        function decodeEntities(str) {
+          if (!str || str.indexOf("&") === -1) return str || "";
+          const ta = document.createElement("textarea");
+          ta.innerHTML = str;
+          return ta.value;
+        }
+
+        function escapeHtml(str) {
+          return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function resolveHref(raw) {
+          if (!raw) return base + "/";
+          if (/^https?:\/\//i.test(raw)) return raw;
+          if (base && raw.indexOf(base + "/") === 0) return raw;
+          if (raw.charAt(0) === "/") return base + raw;
+          return base + "/" + raw;
+        }
+
+        function loadIndex() {
+          if (indexItems !== null || loadingIndex) return;
+          loadingIndex = true;
+          fetch(searchDataUrl)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              if (!data) { indexItems = []; return; }
+              indexItems = Object.keys(data).map(function (k) {
+                const row = data[k] || {};
+                return {
+                  title: decodeEntities(row.title || row.doc || "Page"),
+                  doc: decodeEntities(row.doc || ""),
+                  content: decodeEntities((row.content || "").replace(/\s+/g, " ").trim()),
+                  href: resolveHref(row.relUrl || row.url || "/")
+                };
+              });
+              if (!searchModal.hidden && searchInput.value.trim()) {
+                renderResults(searchInput.value);
+              }
+            })
+            .catch(function () { indexItems = []; })
+            .finally(function () { loadingIndex = false; });
+        }
+
+        function setActive(nextIdx) {
+          const links = Array.from(searchList.querySelectorAll("a"));
+          if (!links.length) { activeIdx = -1; return; }
+          activeIdx = (nextIdx + links.length) % links.length;
+          links.forEach(function (a, i) {
+            a.classList.toggle("is-active", i === activeIdx);
+          });
+          links[activeIdx].scrollIntoView({ block: "nearest" });
+        }
+
+        function renderResults(rawQuery) {
+          const q = (rawQuery || "").trim().toLowerCase();
+          activeIdx = -1;
+          if (!q) {
+            if (searchLabel) searchLabel.textContent = "Quick Jump";
+            searchList.innerHTML = quickLinks.map(function (item) {
+              return '<li><a href="' + escapeHtml(item.href) + '"><span class="search-res-title">' + escapeHtml(item.title) + '</span><span class="search-res-meta">' + escapeHtml(item.doc + " · " + item.meta) + '</span></a></li>';
+            }).join("");
+            if (searchStatus) searchStatus.textContent = "";
+            return;
+          }
+
+          const terms = q.split(/\s+/).filter(Boolean);
+          const pool = (indexItems && indexItems.length) ? indexItems : quickLinks.map(function (item) {
+            return { title: item.title, doc: item.doc, content: item.meta, href: item.href };
+          });
+
+          const scored = [];
+          const seen = Object.create(null);
+          pool.forEach(function (item) {
+            const hayTitle = (item.title || "").toLowerCase();
+            const hayDoc = (item.doc || "").toLowerCase();
+            const hayBody = (item.content || "").toLowerCase();
+            let score = 0;
+            for (let i = 0; i < terms.length; i++) {
+              const t = terms[i];
+              if (hayTitle.indexOf(t) !== -1) score += 6;
+              else if (hayDoc.indexOf(t) !== -1) score += 4;
+              else if (hayBody.indexOf(t) !== -1) score += 1;
+              else return;
+            }
+            if (!seen[item.href]) {
+              seen[item.href] = true;
+              scored.push({ item: item, score: score });
+            }
+          });
+
+          scored.sort(function (a, b) { return b.score - a.score; });
+          const top = scored.slice(0, 8);
+          if (searchLabel) {
+            searchLabel.textContent = top.length ? (top.length + (top.length === 1 ? " matching result" : " matching results")) : "No matches";
+          }
+          if (!top.length) {
+            searchList.innerHTML = '<li class="search-empty">No matching pages or protocols found for &ldquo;' + escapeHtml(rawQuery.trim()) + '&rdquo;. Try searching for safety, PCR, Qubit, ELN, or glossary.</li>';
+            if (searchStatus) searchStatus.textContent = "No matching results found.";
+            return;
+          }
+          searchList.innerHTML = top.map(function (entry) {
+            const it = entry.item;
+            const snippet = it.content ? (it.content.length > 110 ? it.content.slice(0, 110).trim() + "…" : it.content) : "";
+            const meta = (it.doc && it.doc !== it.title ? it.doc + (snippet ? " · " : "") : "") + snippet;
+            return '<li><a href="' + escapeHtml(it.href) + '"><span class="search-res-title">' + escapeHtml(it.title) + '</span>' + (meta ? '<span class="search-res-meta">' + escapeHtml(meta) + '</span>' : '') + '</a></li>';
+          }).join("");
+          if (searchStatus) {
+            searchStatus.textContent = top.length + (top.length === 1 ? " result found." : " results found.");
+          }
+        }
+
+        function openSearch() {
+          searchModal.hidden = false;
+          document.body.style.overflow = "hidden";
+          loadIndex();
+          renderResults(searchInput.value);
+          searchInput.focus();
+          searchInput.select();
+        }
+
+        function closeSearch() {
+          if (searchModal.hidden) return;
+          searchModal.hidden = true;
+          document.body.style.overflow = "";
+          searchTrigger.focus();
+        }
+
+        searchTrigger.addEventListener("click", openSearch);
+        if (searchClose) searchClose.addEventListener("click", closeSearch);
+        searchModal.addEventListener("click", function (event) {
+          if (event.target === searchModal) closeSearch();
+        });
+        searchInput.addEventListener("input", function () {
+          renderResults(searchInput.value);
+        });
+        searchModal.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeSearch();
+          } else if (event.key === "ArrowDown") {
+            event.preventDefault();
+            setActive(activeIdx + 1);
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            setActive(activeIdx <= 0 ? searchList.querySelectorAll("a").length - 1 : activeIdx - 1);
+          } else if (event.key === "Enter" && activeIdx >= 0) {
+            const links = searchList.querySelectorAll("a");
+            if (links[activeIdx]) {
+              event.preventDefault();
+              window.location.href = links[activeIdx].getAttribute("href");
+            }
+          } else if (event.key === "Tab") {
+            const focusables = Array.from(searchModal.querySelectorAll('input, button, a[href]'));
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (!searchModal.hidden) return;
+          const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
+          const typing = tag === "input" || tag === "textarea" || tag === "select" || (event.target && event.target.isContentEditable);
+          if (typing) return;
+          if ((event.key === "k" || event.key === "K") && (event.ctrlKey || event.metaKey)) {
+            event.preventDefault();
+            openSearch();
+          } else if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+            event.preventDefault();
+            openSearch();
+          }
         });
       }
     })();

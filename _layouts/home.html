@@ -623,49 +623,55 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.2rem 0 0.2rem 0.85rem;
-      border-left: 3px solid #FFFFFF;
+      gap: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #FFFFFF;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.32);
     }
     .hero h1 {
-      margin-top: 0.72rem;
-      font-size: clamp(2.15rem, 4.4vw, 3.25rem);
+      margin-top: 0.55rem;
+      font-size: clamp(2.45rem, 5vw, 3.75rem);
       font-weight: 900;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
       color: #ffffff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.34);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.36);
     }
-    .hero-heading-sub {
+    .hero-tagline {
+      margin-top: 0.95rem;
+      padding: 0.48rem 0.95rem 0.52rem 1rem;
+      border-left: 3px solid #FFFFFF;
+      border-radius: 0 10px 10px 0;
+      background: linear-gradient(90deg, rgba(14, 15, 20, 0.42) 0%, rgba(14, 15, 20, 0.12) 72%, rgba(14, 15, 20, 0) 100%);
+      max-width: 34rem;
+    }
+    .hero-discipline {
       display: block;
-      margin-top: 0.34rem;
-      font-size: clamp(1.18rem, 2.2vw, 1.62rem);
-      font-weight: 700;
-      line-height: 1.24;
+      font-size: clamp(1.22rem, 2.2vw, 1.56rem);
+      font-weight: 800;
+      line-height: 1.2;
       letter-spacing: -0.015em;
-      color: #FFF0F1;
+      color: #ffffff;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
     }
-    .hero h1::after {
-      content: "";
+    .hero-hub-sub {
       display: block;
-      width: 4.5rem;
-      height: 4px;
-      margin-top: 0.85rem;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0.35) 100%);
+      margin-top: 0.16rem;
+      font-size: clamp(0.95rem, 1.45vw, 1.08rem);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      color: #FFF0F1;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.26);
     }
     .hero p.lead {
-      margin-top: 1rem;
-      font-size: clamp(1rem, 1.6vw, 1.1rem);
-      max-width: 37.5rem;
+      margin-top: 1.05rem;
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+      max-width: 36.5rem;
       color: #FFFFFF;
       line-height: 1.62;
     }
@@ -1810,8 +1816,12 @@
 
       <div class="hero-in">
         <div>
-          <div class="eyebrow">Gordy–Goller Lab &bull; Thomas Hall 1512 &amp; 1503</div>
-          <h1 id="hero-heading">Genetics &amp; Microbiology<span class="hero-heading-sub">Onboarding, Protocols &amp; Research Hub</span></h1>
+          <div class="eyebrow">NC State University &bull; Thomas Hall 1512 &amp; 1503</div>
+          <h1 id="hero-heading">Gordy–Goller Lab</h1>
+          <p class="hero-tagline">
+            <span class="hero-discipline">Genetics &amp; Microbiology</span>
+            <span class="hero-hub-sub">Onboarding, Protocols &amp; Research Hub</span>
+          </p>
           <p class="lead">Prepare for the wet lab with confidence—access required safety training, GitHub ELNs, 3-minute benchtop audio guides, 11 core protocols, and undergraduate research opportunities.</p>
           <div class="hero-actions">
             <a class="hbtn solid" href="{{ '/safety' | relative_url }}">

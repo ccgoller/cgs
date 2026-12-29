@@ -16,5 +16,11 @@ Use this page to get in touch with the CGs Lab team.
 
 ## Faculty contacts
 
-- **Dr. Claire L. Gordy:** [clgordy@ncsu.edu](mailto:clgordy@ncsu.edu)
-- **Dr. Carlos C. Goller:** [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu) · [919-513-3311](tel:+19195133311)
+- **Dr. Claire L. Gordy** (Associate Professor): [clgordy@ncsu.edu](mailto:clgordy@ncsu.edu)
+- **Dr. Carlos C. Goller** (Teaching Professor): [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu) · [919-513-3311](tel:+19195133311)
+
+## Lab location
+
+- **Thomas Hall 1512 & 1503**, Department of Biological Sciences, NC State University, Raleigh, NC
+
+Looking for lab background, our Creative Commons (CC BY 4.0) open license, or a suggested citation? Visit [About This Hub]({{ '/about' | relative_url }}).

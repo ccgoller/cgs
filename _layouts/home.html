@@ -112,7 +112,7 @@
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.48);
     }
     .home-site-nav {
-      max-width: 1180px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 0.6rem 1.25rem;
       display: flex;
@@ -1323,6 +1323,7 @@
       align-items: center;
     }
     footer strong { color: #ffffff; letter-spacing: 0.01em; }
+    footer a { color: #ffffff; font-weight: 700; text-decoration: underline; }
 
     /* ─── Responsive Navigation & Layout ────────────────────── */
     @media (max-width: 1040px) {
@@ -1334,8 +1335,8 @@
       .toolkit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .research-grid { grid-template-columns: 1fr; }
     }
-    /* Collapse nav before desktop links overflow (WCAG 1.4.10 Reflow) */
-    @media (max-width: 1120px) {
+    /* Collapse nav before desktop links, utilities, and search overlap (WCAG 1.4.10 Reflow) */
+    @media (max-width: 1360px) {
       .nav-mobile-toggle { display: inline-flex; }
       .search-kbd { display: none; }
       .nav-panel {
@@ -1455,11 +1456,7 @@
   <div
     id="scroll-progress"
     class="scroll-progress"
-    role="progressbar"
-    aria-label="Page reading progress"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    aria-valuenow="0">
+    aria-hidden="true">
     <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
   </div>
 
@@ -1517,6 +1514,7 @@
               <ul class="nav-dropdown align-right">
                 <li><a href="{{ '/about' | relative_url }}">About This Hub<small>Contact, CC BY 4.0 license &amp; citation</small></a></li>
                 <li><a href="{{ '/contact' | relative_url }}">Contact Us<small>Faculty emails &amp; lab communication</small></a></li>
+                <li><a href="{{ '/keyboard' | relative_url }}">Keyboard Navigation Tips<small>Shortcuts &amp; accessibility help</small></a></li>
               </ul>
             </details>
           </li>
@@ -2178,6 +2176,7 @@
   <footer>
     <div class="foot-in">
       <p><strong>Gordy-Goller Labs</strong></p>
+      <p><a href="{{ '/keyboard' | relative_url }}">Keyboard navigation tips</a></p>
     </div>
   </footer>
 

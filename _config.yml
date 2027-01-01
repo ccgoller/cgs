@@ -89,5 +89,5 @@ exclude:
   - vendor
   - node_modules
   - .pa11yci.json
-  - _quarto.yml
+  - README.md
   - LICENSE

@@ -13,18 +13,18 @@ Onboarding and technique resources for the genetics and microbiology teaching la
 
 | Area | Page |
 | --- | --- |
-| Safety training | `SAFETY_TRAINING_CHECKLIST.md` |
-| Lab schedule & availability | `LAB_SCHEDULE.md` |
-| Inventory search | `INVENTORY_SEARCH.md` |
-| Common protocols | `COMMON_PROTOCOLS.md` |
-| Electronic lab notebook (ELN) | `ELN_TEMPLATE.md` |
-| Equipment tutorials & audio guides | `EQUIPMENT_TUTORIALS.md`, `assets/audio-guides/` |
-| Glossary | `GLOSSARY.md` |
-| Professional development | `PROFESSIONAL_DEVELOPMENT.md` |
-| Lab maintenance | `LAB_MAINTENANCE.md` |
-| Research | `research.md` |
-| Contact & About | `contact.md`, `about.md` |
-| Keyboard navigation | `KEYBOARD_NAVIGATION.md` |
+| Safety training | [`SAFETY_TRAINING_CHECKLIST.md`](https://ccgoller.github.io/cgs/safety) |
+| Lab schedule & availability | [`LAB_SCHEDULE.md`](https://ccgoller.github.io/cgs/schedule) |
+| Inventory search | [`INVENTORY_SEARCH.md`](https://ccgoller.github.io/cgs/inventory) |
+| Common protocols | [`COMMON_PROTOCOLS.md`](https://ccgoller.github.io/cgs/protocols) |
+| Electronic lab notebook (ELN) | [`ELN_TEMPLATE.md`](https://ccgoller.github.io/cgs/eln) |
+| Equipment tutorials & audio guides | [`EQUIPMENT_TUTORIALS.md`](https://ccgoller.github.io/cgs/equipment-tutorials), `assets/audio-guides/` |
+| Glossary | [`GLOSSARY.md`](https://ccgoller.github.io/cgs/glossary) |
+| Professional development | [`PROFESSIONAL_DEVELOPMENT.md`](https://ccgoller.github.io/cgs/professional-development) |
+| Lab maintenance | [`LAB_MAINTENANCE.md`](https://ccgoller.github.io/cgs/maintenance) |
+| Research | [`research.md`](https://ccgoller.github.io/cgs/research) |
+| Contact & About | [`contact.md`](https://ccgoller.github.io/cgs/contact), [`about.md`](https://ccgoller.github.io/cgs/about) |
+| Keyboard navigation | [`KEYBOARD_NAVIGATION.md`](https://ccgoller.github.io/cgs/keyboard) |
 
 ## Repository layout
 

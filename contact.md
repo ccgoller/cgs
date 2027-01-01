@@ -17,7 +17,7 @@ Use this page to get in touch with the CGs Lab team.
 ## Faculty contacts
 
 - **Dr. Claire L. Gordy** (Associate Professor): [clgordy@ncsu.edu](mailto:clgordy@ncsu.edu)
-- **Dr. Carlos C. Goller** (Teaching Professor): [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu) · [919-513-3311](tel:+19195133311)
+- **Dr. Carlos C. Goller** (Teaching Professor): [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu) · [919-513-3311](tel:+19195133311) · [Website](https://ccgoller.github.io/ccg/)
 
 ## Lab location
 

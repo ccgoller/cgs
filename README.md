@@ -72,6 +72,7 @@ Explore discipline-based biology education scholarship by Dr. Claire L. Gordy an
     <h3>Dr. Carlos C. Goller</h3>
     <p>Teaching Professor<br />Department of Biological Sciences<br />NC State University</p>
     <p><a href="mailto:ccgoller@ncsu.edu">ccgoller@ncsu.edu</a> &middot; <a href="tel:+19195133311">919-513-3311</a></p>
+    <p><a href="https://ccgoller.github.io/ccg/" target="_blank" rel="noopener noreferrer">Website: ccgoller.github.io/ccg<span class="sr-only"> (opens in a new tab)</span></a></p>
   </div>
   <div class="about-info-card about-info-card-wide">
     <h3>Lab Location &amp; Programs</h3>
